@@ -3,13 +3,15 @@
     "slug": "ada-website-accessibility",
     "title": "Does your website have to be ADA compliant?",
     "metaDescription": "Small business owners really do get demand letters over their websites. What Title III actually covers, why courts disagree, WCAG 2.1 AA, and what to fix first.",
-    "pillar": "law"
+    "pillar": "law",
+    "seoTitle": "Does My Small Business Website Have to Be ADA Compliant?"
   },
   {
     "slug": "privacy-policy-requirements",
     "title": "What privacy policy does a small business website actually need?",
     "metaDescription": "No federal law requires one. CCPA has thresholds most small shops miss. New York's SHIELD Act applies to nearly everyone. What yours needs, plus a checklist.",
-    "pillar": "law"
+    "pillar": "law",
+    "seoTitle": "Does a Small Business Website Need a Privacy Policy?"
   },
   {
     "slug": "cookie-consent-tracking",
@@ -21,7 +23,8 @@
     "slug": "online-store-legal-requirements",
     "title": "The legal basics of running an online store",
     "metaDescription": "Refund policies, FTC shipping deadlines, auto-renewals, junk fees, sales tax nexus, PCI and allergen labeling — the rules a kosher online store has to get right.",
-    "pillar": "law"
+    "pillar": "law",
+    "seoTitle": "Online Store Legal Requirements: Policies, Shipping & Tax"
   },
   {
     "slug": "email-sms-marketing-law",
@@ -33,7 +36,8 @@
     "slug": "yiddish-hebrew-rtl-websites",
     "title": "Building a website in Yiddish and Hebrew: what actually goes wrong",
     "metaDescription": "Why Hebrew and Yiddish sites break: mirrored layouts, prices rendering backwards, fonts with no Hebrew letters, broken search, and translation that reads wrong.",
-    "pillar": "heimish"
+    "pillar": "heimish",
+    "seoTitle": "How to Build a Hebrew or Yiddish Website (RTL Guide)"
   },
   {
     "slug": "kosher-grocery-delivery-zones",

@@ -178,7 +178,7 @@ def article_page(a, siblings, updated):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{esc(title)} — BH Web Solutions</title>
+<title>{esc(a.get('seoTitle') or (title + ' — BH Web Solutions'))}</title>
 <meta name="description" content="{esc(a['metaDescription'])}">
 <link rel="canonical" href="{SITE}/guides/{slug}">
 <meta property="og:type" content="article">

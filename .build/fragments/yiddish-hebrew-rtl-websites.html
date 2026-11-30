@@ -1,12 +1,14 @@
 <p>Adding Yiddish or Hebrew to a website sounds like a translation job: translate the words, flip the text to the right, done. It isn't, because direction is a property of the whole page, not of the text inside it. Most of what goes wrong goes wrong quietly — the site still loads, it just looks broken to the only customers it was built for.</p>
 
+<aside class="callout"><p><strong>Short answer:</strong> right-to-left mirrors the whole page, so set direction and language on the page itself. Pick a font that actually contains Hebrew letters. Isolate English words, prices and phone numbers inside Hebrew, or they show in a confusing order. Give each language its own URL with reciprocal hreflang tags. Plan it in at the start: retrofitting right-to-left onto a finished site is a project, not a settings change.</p></aside>
+
 <h2>Right-to-left mirrors the page, not just the text</h2>
 
 <p>There are two separate switches, and they get confused constantly.</p>
 
 <ul>
 <li><strong>Direction</strong> (<code>dir="rtl"</code>) controls which way the page flows: where paragraphs start, which side bullets sit on, which side of a table holds the first column, where a checkbox sits relative to its label.</li>
-<li><strong>Language</strong> (<code>lang="he"</code> or <code>lang="yi"</code>) tells the browser and screen readers what language the text is. It affects which font the browser reaches for and how assistive software pronounces the words. A Hebrew page still labeled <code>lang="en"</code> gets read aloud as English gibberish — see our guide on <a href="/guides/ada-website-accessibility.html">website accessibility</a> for why that matters legally as well as practically.</li>
+<li><strong>Language</strong> (<code>lang="he"</code> or <code>lang="yi"</code>) tells the browser and screen readers what language the text is. It affects which font the browser reaches for and how assistive software pronounces the words. A Hebrew page still labeled <code>lang="en"</code> gets read aloud as English gibberish — see our guide on <a href="/guides/ada-website-accessibility">website accessibility</a> for why that matters legally as well as practically.</li>
 </ul>
 
 <p>The direction attribute belongs on the outermost element of the page, the <code>html</code> tag, so the entire layout mirrors. What people do instead is set it on individual text blocks. The paragraphs go right-to-left and everything around them stays left-to-right. That is the half-finished look you have probably seen: Hebrew text hugging the right edge inside a layout still running the other way.</p>
@@ -133,13 +135,13 @@
 <li>Decide who maintains it. Every new product, sale banner, and holiday-hours notice now needs two versions. That ongoing cost is larger than the build cost, and it is why so many bilingual sites end up with a stale second language.</li>
 </ol>
 
-<p>A translated page is not always the right page, either. Your Yiddish-reading customers may care about different things — <a href="/guides/shabbos-yom-tov-online-orders.html">erev Shabbos cutoff times</a>, pickup rather than shipping, a phone number rather than a form.</p>
+<p>A translated page is not always the right page, either. Your Yiddish-reading customers may care about different things — <a href="/guides/shabbos-yom-tov-online-orders">erev Shabbos cutoff times</a>, pickup rather than shipping, a phone number rather than a form.</p>
 
 <h2>What it costs, honestly</h2>
 
 <p>Building it in from the start is not expensive: a site designed with logical properties and a two-script font handles a second language with modest extra work, mostly the second set of pages and the testing. Retrofitting is a different project — every layout rule revisited, every icon audited, every form and email checked. As a planning rule of thumb rather than a quoted price, assume a second language added to a finished site costs a meaningful fraction of the original build, not a small add-on. Translation is billed separately, usually per word, and Yiddish sits at the higher end of the market range because the pool of qualified translators is small.</p>
 
-<p>For many businesses the honest answer is a narrower scope: keep the main site in English and build a small number of genuinely well-made Yiddish or Hebrew pages that carry the weight. Cheaper, faster, and it stays accurate. Our guide on <a href="/guides/what-a-website-should-cost.html">what a website should cost</a> covers scope generally.</p>
+<p>For many businesses the honest answer is a narrower scope: keep the main site in English and build a small number of genuinely well-made Yiddish or Hebrew pages that carry the weight. Cheaper, faster, and it stays accurate. Our guide on <a href="/guides/what-a-website-should-cost">what a website should cost</a> covers scope generally.</p>
 
 <h2>Before you launch: a short test list</h2>
 
@@ -163,4 +165,4 @@
 <li>Plan it in at the start. Retrofitting right-to-left onto a finished site is a project, not a settings change.</li>
 </ul>
 
-<p>If you are weighing a Yiddish or Hebrew version of your site and want a straight answer about what it would involve, you can <a href="/order.html">start a project</a>, email info@bhwebs.com, or call 845-576-6607. Written questions are welcome and answered in writing.</p>
+<p>If you are weighing a Yiddish or Hebrew version of your site and want a straight answer about what it would involve, you can <a href="/order">start a project</a>, email info@bhwebs.com, or call 845-576-6607. Written questions are welcome and answered in writing.</p>

@@ -152,7 +152,7 @@ def keep_state(place_html):
     return re.sub(r", ([A-Z]{2})$", r",&nbsp;\1", place_html)
 
 def phead(trail, h1, lead, trust=True):
-    proof = ('\n    <ul class="proof"><li>Free logo</li><li>24/6 support</li><li>See the design before you pay</li></ul>') if trust else ""
+    proof = ('\n    <ul class="proof"><li>Free logo</li><li>24/6 support</li><li>See the design before you pay the balance</li></ul>') if trust else ""
     return f"""<section class="phead" aria-labelledby="h1">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">{trail}</nav>
@@ -170,20 +170,60 @@ def cta(place, label):
     <div class="rh"><span>Start</span><span>{e(label)}</span></div>
     <h2 id="call-h">Ready for a website in <em>{e(place)}</em>?</h2>
     <div class="call-grid">
-      <div class="call-l"><p class="call-sub">Tell us what you need. You see the design before you pay.</p></div>
+      <div class="call-l"><p class="call-sub">Tell us what you need. You see the design before you pay the balance.</p></div>
       <div class="call-r cta-btns"><a class="btn btn-lg" href="/order">Start my website{AR}</a><a class="btn btn-pl btn-lg" href="{WA}" target="_blank" rel="noopener">WhatsApp us</a></div>
     </div>
   </div>
 </section>"""
+
+# Nov 29 2026 (Search Console review): the Google listing shows the public price and the site's own exact terms.
+# One place for the prices, so a price change is one edit here (plus index.html, about.html, order.html and the FAQ above).
+PRICE_SITE, PRICE_PREMIUM, PRICE_STORE = "$350", "$500", "$500 to $1,000"
+TERMS = "See your design before you pay the balance."
+
+def fit_desc(long, short):
+    # Google cuts descriptions at about 155-160 characters: use the shorter wording when the long one would be cut
+    return long if len(long) <= 158 else short
+
+def listing_title(place):
+    return f"{place[0].upper() + place[1:]} Web Design · Websites from {PRICE_SITE}"
+
+# towns with a verified local client get a line about it (every name here is already in areas_data.py)
+TOWN_DESC = {
+    "kiryas-joel-ny": f"Kiryas Joel web design in English & Yiddish. We built The Haven's site in KJ. Websites {PRICE_SITE}, Premium {PRICE_PREMIUM}. {TERMS}",
+    "monroe-ny": f"Monroe, NY web design. We built the online store for ABC Toys in Monroe. Websites {PRICE_SITE}, Premium {PRICE_PREMIUM}. {TERMS}",
+}
+REGION_LISTING = {
+    "rockland-county-ny": ("Rockland County, NY Web Design · Websites from $350",
+        f"Monsey, Spring Valley, New Square and all of Rockland: websites in English & Yiddish. {PRICE_SITE}, Premium {PRICE_PREMIUM}. {TERMS}"),
+    "orange-county-ny": ("Orange County, NY Web Design · Websites from $350",
+        f"Web design for Kiryas Joel, Monroe, Goshen and Middletown, in English & Yiddish. We built The Haven (KJ) and ABC Toys (Monroe). Websites {PRICE_SITE}, Premium {PRICE_PREMIUM}."),
+    "brooklyn-ny": ("Brooklyn Web Design · Websites from $350",
+        f"Web design for Williamsburg, Borough Park, Crown Heights and Flatbush businesses, in English & Yiddish. Websites {PRICE_SITE}, Premium {PRICE_PREMIUM}."),
+    "queens-ny": ("Web Design in Queens, NY · Websites from $350",
+        f"Website design for Kew Gardens Hills, Forest Hills and Far Rockaway businesses. Websites {PRICE_SITE}, Premium {PRICE_PREMIUM}. {TERMS}"),
+    "westchester-ny": ("Westchester County Web Design · Websites from $350",
+        f"Web design for Westchester County businesses, from New Rochelle to Scarsdale. Websites {PRICE_SITE}, Premium {PRICE_PREMIUM}. {TERMS}"),
+    "staten-island-ny": ("Staten Island Web Design · Websites from $350",
+        f"Website design for Staten Island businesses, from Willowbrook across the island. Websites {PRICE_SITE}, Premium {PRICE_PREMIUM}. {TERMS}"),
+    "long-island-ny": ("Five Towns & Long Island Web Design · From $350",
+        f"Web design for the Five Towns, West Hempstead and Great Neck. Websites {PRICE_SITE}, Premium {PRICE_PREMIUM}. {TERMS}"),
+    "sullivan-county-ny": ("Catskills Web Design · Websites from $350",
+        f"Websites for Catskills businesses in South Fallsburg, Woodbourne and Monticello: rentals, camps and summer shops. Websites {PRICE_SITE}, Premium {PRICE_PREMIUM}."),
+    "ohio": ("Ohio Web Design, Done Remotely · Websites from $350",
+        f"Websites for Ohio businesses, built by phone, WhatsApp and email. We built the site for Mahoning Tower in Youngstown. Websites {PRICE_SITE}, Premium {PRICE_PREMIUM}."),
+}
 
 def town_page(t):
     r = REG[t["region"]]
     place, name = t["place"], t["name"]
     state = STATE_NAME[r["state"]]
     head_name = name[0].upper() + name[1:]
-    title = f"Website Design in {place[0].upper() + place[1:]} | BH Web Solutions"
-    desc = (f"Website design for {name} businesses: custom websites, online stores and booking, live in days. "
-            + ("English & Yiddish. " if t["yiddish"] else "") + "See your design before you pay.")
+    title = listing_title(place)
+    desc = TOWN_DESC.get(t["slug"]) or (
+        f"Website design for {name} businesses, in English & Yiddish: websites {PRICE_SITE}, Premium {PRICE_PREMIUM}. {TERMS}" if t["yiddish"] else
+        fit_desc(f"Website design for {name} businesses: websites {PRICE_SITE}, Premium {PRICE_PREMIUM}, online stores {PRICE_STORE}. {TERMS}",
+                 f"Website design for {name} businesses: websites {PRICE_SITE}, Premium {PRICE_PREMIUM}. {TERMS}"))
     canon = url(t["slug"])
     area_name = re.sub(r"^the ", "", name); area_name = area_name[0].upper() + area_name[1:]
     area = {"@type": "Place" if t["slug"] == "five-towns-ny" else "City", "name": area_name,
@@ -252,8 +292,10 @@ def town_page(t):
 
 def region_page(r):
     place = r["name"]
-    title = f"Website Design in {place}{', NY' if r['state'] == 'NY' else ''} | BH Web Solutions"
-    desc = f"Websites, online stores and booking for businesses across {place}. Live in days, see the design before you pay. English & Yiddish."
+    title, desc = REGION_LISTING.get(r["slug"]) or (
+        listing_title(place),
+        fit_desc(f"Website design for businesses across {place}: websites {PRICE_SITE}, Premium {PRICE_PREMIUM}, online stores {PRICE_STORE}. {TERMS}",
+                 f"Website design for businesses across {place}: websites {PRICE_SITE}, Premium {PRICE_PREMIUM}. {TERMS}"))
     canon = url(r["slug"])
     towns = [T[s] for s in r["towns"]]
     area = {"@type": "State" if r["slug"] in ("new-jersey", "ohio") else "AdministrativeArea", "name": r["full"]}
@@ -299,8 +341,9 @@ def region_page(r):
     return head(title, desc, canon, schema) + body + foot()
 
 def hub_page():
-    title = "Areas We Serve: Website Design for Jewish Communities Across the US | BH Web Solutions"
-    desc = "Websites, online stores and booking for businesses in Rockland, Orange County, Brooklyn, Queens, Long Island, New Jersey, Baltimore, Chicago, Miami, LA and Ohio."
+    title = "Areas We Serve: Website Design for Jewish Communities"
+    desc = (f"Website design in Rockland, Orange County, Brooklyn, Queens, Long Island, NJ, Baltimore, Chicago, Miami, LA and Ohio. "
+            f"Websites from {PRICE_SITE}, English & Yiddish.")
     canon = url("")
     area = [{"@type": "AdministrativeArea", "name": r["full"]} for r in REGIONS]
     schema = [business(area), crumbs([("Home", SITE + "/"), ("Areas we serve", canon)])]
