@@ -500,8 +500,8 @@ town("toms-river-nj", "Toms River", "Toms River, NJ", "new-jersey",
       "Fast pages on phones"],
      "home services, contractors, retail, offices",
      ["lakewood-nj", "jackson-nj"],
-     ("Will people searching nearby find me?",
-      "We build every page so Google understands your service and area, and loads fast on phones, which is what local search rewards."))
+     ("Can my site help people nearby find me?",
+      "It can help. We build every page so Google understands your service and area, and it loads fast on phones. Nobody can promise where Google places you, and we don't."))
 town("howell-nj", "Howell", "Howell, NJ", "new-jersey",
      "Howell, just north of Lakewood, is growing quickly with new families and home businesses. A website gives a new business a professional start.",
      ["Starter sites, usually live within days",
