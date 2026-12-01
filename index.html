@@ -20,14 +20,15 @@
 <meta property="og:image:alt" content="BH Web Solutions: websites that make your business look established">
 <meta name="twitter:card" content="summary_large_image">
 <!-- bh:head -->
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0c111b">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&amp;family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="/css/site.css?v=20261124a">
+<link rel="stylesheet" href="/css/site.css?v=20261201a">
+<script>/* dark mode (Dec 1 2026, his words "dark mode should be default"): dark unless this browser chose light; the Light mode / Dark mode buttons switch it. Without JavaScript (and on paper) the page is light. */(function(d){d.className+=' bh-js';var s=null;try{s=localStorage.getItem('bh-theme')}catch(e){}if(s!=='light'){d.setAttribute('data-theme','dark')}d.addEventListener('click',function(e){var t=e.target;while(t&&t!==d){if(t.getAttribute&&t.getAttribute('data-theme-btn')!==null){var k=d.getAttribute('data-theme')!=='dark';if(k){d.setAttribute('data-theme','dark')}else{d.removeAttribute('data-theme')}try{if(k){localStorage.removeItem('bh-theme')}else{localStorage.setItem('bh-theme','light')}}catch(x){}return}t=t.parentNode}},false)})(document.documentElement)</script>
 <!-- Google Analytics (property bhwebs.com, his ask Nov 16 2026) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJQ1YQ86ZX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PJQ1YQ86ZX');</script>
@@ -36,21 +37,21 @@
 <style>/* reviews by type (Nov 23 2026, his ask): chips + 6 per type (3 on phones) + Show all; cards get avatar initials + type line */
 .rvchips{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;margin:0 auto 26px;max-width:940px}
 .rvchips:empty{display:none}
-.rvchips button{display:-webkit-inline-box;display:-webkit-inline-flex;display:inline-flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;margin:0 5px 10px;padding:9px 16px;min-height:44px;border-radius:999px;background:#fff;border:1.5px solid #ccd3e1;font:inherit;font-size:15px;font-weight:700;color:#11161f;cursor:pointer}
-.rvchips button span{margin-left:8px;padding:2px 8px;border-radius:999px;background:#eef1ff;font-size:12.5px;color:#1f3bd6}
-.rvchips button:hover{border-color:#11161f}
-.rvchips button.on{background:#2b4eff;border-color:#2b4eff;color:#fff}
-.rvchips button.on span{background:rgba(255,255,255,.22);color:#fff}
+.rvchips button{display:-webkit-inline-box;display:-webkit-inline-flex;display:inline-flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;margin:0 5px 10px;padding:9px 16px;min-height:44px;border-radius:999px;background:var(--card);border:1.5px solid var(--line2);font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
+.rvchips button span{margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--soft);font-size:12.5px;color:var(--ink)}
+.rvchips button:hover{border-color:var(--ink)}
+.rvchips button.on{background:var(--btn);border-color:var(--btn);color:#fff}
+.rvchips button.on span{background:rgba(0,0,0,.28);color:#fff}
 .rev .rtop{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-webkit-align-items:center;align-items:center;margin-bottom:12px}
 .rev .rtop .rstars{margin:0 12px 0 0}
-.rev .rtags{display:block;width:100%;margin-top:6px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5c6672}
-.rev .rwho{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid #e3e7f0}
+.rev .rtags{display:block;width:100%;margin-top:6px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.rev .rwho{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .rev .rav{-webkit-box-flex:0;-webkit-flex:none;flex:none;width:42px;height:42px;margin-right:12px;border-radius:50%;line-height:42px;text-align:center;font-weight:800;font-size:14px;color:#fff;background:#2b4eff}
-.rev .rav1{background:#7c3aed}.rev .rav2{background:#e5432a}.rev .rav3{background:#4e8f2c}
+.rev .rav1{background:#7c3aed}.rev .rav2{background:#c8361b}.rev .rav3{background:#3a7524}
 .rev .rm{padding-top:0}
 .rvmore-wrap{margin:6px 0 0;text-align:center}
-.rvmore{display:inline-block;padding:12px 24px;min-height:46px;border-radius:999px;background:#fff;border:1.5px solid #11161f;font:inherit;font-size:15.5px;font-weight:700;color:#11161f;cursor:pointer}
-.rvmore:hover{background:#11161f;color:#fff}
+.rvmore{display:inline-block;padding:12px 24px;min-height:46px;border-radius:999px;background:var(--card);border:1.5px solid var(--ink);font:inherit;font-size:15.5px;font-weight:700;color:var(--ink);cursor:pointer}
+.rvmore:hover{background:var(--ink);color:var(--bg)}
 .rvmore[hidden]{display:none}
 @media (max-width:760px){
   .rvchips{-webkit-flex-wrap:nowrap;flex-wrap:nowrap;-webkit-box-pack:start;-webkit-justify-content:flex-start;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -16px 18px;padding:2px 16px 6px}
@@ -87,7 +88,7 @@
 <!-- /bh:svg -->
 
 <!-- bh:header -->
-<a class="gct-strip" href="https://goldchoicetech.com/" target="_blank" rel="noopener">Do you want business software? <b>See Gold Choice Tech<span class="ar" aria-hidden="true">→</span></b></a>
+<div class="topbar"><a class="gct-strip" href="https://goldchoicetech.com/" target="_blank" rel="noopener">Do you want business software? <b>See Gold Choice Tech<span class="ar" aria-hidden="true">→</span></b></a><button class="theme-btn theme-btn--bar" type="button" data-theme-btn><span class="i-moon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark mode</span><span class="i-sun"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>Light mode</span></button></div>
 <header class="mast">
   <div class="mast-in">
     <a class="brand" href="/" aria-label="BH Web Solutions, home"><svg aria-hidden="true" focusable="false"><use xlink:href="#bh-c" href="#bh-c"/></svg><span>BH Web Solutions</span></a>
@@ -106,6 +107,7 @@
     <a href="/about">About</a>
     <a href="/#questions">Questions</a>
     <a class="tel-m" href="tel:8455766607">(845) 576-6607</a>
+    <button class="theme-btn theme-btn--menu" type="button" data-theme-btn><span class="i-moon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark mode</span><span class="i-sun"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>Light mode</span></button>
   </nav>
 </header>
 <!-- /bh:header -->

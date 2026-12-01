@@ -19,7 +19,7 @@
 .gtopics{margin:30px 0 0;font-size:0;line-height:0}
 .gtopics .gcount,.gtopics a{display:inline-block;vertical-align:middle;margin:0 8px 10px 0;font-size:15px;line-height:1.3}
 .gtopics .gcount{margin-right:14px;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
-.gtopics a{padding:11px 18px 11px 16px;min-height:44px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-weight:700;color:var(--ink);text-decoration:none;-webkit-box-shadow:0 6px 18px -12px rgba(17,22,31,.35);box-shadow:0 6px 18px -12px rgba(17,22,31,.35)}
+.gtopics a{padding:11px 18px 11px 16px;min-height:44px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-weight:700;color:var(--ink);text-decoration:none;-webkit-box-shadow:0 6px 18px -12px rgba(17,22,31,.35);box-shadow:0 6px 18px -12px rgba(17,22,31,.35)}
 .gtopics a:before{content:"";display:inline-block;vertical-align:1px;width:8px;height:8px;margin-right:9px;border-radius:50%;background:#2b4eff}
 .gtopics a:nth-of-type(2):before{background:#ff5c39}
 .gtopics a:nth-of-type(3):before{background:#6cb33f}
@@ -28,7 +28,7 @@
 /* ---------- body: the "About this guide" card (sticky beside the text on desktop) + the reading column ---------- */
 .gbody{padding-bottom:120px}
 .gcols{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:start;-webkit-align-items:flex-start;align-items:flex-start}
-.gside{position:relative;overflow:hidden;width:30%;-webkit-flex:none;flex:none;margin-right:56px;padding:30px 28px 28px;background:#fff;border:1px solid var(--line);border-radius:22px;
+.gside{position:relative;overflow:hidden;width:30%;-webkit-flex:none;flex:none;margin-right:56px;padding:30px 28px 28px;background:var(--card);border:1px solid var(--line);border-radius:22px;
   -webkit-box-shadow:0 2px 6px rgba(17,22,31,.04),0 16px 36px -22px rgba(17,22,31,.3);box-shadow:0 2px 6px rgba(17,22,31,.04),0 16px 36px -22px rgba(17,22,31,.3)}
 .gside:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(100deg,#2b4eff,#7c3aed 38%,#ff5c39 72%,#ffc53d);background:var(--grad)}
 .gk{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;margin:0 0 14px;font-size:12.5px;font-weight:800;line-height:1.35;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
@@ -52,7 +52,7 @@
 .gbody .prose h2:before{counter-increment:gh;content:counter(gh,decimal-leading-zero);display:table;margin:0 0 16px;padding:5px 11px 4px;border-radius:999px;background:#eef1ff;color:#1f3bd6;font-family:var(--sans);font-size:12.5px;font-weight:800;line-height:1.3;letter-spacing:.04em}
 .gbody .prose h2:nth-of-type(4n+2):before{background:#f3ecff;color:#6a2ed6}
 .gbody .prose h2:nth-of-type(4n+3):before{background:#fff0eb;color:#c8361b}
-.gbody .prose h2:nth-of-type(4n):before{background:#ecf6e4;color:#3a7524}
+.gbody .prose h2:nth-of-type(4n):before{background:#ecf6e4;color:var(--link)}
 .gbody .prose h3{font-size:26px;line-height:1.12;letter-spacing:-.012em;margin:42px 0 12px}
 .gbody .prose h2+h3{margin-top:10px}
 .gbody .prose a{color:#1f3bd6;text-decoration:underline;-webkit-text-decoration-color:rgba(43,78,255,.35);text-decoration-color:rgba(43,78,255,.35);text-underline-offset:3px}
@@ -66,20 +66,20 @@
 .gbody .prose ul>li:before{content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;border-radius:50%;background:#2b4eff}
 .gbody .prose ol{list-style:none;padding:0;counter-reset:gli}
 .gbody .prose ol>li{position:relative;padding-left:46px;margin:0 0 .7em;counter-increment:gli}
-.gbody .prose ol>li:before{content:counter(gli,decimal-leading-zero);position:absolute;left:0;top:.2em;min-width:32px;padding:3px 0 2px;border-radius:999px;background:#ecf6e4;color:#3a7524;text-align:center;font-family:var(--sans);font-size:12.5px;font-weight:800;line-height:1.4}
+.gbody .prose ol>li:before{content:counter(gli,decimal-leading-zero);position:absolute;left:0;top:.2em;min-width:32px;padding:3px 0 2px;border-radius:999px;background:#ecf6e4;color:var(--link);text-align:center;font-family:var(--sans);font-size:12.5px;font-weight:800;line-height:1.4}
 /* the example banners quoted in the Shabbos guide (site.css draws the tinted box with the violet edge) */
 .gbody .prose blockquote{font-size:22px}
 .gbody .prose blockquote p:last-child{margin-bottom:0}
 /* asides: the key point is a white card with the gradient bar; the not-legal-advice note is a quiet tinted box */
-.gbody .prose .callout{position:relative;overflow:hidden;margin:40px 0;padding:32px 32px 28px;background:#fff;border:1px solid var(--line);border-radius:22px;font-family:var(--serif);font-size:22px;line-height:1.4;letter-spacing:-.005em;
+.gbody .prose .callout{position:relative;overflow:hidden;margin:40px 0;padding:32px 32px 28px;background:var(--card);border:1px solid var(--line);border-radius:22px;font-family:var(--serif);font-size:22px;line-height:1.4;letter-spacing:-.005em;
   -webkit-box-shadow:0 2px 6px rgba(17,22,31,.04),0 16px 36px -22px rgba(17,22,31,.3);box-shadow:0 2px 6px rgba(17,22,31,.04),0 16px 36px -22px rgba(17,22,31,.3)}
 .gbody .prose .callout:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(100deg,#2b4eff,#7c3aed 38%,#ff5c39 72%,#ffc53d);background:var(--grad)}
 .gbody .prose .callout strong{font-weight:600;color:#1f3bd6}
 .gbody .prose .callout p:last-child,.gbody .prose .disclaimer p:last-child{margin-bottom:0}
-.gbody .prose .disclaimer{margin:40px 0;padding:20px 24px;border-radius:18px;background:#f6f7fb;border:1px solid var(--line);font-size:15.5px;line-height:1.55;color:var(--ink2)}
+.gbody .prose .disclaimer{margin:40px 0;padding:20px 24px;border-radius:18px;background:var(--bg2);border:1px solid var(--line);font-size:15.5px;line-height:1.55;color:var(--ink2)}
 .gbody .prose .disclaimer strong{color:var(--ink)}
 /* tables: a rounded white card that scrolls inside itself on small screens, never the page */
-.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:30px 0 34px;background:#fff;border:1px solid var(--line);border-radius:18px;
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:30px 0 34px;background:var(--card);border:1px solid var(--line);border-radius:18px;
   -webkit-box-shadow:0 2px 6px rgba(17,22,31,.04),0 16px 36px -22px rgba(17,22,31,.3);box-shadow:0 2px 6px rgba(17,22,31,.04),0 16px 36px -22px rgba(17,22,31,.3)}
 .gbody .prose table{width:100%;margin:0;border-collapse:collapse;font-size:15.5px;line-height:1.45}
 .gbody .prose th{font-family:var(--sans);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);text-align:left;vertical-align:bottom;padding:14px 18px 12px;background:#eef1ff;border-bottom:0}
@@ -88,18 +88,18 @@
 .gbody .prose td:first-child{font-weight:600}
 
 /* ---------- guide cards (hub + keep reading): white, rounded, the gradient top bar, a coloured numeral ---------- */
-.grel{background-color:#f6f7fb;background-image:radial-gradient(ellipse at 100% 0%,rgba(255,92,57,.06),rgba(255,92,57,0) 40%),radial-gradient(ellipse at 0% 100%,rgba(43,78,255,.05),rgba(43,78,255,0) 40%)}
+.grel{background-color:var(--bg2);background-image:radial-gradient(ellipse at 100% 0%,rgba(255,92,57,.06),rgba(255,92,57,0) 40%),radial-gradient(ellipse at 0% 100%,rgba(43,78,255,.05),rgba(43,78,255,0) 40%)}
 .grel.sec,.ghub.sec{padding-top:88px;padding-bottom:96px}
-.ghub:nth-of-type(odd){background-color:#f6f7fb;background-image:radial-gradient(ellipse at 100% 0%,rgba(124,58,237,.06),rgba(124,58,237,0) 42%),radial-gradient(ellipse at 0% 100%,rgba(43,78,255,.05),rgba(43,78,255,0) 40%)}
+.ghub:nth-of-type(odd){background-color:var(--bg2);background-image:radial-gradient(ellipse at 100% 0%,rgba(124,58,237,.06),rgba(124,58,237,0) 42%),radial-gradient(ellipse at 0% 100%,rgba(43,78,255,.05),rgba(43,78,255,0) 40%)}
 .ghub .sec-head p{max-width:30em}
 .gcards{list-style:none;margin:0 -11px;padding:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
 .gcards li{width:33.333%;padding:0 11px 22px;display:-webkit-box;display:-webkit-flex;display:flex}
 .ghub .gcards li{width:50%}
 .ghub .gcards li:last-child:nth-child(odd){width:100%}
-.gcards a{position:relative;overflow:hidden;-webkit-box-flex:1;-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;-webkit-box-align:start;-webkit-align-items:flex-start;align-items:flex-start;padding:32px 30px 26px;color:var(--ink);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:22px;
+.gcards a{position:relative;overflow:hidden;-webkit-box-flex:1;-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;-webkit-box-align:start;-webkit-align-items:flex-start;align-items:flex-start;padding:32px 30px 26px;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:22px;
   -webkit-box-shadow:0 2px 6px rgba(17,22,31,.04),0 16px 36px -22px rgba(17,22,31,.3);box-shadow:0 2px 6px rgba(17,22,31,.04),0 16px 36px -22px rgba(17,22,31,.3)}
 .gcards a:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(100deg,#2b4eff,#7c3aed 38%,#ff5c39 72%,#ffc53d);background:var(--grad)}
-.gcards a:hover,.gcards a:focus{border-color:#ccd3e1;-webkit-box-shadow:0 2px 6px rgba(17,22,31,.05),0 26px 50px -24px rgba(43,78,255,.45);box-shadow:0 2px 6px rgba(17,22,31,.05),0 26px 50px -24px rgba(43,78,255,.45)}
+.gcards a:hover,.gcards a:focus{border-color:var(--line2);-webkit-box-shadow:0 2px 6px rgba(17,22,31,.05),0 26px 50px -24px rgba(43,78,255,.45);box-shadow:0 2px 6px rgba(17,22,31,.05),0 26px 50px -24px rgba(43,78,255,.45)}
 /* the numeral: a solid logo-colour badge, in turn (ink on coral / green / sun, white on cobalt / violet) */
 .gcards .n{display:inline-block;min-width:38px;height:38px;line-height:38px;margin-bottom:18px;padding:0 6px;border-radius:12px;text-align:center;font-size:13px;font-weight:800;letter-spacing:.02em;background:#2b4eff;color:#fff}
 .gcards li:nth-child(5n+2) .n{background:#ff5c39;color:#11161f}
@@ -110,7 +110,7 @@
 .gcards .nm{display:block;font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.15;letter-spacing:-.015em}
 .ghub .gcards .nm{font-size:27px}
 .gcards .gd{display:block;margin-top:10px;max-width:40em;font-size:16px;line-height:1.5;color:var(--ink2)}
-.gcards .tr{margin-top:auto;padding-top:20px;font-size:15.5px;font-weight:700;color:#376d22;white-space:nowrap}
+.gcards .tr{margin-top:auto;padding-top:20px;font-size:15.5px;font-weight:700;color:var(--link);white-space:nowrap}
 .gcards .tr .ar{display:inline-block;margin-left:8px}
 .gcards a:hover .nm,.gcards a:focus .nm{color:#1f3bd6}
 
@@ -172,7 +172,7 @@
   .gbody .prose th{padding:12px 14px 10px}
   .gbody .prose td{padding:12px 14px}
   /* a soft edge shadow says "swipe for more" and disappears at the end of the table */
-  .table-scroll{border-radius:16px;background:linear-gradient(90deg,#fff 30%,rgba(255,255,255,0)) 0 0/28px 100% no-repeat,linear-gradient(270deg,#fff 30%,rgba(255,255,255,0)) 100% 0/28px 100% no-repeat,radial-gradient(farthest-side at 0 50%,rgba(17,22,31,.16),rgba(17,22,31,0)) 0 0/12px 100% no-repeat,radial-gradient(farthest-side at 100% 50%,rgba(17,22,31,.16),rgba(17,22,31,0)) 100% 0/12px 100% no-repeat,#fff;background-attachment:local,local,scroll,scroll,scroll}
+  .table-scroll{border-radius:16px;background:linear-gradient(90deg,var(--card) 30%,var(--card-0)) 0 0/28px 100% no-repeat,linear-gradient(270deg,var(--card) 30%,var(--card-0)) 100% 0/28px 100% no-repeat,radial-gradient(farthest-side at 0 50%,rgba(17,22,31,.16),rgba(17,22,31,0)) 0 0/12px 100% no-repeat,radial-gradient(farthest-side at 100% 50%,rgba(17,22,31,.16),rgba(17,22,31,0)) 100% 0/12px 100% no-repeat,var(--card);background-attachment:local,local,scroll,scroll,scroll}
   .grel.sec,.ghub.sec{padding-top:60px;padding-bottom:72px}
   .gcards{margin:0}
   .gcards li,.ghub .gcards li{width:100%;padding:0 0 14px}
@@ -205,20 +205,20 @@
    logo-colour look above comes back.
    ========================================================================== */
 .gtopics a{-webkit-box-shadow:none;box-shadow:none}
-.gtopics a:before,.gtopics a:nth-of-type(n):before{background:#11161f}
-.gtopics a:hover,.gtopics a:focus{border-color:#43822a;color:#376d22}
+.gtopics a:before,.gtopics a:nth-of-type(n):before{background:var(--ink)}
+.gtopics a:hover,.gtopics a:focus{border-color:#43822a;color:var(--link)}
 .gside,.gbody .prose .callout,.gcards a{-webkit-box-shadow:none;box-shadow:none}
 .gside:before,.gbody .prose .callout:before,.gcards a:before{content:none}
-.gk:before,.g-heimish .gk:before,.g-decisions .gk:before{background:#11161f}
-.gbody .prose h2:before,.gbody .prose h2:nth-of-type(n):before{background:#f1f3f7;color:#11161f}
-.gbody .prose a{color:#376d22;-webkit-text-decoration-color:rgba(55,109,34,.4);text-decoration-color:rgba(55,109,34,.4)}
-.gbody .prose a:hover{-webkit-text-decoration-color:#376d22;text-decoration-color:#376d22}
-.gbody .prose code{background:#f1f3f7}
-.gbody .prose ul>li:before{background:#11161f}
-.gbody .prose ol>li:before{background:#f1f3f7;color:#11161f}
-.gbody .prose .callout strong{color:#11161f}
-.gbody .prose th{background:#f1f3f7}
+.gk:before,.g-heimish .gk:before,.g-decisions .gk:before{background:var(--ink)}
+.gbody .prose h2:before,.gbody .prose h2:nth-of-type(n):before{background:var(--soft);color:var(--ink)}
+.gbody .prose a{color:var(--link);-webkit-text-decoration-color:rgba(55,109,34,.4);text-decoration-color:rgba(55,109,34,.4)}
+.gbody .prose a:hover{-webkit-text-decoration-color:var(--link);text-decoration-color:var(--link)}
+.gbody .prose code{background:var(--soft)}
+.gbody .prose ul>li:before{background:var(--ink)}
+.gbody .prose ol>li:before{background:var(--soft);color:var(--ink)}
+.gbody .prose .callout strong{color:var(--ink)}
+.gbody .prose th{background:var(--soft)}
 .grel,.ghub:nth-of-type(odd){background-image:none}
 .gcards a:hover,.gcards a:focus{border-color:#43822a;-webkit-box-shadow:none;box-shadow:none}
-.gcards .n,.gcards li:nth-child(n) .n{background:#f1f3f7;color:#11161f}
-.gcards a:hover .nm,.gcards a:focus .nm{color:#376d22}
+.gcards .n,.gcards li:nth-child(n) .n{background:var(--soft);color:var(--ink)}
+.gcards a:hover .nm,.gcards a:focus .nm{color:var(--link)}

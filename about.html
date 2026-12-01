@@ -20,14 +20,15 @@
 <meta property="og:site_name" content="BH Web Solutions">
 <meta name="twitter:card" content="summary_large_image">
 <!-- bh:head -->
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0c111b">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&amp;family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="/css/site.css?v=20261124a">
+<link rel="stylesheet" href="/css/site.css?v=20261201a">
+<script>/* dark mode (Dec 1 2026, his words "dark mode should be default"): dark unless this browser chose light; the Light mode / Dark mode buttons switch it. Without JavaScript (and on paper) the page is light. */(function(d){d.className+=' bh-js';var s=null;try{s=localStorage.getItem('bh-theme')}catch(e){}if(s!=='light'){d.setAttribute('data-theme','dark')}d.addEventListener('click',function(e){var t=e.target;while(t&&t!==d){if(t.getAttribute&&t.getAttribute('data-theme-btn')!==null){var k=d.getAttribute('data-theme')!=='dark';if(k){d.setAttribute('data-theme','dark')}else{d.removeAttribute('data-theme')}try{if(k){localStorage.removeItem('bh-theme')}else{localStorage.setItem('bh-theme','light')}}catch(x){}return}t=t.parentNode}},false)})(document.documentElement)</script>
 <!-- Google Analytics (property bhwebs.com, his ask Nov 16 2026) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJQ1YQ86ZX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PJQ1YQ86ZX');</script>
@@ -61,21 +62,21 @@
 .sig em:before{content:"";display:inline-block;width:26px;height:3px;border-radius:2px;background:rgba(255,255,255,.6);margin-right:12px;vertical-align:.32em}
 .sig span{display:block;margin-top:10px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#fff}
 .ab-story .ways{margin-top:64px}
-#why{background-color:#f6f7fb;background-image:none}
+#why{background-color:var(--bg2);background-image:none}
 /* who: white cards with the gradient bar, a coloured numeral badge and a green arrow */
 .who{margin:0 -11px;-webkit-box-pack:start;-webkit-justify-content:flex-start;justify-content:flex-start}
 .idx.who li{display:-webkit-box;display:-webkit-flex;display:flex;width:31.3%;width:calc(33.333% - 22px);margin:0 11px 22px}
 .who a{-webkit-box-flex:1;-webkit-flex:1 1 auto;flex:1 1 auto;display:block;position:relative;overflow:hidden;min-height:0;padding:30px 28px 28px;border:1px solid var(--line);border-radius:22px;-webkit-box-shadow:none;box-shadow:none}
 .who a:before{content:none}
-.who li:nth-child(5n+1) .n{background:#f1f3f7;color:#11161f}
-.who li:nth-child(5n+2) .n{background:#f1f3f7;color:#11161f}
-.who li:nth-child(5n+3) .n{background:#f1f3f7;color:#11161f}
-.who li:nth-child(5n+4) .n{background:#f1f3f7;color:#11161f}
-.who li:nth-child(5n) .n{background:#f1f3f7;color:#11161f}
+.who li:nth-child(5n+1) .n{background:var(--soft);color:var(--ink)}
+.who li:nth-child(5n+2) .n{background:var(--soft);color:var(--ink)}
+.who li:nth-child(5n+3) .n{background:var(--soft);color:var(--ink)}
+.who li:nth-child(5n+4) .n{background:var(--soft);color:var(--ink)}
+.who li:nth-child(5n) .n{background:var(--soft);color:var(--ink)}
 .who .n{display:inline-block;min-width:38px;height:38px;line-height:38px;margin:0;padding:0 6px;border-radius:12px;font-size:13px}
 .who .nm{display:block;margin-top:16px;font-weight:600;font-size:24px;line-height:1.15}
 .who .tr{display:block;margin:8px 0 0;padding:0;font-size:16px;font-weight:400;line-height:1.5;text-align:left}
-.who .go{position:absolute;top:30px;right:26px;width:38px;height:38px;line-height:38px;border-radius:50%;background:#ecf6e4;color:#376d22;text-align:center;font-size:16px}
+.who .go{position:absolute;top:30px;right:26px;width:38px;height:38px;line-height:38px;border-radius:50%;background:var(--ok-soft);color:var(--link);text-align:center;font-size:16px}
 .who a:hover .go,.who a:focus .go{background:#43822a;color:#fff}
 /* places: centred white pills (live area pills) */
 .places{max-width:1000px;margin:0 auto;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}
@@ -160,7 +161,7 @@
 <!-- /bh:svg -->
 
 <!-- bh:header -->
-<a class="gct-strip" href="https://goldchoicetech.com/" target="_blank" rel="noopener">Do you want business software? <b>See Gold Choice Tech<span class="ar" aria-hidden="true">→</span></b></a>
+<div class="topbar"><a class="gct-strip" href="https://goldchoicetech.com/" target="_blank" rel="noopener">Do you want business software? <b>See Gold Choice Tech<span class="ar" aria-hidden="true">→</span></b></a><button class="theme-btn theme-btn--bar" type="button" data-theme-btn><span class="i-moon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark mode</span><span class="i-sun"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>Light mode</span></button></div>
 <header class="mast">
   <div class="mast-in">
     <a class="brand" href="/" aria-label="BH Web Solutions, home"><svg aria-hidden="true" focusable="false"><use xlink:href="#bh-c" href="#bh-c"/></svg><span>BH Web Solutions</span></a>
@@ -179,6 +180,7 @@
     <a href="/about" aria-current="page">About</a>
     <a href="/#questions">Questions</a>
     <a class="tel-m" href="tel:8455766607">(845) 576-6607</a>
+    <button class="theme-btn theme-btn--menu" type="button" data-theme-btn><span class="i-moon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark mode</span><span class="i-sun"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>Light mode</span></button>
   </nav>
 </header>
 <!-- /bh:header -->

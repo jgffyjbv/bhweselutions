@@ -1073,3 +1073,180 @@ html.peek-on,html.peek-on body{overflow:hidden}
 @media (max-width:480px){
   .gct-strip{font-size:13.5px;padding:8px 10px 9px}
 }
+
+/* ============================================================================
+   HOUSE LOOK + DARK MODE (Dec 1 2026, his ask: "redo both to rematch the doctrine, but still focus on clarity").
+   The doctrine's house look in BH's own colours: white ground (never beige), navy dark bands, the one green on
+   clickable things, the BH logo unchanged, Fraunces 600 headings + Hanken text. From the house look: a solid
+   header under a thin dark top strip, the moving hero as a dark shade with the words straight on it and a wave
+   into the page, small caps labels with a thin line, capital pill buttons, 92 / 62 px between sections.
+   Clarity: darker grey text (7:1), nothing hidden, one main button. Every light surface reads a TOKEN, so dark
+   mode only changes token values. DARK by default (his words Dec 1 2026: "dark mode should be default"): the head
+   script sets data-theme="dark" unless this browser chose "Light mode" (saved as bh-theme=light); no JavaScript and print = light. Delete this block to get the Nov 16 look back.
+   ============================================================================ */
+:root{
+  --bg:#ffffff;--bg-top:#f3f4f8;--bg2:#f6f7fb;--bg2-0:rgba(246,247,251,0);--card:#ffffff;--card-0:rgba(255,255,255,0);--soft:#f1f3f7;--soft-0:rgba(241,243,247,0);
+  --tint:#eef1ff;--field:#f6f7fb;--ink:#11161f;--ink2:#4d5764;--muted:#4d5764;--line:#e3e7f0;--line2:#ccd3e1;
+  --link:#376d22;--focus:#376d22;--ok-soft:#ecf6e4;--req:#c4351c;--err-bg:#fdf0ef;--err-ink:#8c1d18;
+  --hero:#0c1233;--night:#0f1640;--night2:#1b2563;--strip:#0a0e24;
+  color-scheme:light;
+}
+@media screen{
+  :root[data-theme="dark"]{
+    --bg:#0c111b;--bg-top:#101827;--bg2:#111826;--bg2-0:rgba(17,24,38,0);--card:#161e2c;--card-0:rgba(22,30,44,0);--soft:#1f2838;--soft-0:rgba(31,40,56,0);
+    --tint:#1a2340;--field:#111926;--ink:#e9edf3;--ink2:#b0bac7;--muted:#b0bac7;--line:#263042;--line2:#3a4760;
+    --link:#9fd47a;--focus:#9fd47a;--ok-soft:#1d2a1a;--req:#ff9b85;--err-bg:#2f1a17;--err-ink:#f6bcae;
+    --night:#121b4c;--night2:#22307a;--strip:#060914;
+    color-scheme:dark;
+  }
+}
+
+/* ---------- ground, text, focus ---------- */
+html{background:var(--bg)}
+body{color:var(--ink);background-color:var(--bg);background-image:linear-gradient(180deg,var(--bg-top) 0%,var(--bg) 100%)}
+a:focus,button:focus,input:focus,select:focus,textarea:focus,label:focus{outline-color:var(--focus)}
+h1,h2,h3{font-weight:600;letter-spacing:-.018em}
+h1 em,h2 em,.pull em,.field .big em{font-weight:500}
+.sec{padding:92px 0}
+.sec.tight{padding-bottom:64px}
+
+/* ---------- labels: small capitals with a thin line (house look), never a coloured dot ---------- */
+.eyebrow{font-weight:700;letter-spacing:.2em;color:var(--ink2)}
+.eyebrow .rule,.hero .eyebrow .rule{width:28px;height:1px;border-radius:0;background:currentColor;margin-right:12px}
+.rh{font-weight:700;letter-spacing:.22em;color:var(--ink2)}
+.rh>:first-child:before,section:nth-of-type(n) .rh>:first-child:before{width:28px;height:1px;border-radius:0;background:currentColor;margin-right:12px}
+.rh>:first-child:after{content:"";display:block;width:28px;height:1px;background:currentColor;margin-left:12px;-webkit-flex:none;flex:none}
+.dark .rh,.call .rh,.fit-band .rh{color:#c9d2ea}
+.dark .wrap>.rh>:first-child:before,.call .wrap>.rh>:first-child:before,.fit-band .wrap>.rh>:first-child:before{background:currentColor}
+.rh>a{color:var(--link)}
+
+/* ---------- buttons: capital pills (house look); the green stays the only accent ---------- */
+.btn{font-size:14.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:16px 28px 16px}
+.btn-lg{font-size:15px;padding:18px 32px}
+.btn .ar{letter-spacing:0}
+.sec-more{background:var(--card);color:var(--ink)}
+.phead .actions .tlink{background:var(--card);color:var(--ink)}
+.sec-more:hover,.sec-more:focus,.tlink:hover,.tlink:focus,.tel:hover{color:var(--link)}
+.tlink .ar,.idx .go{color:var(--link)}
+.facts dd a,.card a,.ways a,.faq .a a,.prose a,.fr-n a,.csuccess a:not(.btn){color:var(--link)}
+.facts dd a:hover{color:var(--ink)}
+
+/* ---------- the thin dark top strip (software link + the dark mode switch) and a solid header ---------- */
+.topbar{position:relative;z-index:41;background:var(--strip)}
+.topbar .gct-strip{background:transparent;padding-left:150px;padding-right:150px}
+.theme-btn{display:none}
+.theme-btn svg{display:inline-block;width:15px;height:15px;margin-right:7px;vertical-align:-3px}
+.theme-btn .i-sun{display:none}
+:root[data-theme="dark"] .theme-btn .i-sun{display:inline}
+:root[data-theme="dark"] .theme-btn .i-moon{display:none}
+.bh-js .theme-btn--bar{display:block;position:absolute;right:16px;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);margin:0;padding:6px 4px;background:none;border:0;color:#c9d2ea;font-family:var(--sans);font-size:13.5px;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer}
+.theme-btn--bar:hover{color:#fff;text-decoration:underline}
+.theme-btn--bar:focus{outline-color:#9fd47a}
+@media (min-width:1257px){.bh-js .theme-btn--bar{right:calc((100% - 1200px) / 2)}}
+.mast{height:auto;padding:0;pointer-events:auto;background:var(--bg);border-bottom:1px solid var(--line)}
+.mast-in{width:auto;max-width:1256px;height:76px;margin:0 auto;padding:0 28px;background:var(--bg);border:0;border-radius:0;-webkit-box-shadow:none;box-shadow:none}
+@supports ((-webkit-backdrop-filter:blur(2px)) or (backdrop-filter:blur(2px))){
+  .mast-in{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .nav-m a{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+.brand{margin-right:auto}
+.nav a{font-size:15.5px;font-weight:600;border-radius:8px}
+.nav a:hover{background:var(--soft)}
+.nav a[aria-current],.nav-m a[aria-current]{background:var(--soft);color:var(--ink)}
+.mast .btn{font-size:13px;padding:13px 18px 13px;letter-spacing:.06em}
+
+/* ---------- hero: the client sites move behind a dark navy shade; the words sit straight on it ---------- */
+.hero{margin-top:0;padding:76px 0 132px;min-height:0;background:var(--hero);
+  -webkit-mask:linear-gradient(#000,#000) 50% 0/100% calc(100% - 47px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V22C1200 48 940 46 700 22S240 2 0 26Z'/%3E%3C/svg%3E") 50% 100%/100% 48px no-repeat;
+  mask:linear-gradient(#000,#000) 50% 0/100% calc(100% - 47px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V22C1200 48 940 46 700 22S240 2 0 26Z'/%3E%3C/svg%3E") 50% 100%/100% 48px no-repeat}
+.hslides{background:var(--hero)}
+.hero-scrim{background:linear-gradient(90deg,rgba(12,18,51,.96) 0%,rgba(12,18,51,.88) 36%,rgba(12,18,51,.46) 66%,rgba(12,18,51,.16) 100%)}
+.hero-panel,.hero-panel:not(#x){max-width:640px;background:none;border:0;border-radius:0;padding:0;-webkit-box-shadow:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hero .eyebrow{display:-webkit-box;display:-webkit-flex;display:flex;background:none;border:0;border-radius:0;padding:0;-webkit-box-shadow:none;box-shadow:none;font-size:12.5px;font-weight:700;letter-spacing:.2em;color:#c9d2ea;margin-bottom:22px}
+.hero .eyebrow .rule{background:#c9d2ea}
+.hero h1{color:#fff}
+.hero .lede{color:#e6eaf3}
+.hero .proof{color:#e6eaf3}
+.hero .proof li:before{border-left-color:#fff;border-bottom-color:#fff}
+.hero .proof .price,.hero .proof .hl{background:#fff;color:#11161f;border:0}
+.hero .proof .price:before,.hero .proof .hl:before{border-left-color:#11161f;border-bottom-color:#11161f}
+.hero-rating{background:#fff;color:#11161f;border:0}
+.hs-cap,.pm figcaption,.btn-inv{color:#11161f}
+.hero-rating .hr-stars{color:#11161f}
+.hero-rating .hr-sep{color:#4d5764}
+label.hs-cap{top:24px}
+.hero a:focus,.hero label:focus{outline-color:#9fd47a}
+
+/* ---------- light surfaces read tokens (so dark mode is only new token values) ---------- */
+.work,.faqs{background-color:var(--bg2)}
+.dial label,#v1:checked~.dial [for=v1],#v2:checked~.dial [for=v2],#v3:checked~.dial [for=v3],
+#v4:checked~.dial [for=v4],#v5:checked~.dial [for=v5],#v6:checked~.dial [for=v6]{background:var(--card)}
+.dial .num,.dial label:nth-child(n) .num,
+#v1:checked~.dial [for=v1] .num,#v2:checked~.dial [for=v2] .num,#v3:checked~.dial [for=v3] .num,
+#v4:checked~.dial [for=v4] .num,#v5:checked~.dial [for=v5] .num,#v6:checked~.dial [for=v6] .num{color:var(--ink)}
+.dial .new{color:var(--ink2)}
+.panel{background:var(--card)}
+.kicker b,.slotbox b,.fq-h b{background:var(--ink);color:var(--bg)}
+.promise,.fq-h,.fr-wait,.fr-p,.fr-n,.h24 .big,.pull em,.call .card h2 em,.incl .own b,.incl .own h3{color:var(--ink)}
+.inc li:before{background:var(--soft)}
+.inc li:after,.proof li:before{border-left-color:var(--ink);border-bottom-color:var(--ink)}
+.slot{background:var(--soft);color:var(--ink)}
+.proof .price,.proof .hl{background:var(--card);border-color:var(--line2)}
+.proof .slot{background:none;color:inherit}
+.idx a,.idx .row,.topics a,.chip span,.strip-nav button,.strip-row a,.peek-win,.peek-url,.peek-x,.peek-end,.card,.fit-card,.wa,.mbar{background:var(--card)}
+.idx .n,.idx li:nth-child(n) .n,.ways .n,.incl .n,.incl li:nth-child(n) .n,.faq h3 .n,.faq .qa:nth-child(n) h3 .n,.strip-cap .n,.strip-row li:nth-child(n) .n{background:var(--soft);color:var(--ink)}
+.ways li,.rev,.incl li,.faq .qa,.slotbox,.incl .own{background:var(--card)}
+.incl .own{border-color:var(--ink)}
+.slotbox{border-color:var(--line2)}
+.h24{background:var(--tint)}
+.rev .rstars{color:var(--ink)}
+.rev .rafter i,.fr-k{color:var(--ink2)}
+.prose blockquote,.note,.fit-res,.strip-bar,.peek-bar{background:var(--bg2)}
+.prose blockquote{border-left-color:var(--line2)}
+.strip-bar i{background:var(--line2)}
+.strip-pic,.peek-scroll{background:var(--tint)}
+.strip-row a:hover,.strip-row a:focus{border-color:var(--btn);-webkit-box-shadow:none;box-shadow:none}
+.fr-n{border-top-color:var(--line)}
+.flabel,.form label{color:var(--ink)}
+.form input[type=text],.form input[type=email],.form input[type=tel],.form input[type=url],.form input[type=number],.form select,.form textarea{background-color:var(--field);color:var(--ink);border-color:var(--line)}
+.form input:focus,.form select:focus,.form textarea:focus{background-color:var(--card)}
+.form input::-webkit-input-placeholder,.form textarea::-webkit-input-placeholder{color:var(--ink2)}
+.form input::placeholder,.form textarea::placeholder{color:var(--ink2)}
+.cstatus{background:var(--err-bg);color:var(--err-ink)}
+.fq-o label{background:var(--card);border-color:var(--line2);color:var(--ink)}
+#fk1:checked~.fit-qs [for=fk1],#fk2:checked~.fit-qs [for=fk2],#fk3:checked~.fit-qs [for=fk3],#fk4:checked~.fit-qs [for=fk4],#fk5:checked~.fit-qs [for=fk5],
+#fd1:checked~.fit-qs [for=fd1],#fd2:checked~.fit-qs [for=fd2],#fd3:checked~.fit-qs [for=fd3],#fd4:checked~.fit-qs [for=fd4],
+#fs1:checked~.fit-qs [for=fs1],#fs2:checked~.fit-qs [for=fs2],#fs3:checked~.fit-qs [for=fs3]{background:var(--ok-soft)}
+.wa{color:var(--ink);border-color:var(--line)}
+.mbar{border-top-color:var(--line)}
+.mbar .ic,.mbar a:nth-child(2) .ic{color:var(--ink)}
+#reviews:before{background:radial-gradient(ellipse at center,var(--soft) 0%,var(--soft-0) 68%)}
+
+/* ---------- dark bands: navy, a step lighter than the ground in dark mode, one soft glow ---------- */
+.dark,.call,.fit-band{background-color:var(--night);background-image:radial-gradient(900px 420px at 82% 0%,rgba(150,170,255,.13),rgba(150,170,255,0) 62%),linear-gradient(135deg,var(--night) 0%,var(--night2) 100%)}
+.foot{background-color:var(--strip)}
+
+/* ---------- small screens ---------- */
+@media (max-width:980px){
+  .mast{height:auto;padding:0 0 10px}
+  .mast-in{height:60px;margin:0;padding:0 12px}
+  .nav-m{margin-top:2px}
+  .nav-m a{background:var(--card);border-color:var(--line)}
+  .hero{margin-top:0;padding-top:64px}
+}
+@media (max-width:760px){
+  .sec{padding:62px 0}
+  .sec.tight{padding-bottom:48px}
+  .topbar .gct-strip{padding-left:10px;padding-right:10px}
+  .bh-js .theme-btn--bar{display:none}
+  .bh-js .nav-m .theme-btn--menu{display:block;-webkit-flex:none;flex:none;margin:0 12px 0 0;padding:10px 15px;min-height:42px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-family:var(--sans);font-size:14.5px;font-weight:700;line-height:1.3;white-space:nowrap;cursor:pointer}
+  .btn{font-size:14.5px}
+  .mast .btn{font-size:12.5px;padding:11px 14px}
+  /* hero on a phone: the client sites on top, the words on the navy below them */
+  .hero{display:block;padding:calc(38vw + 8px) 0 84px;background:var(--hero)}
+  .hslides,.hero-scrim{bottom:auto;height:calc(52vw + 40px)}
+  .hero-scrim{background:linear-gradient(180deg,rgba(12,18,51,.2) 0%,rgba(12,18,51,0) 30%,rgba(12,18,51,.82) 74%,#0c1233 100%)}
+  .hero-panel,.hero-panel:not(#x){padding:0;background:none}
+  .hero .eyebrow{font-size:11.5px;letter-spacing:.14em;margin-bottom:14px}
+  label.hs-cap{top:12px;right:12px}
+}
