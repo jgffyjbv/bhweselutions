@@ -3,7 +3,6 @@
 # Facts stay general and true (streets, counties, communities). A client is tied to a town ONLY when verified.
 
 WORK = {
-    "haven":      ("The Haven", "Real estate · Kiryas Joel, NY", "haven.jpg"),
     "abctoys":    ("ABC Toys", "Toy store · Monroe, NY", "abctoys.jpg"),
     "prilux":     ("Prilux Villa", "Vacation rental · Jackson, NJ", "prilux.jpg"),
     "junkoutli":  ("JunkOutLI", "Junk removal · Long Island, NY", "junkoutli.jpg"),
@@ -21,15 +20,15 @@ WORK = {
 REGIONS = [
     {"slug": "rockland-county-ny", "name": "Rockland County", "state": "NY", "full": "Rockland County, New York",
      "intro": "Rockland County is home to one of the largest Orthodox communities in the country, most of it in the Town of Ramapo: Monsey, Spring Valley, New Square, Kaser, Airmont, Pomona and the villages around them. This is our home turf and our 845 area code. We build websites, online stores and booking systems for the shops, offices and home businesses here, in English and Yiddish, and we know how a business in this area actually runs.",
-     "work": ["haven", "abctoys", "preshburg"],
+     "work": ["abctoys", "preshburg", "yosefklein"],
      "towns": ["monsey-ny", "spring-valley-ny", "new-square-ny", "kaser-ny", "pomona-ny", "airmont-ny", "suffern-ny", "wesley-hills-ny", "new-hempstead-ny", "montebello-ny", "chestnut-ridge-ny"]},
     {"slug": "orange-county-ny", "name": "Orange County", "state": "NY", "full": "Orange County, New York",
-     "intro": "From Kiryas Joel and Monroe out to Chester, Goshen and Middletown, Orange County businesses have grown fast, and many still run on paper and WhatsApp. We have built for businesses right here, including The Haven in Kiryas Joel and ABC Toys in Monroe, so we know the Yiddish-first customer, the filtered phone and the Erev Shabbos rush.",
-     "work": ["haven", "abctoys", "fifthc"],
+     "intro": "From Kiryas Joel and Monroe out to Chester, Goshen and Middletown, Orange County businesses have grown fast, and many still run on paper and WhatsApp. We have built for businesses right here, including ABC Toys in Monroe, so we know the Yiddish-first customer, the filtered phone and the Erev Shabbos rush.",
+     "work": ["abctoys", "fifthc", "premierprint"],
      "towns": ["kiryas-joel-ny", "monroe-ny", "harriman-ny", "woodbury-ny", "chester-ny", "blooming-grove-ny", "goshen-ny", "middletown-ny"]},
     {"slug": "sullivan-county-ny", "name": "Sullivan County (the Catskills)", "state": "NY", "full": "Sullivan County, New York",
      "intro": "Every summer the Catskills fill up: bungalow colonies, camps, rentals, grocery and delivery services, day camps and summer shops. A Catskills business has a few short months to be found and booked, so the website has to be ready before the season and easy to switch on and off. We build exactly that.",
-     "work": ["prilux", "haven", "abctoys"],
+     "work": ["prilux", "abctoys", "bakers"],
      "towns": ["south-fallsburg-ny", "woodbourne-ny", "monticello-ny"]},
     {"slug": "brooklyn-ny", "name": "Brooklyn", "state": "NY", "full": "Brooklyn, New York",
      "intro": "Williamsburg, Borough Park, Crown Heights, Flatbush and Midwood hold thousands of family businesses: groceries, clothing, seforim, simcha services, contractors, offices. Customers search on their phones, often filtered ones, and want to see prices, hours and a way to order in seconds. We build sites that do that, in English, Yiddish and Hebrew. Brooklyn businesses we have built for include Fly Ahead Travel in Borough Park and Sea Blue Fish on DeKalb Avenue.",
@@ -175,7 +174,7 @@ town("chestnut-ridge-ny", "Chestnut Ridge", "Chestnut Ridge, NY", "rockland-coun
 
 # ---------------- Orange County ----------------
 town("kiryas-joel-ny", "Kiryas Joel", "Kiryas Joel, NY", "orange-county-ny",
-     "Kiryas Joel, now the Town of Palm Tree, is one of the fastest growing communities in New York, with businesses along Forest Road and throughout the village. Most customers here read Yiddish first and browse on filtered phones. We built The Haven's site for 37 private lots in Kiryas Joel, so we know what works here.",
+     "Kiryas Joel, now the Town of Palm Tree, is one of the fastest growing communities in New York, with businesses along Forest Road and throughout the village. Most customers here read Yiddish first and browse on filtered phones. We built the online store for ABC Toys in nearby Monroe, so we know what works here.",
      ["Yiddish-first websites that read right to left correctly",
       "Built and tested for filtered and kosher phones",
       "Brochures and price lists as pages, not hard-to-open PDFs"],

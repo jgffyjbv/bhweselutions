@@ -190,14 +190,14 @@ def listing_title(place):
 
 # towns with a verified local client get a line about it (every name here is already in areas_data.py)
 TOWN_DESC = {
-    "kiryas-joel-ny": f"Kiryas Joel web design in English & Yiddish. We built The Haven's website in KJ. Websites {PRICE_SITE}, Premium {PRICE_PREMIUM}. {TERMS}",
+    "kiryas-joel-ny": f"Kiryas Joel web design in English & Yiddish. Websites {PRICE_SITE}, Premium {PRICE_PREMIUM}. {TERMS}",
     "monroe-ny": f"Monroe, NY web design. We built the online store for ABC Toys in Monroe. Websites {PRICE_SITE}, Premium {PRICE_PREMIUM}. {TERMS}",
 }
 REGION_LISTING = {
     "rockland-county-ny": (f"Rockland County, NY Web Design · Websites from {PRICE_SITE}",
         f"Monsey, Spring Valley, New Square and all of Rockland: websites in English & Yiddish. Websites {PRICE_SITE}, Premium {PRICE_PREMIUM}. {TERMS}"),
     "orange-county-ny": (f"Orange County, NY Web Design · Websites from {PRICE_SITE}",
-        f"Web design for Kiryas Joel, Monroe and Goshen, in English & Yiddish. We built the websites for The Haven (KJ) and ABC Toys (Monroe). Websites from {PRICE_SITE}."),
+        f"Web design for Kiryas Joel, Monroe and Goshen, in English & Yiddish. We built the online store for ABC Toys in Monroe. Websites from {PRICE_SITE}."),
     "brooklyn-ny": (f"Brooklyn Web Design · Websites from {PRICE_SITE}",
         f"Web design for Williamsburg, Borough Park, Crown Heights and Flatbush businesses, in English & Yiddish. Websites {PRICE_SITE}, Premium {PRICE_PREMIUM}."),
     "queens-ny": (f"Web Design in Queens, NY · Websites from {PRICE_SITE}",
