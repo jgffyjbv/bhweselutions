@@ -293,7 +293,7 @@ def hub_page(articles):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Guides — BH Web Solutions</title>
-<meta name="description" content="Straight answers on website accessibility law, privacy, kosher e-commerce, Yiddish and Hebrew sites, what a website should cost, and why speed decides whether a store sells.">
+<meta name="description" content="Straight answers on website accessibility law, privacy, kosher e-commerce, Yiddish and Hebrew sites, website costs, and why speed decides if a store sells.">
 <link rel="canonical" href="{SITE}/guides/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Guides — BH Web Solutions">
