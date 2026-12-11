@@ -509,7 +509,7 @@ town("howell-nj", "Howell", "Howell, NJ", "new-jersey",
      "home businesses, contractors, tutors, home services",
      ["lakewood-nj", "jackson-nj"],
      ("What does it cost to get started?",
-      "A website is $500. A full online store is $500 to $1,000. You pay the balance only after you see your design."))
+      "A website is $350, or $500 for Premium. A full online store is $500 to $1,000. You pay the balance only after you see your design."))
 town("passaic-nj", "Passaic", "Passaic, NJ", "new-jersey",
      "Passaic's Orthodox community, around Main Avenue and Passaic Park, has grown into one of New Jersey's busiest, with groceries, restaurants, shops and offices. We build websites that bring in local orders and make updating easy.",
      ["Online ordering with Passaic and Clifton delivery",
@@ -629,7 +629,7 @@ town("cincinnati-oh", "Cincinnati", "Cincinnati, OH", "ohio",
      "home businesses, offices, retail, practices",
      ["columbus-oh"],
      ("What does a website cost?",
-      "A website is $500. A full online store is $500 to $1,000. You pay the balance only after you see your design."))
+      "A website is $350, or $500 for Premium. A full online store is $500 to $1,000. You pay the balance only after you see your design."))
 
 # ---------------- Further away (added Oct 23 2026): Baltimore, Chicago, South Florida, Los Angeles ----------------
 REGIONS += [

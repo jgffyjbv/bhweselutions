@@ -973,7 +973,7 @@ label.hs-cap{cursor:pointer;top:100px;bottom:auto;min-height:34px;padding:7px 14
 }
 
 /* ==========================================================================
-   PRICES (Nov 22 2026, his ask; Dec 8 2026: every website $500, Premium line dropped): full online store $500 to $1,000.
+   PRICES (Nov 22 2026, his ask): website $350 · Premium $500 · full online store $500 to $1,000.
    The list under "Included" on the homepage (.slotbox.prices) and in the order page sidebar (.sbox.prices).
    Ink only: the green accent stays on clickable things. .pquiet is quiet on purpose (his words: "not too clearly").
    ========================================================================== */
@@ -1249,4 +1249,19 @@ label.hs-cap{top:24px}
   .hero-panel,.hero-panel:not(#x){padding:0;background:none}
   .hero .eyebrow{font-size:11.5px;letter-spacing:.14em;margin-bottom:14px}
   label.hs-cap{top:12px;right:12px}
+}
+
+/* ==========================================================================
+   SLIDESHOWS = service 07 (Dec 11 2026, his ask). The dial had 6; these rules add #v7 with the same
+   final look as v1-v6 above (house look: green ring on the chosen one). On wrapped dials (<=980px,
+   3 a row) the 7th label takes the whole last row.
+   ========================================================================== */
+#v7:checked~.panels .p7{display:-webkit-box;display:-webkit-flex;display:flex}
+#v7:checked~.dial [for=v7]{background:var(--card);border-color:#43822a;-webkit-box-shadow:inset 0 0 0 1px #43822a;box-shadow:inset 0 0 0 1px #43822a}
+#v7:checked~.dial [for=v7] .num{background-image:none;-webkit-text-fill-color:currentColor;color:var(--ink)}
+#v7:focus~.dial [for=v7]{outline:3px solid #376d22;outline-offset:3px}
+#v7:focus:not(:focus-visible)~.dial [for=v7]{outline:0}
+@media (max-width:980px){
+  #v7:checked~.panels .p7{display:block}
+  .dial label:nth-child(7){width:100%;margin-left:0}
 }
