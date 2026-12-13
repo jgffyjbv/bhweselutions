@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- HOME PAGE = his own design (zip BH-Homepage-Slideshows, Dec 13 2026). Standalone: NOT in .build/sync_partials.py.
+<!-- HOME PAGE = his own design (zip BH-Homepage-Slideshows, Dec 13 2026) + dark mode button (dark first, like the rest of the site). Standalone: NOT in .build/sync_partials.py.
      Styles /hp/site.css, script /hp/site.js (ES5), sample player /ss/player.js (shared with /slideshows).
      ⚠ The helper bot (workers/helper) reads this page's <main> for its answers: keep prices and services in the text.
      ⚠ Never say on the site how the slideshow pictures are made. -->
@@ -29,9 +29,11 @@
 <link rel="preload" as="image" href="/hp/assets/haven.webp" fetchpriority="high">
 <link rel="preload" as="font" crossorigin type="font/woff" href="/hp/assets/display.woff">
 <link rel="preload" as="font" crossorigin type="font/woff" href="/hp/assets/sans.woff">
-<link rel="stylesheet" href="/hp/site.css?v=20261213e">
+<link rel="stylesheet" href="/hp/site.css?v=20261213g">
 <link rel="stylesheet" href="/hp/slideshows.css?v=20261213b">
 <script>/* older iPads / phones without <dialog> or fetch: hide the "Watch sample" button (the picture stays) */(function(d){if(typeof HTMLDialogElement!=='function'||!window.fetch)d.documentElement.className+=' old';})(document)</script>
+<script>/* dark mode: the same switch as the rest of bhwebs.com (his Dec 1 rule "dark mode should be default"): dark unless this browser chose light (bh-theme=light).
+   Only on browsers that understand the dark styles; older ones, no JavaScript and paper = light (his design as sent). */(function(d){var ok=false;try{ok=!!(window.CSS&&CSS.supports&&CSS.supports('selector(:is(a))'))}catch(e){}if(!ok)return;d.className+=' can-theme';function meta(){var k=d.getAttribute('data-theme')==='dark',m=document.querySelector('meta[name="theme-color"]'),b=document.querySelectorAll('.theme-toggle'),i;if(m)m.setAttribute('content',k?'#0f1522':'#ffffff');for(i=0;i<b.length;i++)b[i].title=k?'Light mode':'Dark mode'}var s=null;try{s=localStorage.getItem('bh-theme')}catch(e){}if(s!=='light'){d.setAttribute('data-theme','dark')}meta();document.addEventListener('DOMContentLoaded',meta,false);d.addEventListener('click',function(e){var t=e.target;while(t&&t!==d){if(t.getAttribute&&t.getAttribute('data-theme-btn')!==null){var k=d.getAttribute('data-theme')!=='dark';if(k){d.setAttribute('data-theme','dark')}else{d.removeAttribute('data-theme')}try{if(k){localStorage.removeItem('bh-theme')}else{localStorage.setItem('bh-theme','light')}}catch(x){}meta();return}t=t.parentNode}},false)})(document.documentElement)</script>
 <script src="/hp/site.js?v=20261213a" defer></script>
 <script src="/ss/player.js?v=20261213a" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJQ1YQ86ZX"></script>
@@ -71,9 +73,9 @@
    <a class="brand" href="#home" aria-label="BH Web Solutions home"><img width="77" height="46" src="/hp/assets/bh.svg" alt="BH"><span>Web Solutions</span></a>
    <nav aria-label="Main" id="nav">
     <a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#slideshows">Slideshows</a><a href="#services">More services</a><a href="#about">About</a><a href="#faq">FAQ</a>
-    <a class="mobile-link" href="tel:+18455766607">Call (845) 576-6607</a><a class="mobile-link" href="https://wa.me/18455870531" target="_blank" rel="noopener">WhatsApp Avrumy</a>
+    <a class="mobile-link" href="tel:+18455766607">Call (845) 576-6607</a><a class="mobile-link" href="https://wa.me/18455870531" target="_blank" rel="noopener">WhatsApp Avrumy</a><button class="theme-row" type="button" data-theme-btn><span class="i-moon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark mode</span><span class="i-sun"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>Light mode</span></button>
    </nav>
-   <div class="call"><a class="number" href="tel:+18455766607" aria-label="Call (845) 576-6607"><svg aria-hidden="true"><use href="#phone"/></svg><span>(845) 576-6607</span></a>
+   <div class="call"><button class="theme-toggle" type="button" data-theme-btn title="Dark mode"><span class="i-moon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="vh">Dark mode</span></span><span class="i-sun"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span class="vh">Light mode</span></span></button><a class="number" href="tel:+18455766607" aria-label="Call (845) 576-6607"><svg aria-hidden="true"><use href="#phone"/></svg><span>(845) 576-6607</span></a>
     <a class="button compact blue" href="#contact" data-quote>Get a quote</a>
     <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
    </div>

@@ -489,3 +489,74 @@ dialog .button{font-size:1rem;flex:1;padding-inline:.6rem;min-height:3.26em}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .price-extras>div>div{flex:1 1 0;min-width:0}
 @media(max-width:790px){.price-extras button{flex:0 0 calc(100% - 3.6rem);text-align:left;margin-left:3.6rem;margin-top:-.2rem}}
+
+/* ===== DARK MODE (Dec 13 2026, his ask: "add the dark mode button to the home page") =====
+   Same switch as the rest of bhwebs.com: dark unless this browser chose light (localStorage bh-theme=light).
+   The inline script in index.html sets <html data-theme="dark"> and class can-theme (modern browsers only).
+   Older browsers, no JavaScript and paper stay light = his design as sent. */
+:root{--link:#1647eb;--focus:#1647eb}/* helper bot links in his blue */
+.theme-toggle,.theme-row{display:none}
+.theme-toggle{place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.theme-toggle:hover{border-color:#9fb4e6;color:var(--blue)}
+.theme-toggle svg{width:19px;height:19px}
+.theme-toggle .i-sun,.theme-row .i-sun{display:none}
+.can-theme .theme-toggle{display:grid}
+.theme-row{width:100%;padding:1.02rem 0;border-top:1px solid var(--line);font:inherit;font-size:1.03rem;font-weight:700;text-align:left;color:var(--blue);cursor:pointer}
+.theme-row svg{width:18px;height:18px;margin-right:.55em;vertical-align:-3px}
+@media (max-width:590px){.can-theme .theme-toggle{display:none}.can-theme .theme-row{display:block}}
+@media screen{
+:root[data-theme="dark"]{--ink:#e9edf3;--secondary:#b0bac7;--line:#263042;--blue:#8fb0ff;--blue-deep:#b4caff;--teal:#4fd6c8;--soft:#1c2740;color-scheme:dark;
+  /* names the helper bot (js/helper.js) reads */--bg:#0c111b;--bg2:#111826;--card:#161e2c;--ink2:#b0bac7;--line2:#3a4760;--link:#8fb0ff;--focus:#8fb0ff;--err-ink:#f6bcae}
+:root[data-theme="dark"] .theme-toggle .i-sun,:root[data-theme="dark"] .theme-row .i-sun{display:inline}
+:root[data-theme="dark"] .theme-toggle .i-moon,:root[data-theme="dark"] .theme-row .i-moon{display:none}
+:root[data-theme="dark"],:root[data-theme="dark"] body{background:#0c111b}
+:root[data-theme="dark"] ::selection{color:#081735}
+:root[data-theme="dark"] .skip{background:#161e2c}
+:root[data-theme="dark"] header{background:#0f1522;border-bottom-color:#263042}
+:root[data-theme="dark"] .brand img{filter:brightness(1.5)}
+:root[data-theme="dark"] .theme-toggle:hover{border-color:#3a4f7a;background:#161e2c}
+/* buttons: the blue fill stays brand blue; outlines go dark */
+:root[data-theme="dark"] .blue{background:#1647eb;color:#fff}
+:root[data-theme="dark"] .blue:hover{background:#2c5cff}
+:root[data-theme="dark"] .outline{background:transparent;border-color:#3a4f7a;color:#b4caff}
+:root[data-theme="dark"] .outline:hover{background:#161e2c;border-color:#5b7fd6;color:#fff}
+:root[data-theme="dark"] .white{background:#fff;color:#081735}
+:root[data-theme="dark"] .white:hover{background:#fff;color:#1647eb}
+/* the blue/navy bands look the same in both modes */
+:root[data-theme="dark"] :is(.hero,.contact,.slide-copy) .blue{color:#081735;background:var(--aqua)}
+:root[data-theme="dark"] :is(.hero,.contact,.slide-copy) .blue:hover{background:#84fff0}
+:root[data-theme="dark"] :is(.hero,.contact,.slide-copy) .outline{color:#fff;background:#ffffff09;border-color:#c1d6ffbd}
+:root[data-theme="dark"] :is(.hero,.contact,.slide-copy) .outline:hover{color:#081735;background:#fff;border-color:#fff}
+:root[data-theme="dark"] .notice{color:#081735}
+:root[data-theme="dark"] .play-icon{color:#081735}
+/* client logos strip */
+:root[data-theme="dark"] .clients{background:#0c111b}
+:root[data-theme="dark"] .client-count{color:#b0bac7}
+:root[data-theme="dark"] .wordmarks,:root[data-theme="dark"] .wordmarks *{color:#c6d0e2}
+/* website cards */
+:root[data-theme="dark"] .site{background:#161e2c;border-color:#263042;box-shadow:0 12px 32px -20px #000c}
+:root[data-theme="dark"] .all-sites{background:linear-gradient(150deg,#0c2a6b,#071944 70%);border-color:#1b3a7a}
+:root[data-theme="dark"] .go{color:#081735}
+/* prices + extras */
+:root[data-theme="dark"] .prices{background:linear-gradient(119deg,#0e1628 25%,#111a33 65%,#0d2228)}
+:root[data-theme="dark"] .options article{background:#161e2c;border-color:#263042;box-shadow:none}
+:root[data-theme="dark"] .options article:nth-child(3){--accent:#b3a4ff}
+:root[data-theme="dark"] .price-extras>div{background:#161e2c}
+/* more services */
+:root[data-theme="dark"] .svc article{background:#161e2c;box-shadow:none}
+:root[data-theme="dark"] .svc article:hover{border-color:#3a4760}
+:root[data-theme="dark"] .svc .c1{--tint:#1a2647;--tone:#8fb0ff}
+:root[data-theme="dark"] .svc .c2{--tint:#112c2b;--tone:#4fd6c8}
+:root[data-theme="dark"] .svc .c3{--tint:#221c40;--tone:#b3a4ff}
+:root[data-theme="dark"] .svc .c4{--tint:#2e2112;--tone:#f0a54a}
+/* footer + quote window */
+:root[data-theme="dark"] .legal{color:#8b97aa}
+:root[data-theme="dark"] dialog{background:#141b29;color:var(--ink);box-shadow:0 12px 100px #000a}
+:root[data-theme="dark"] .close:hover{background:#26324a}
+:root[data-theme="dark"] textarea,:root[data-theme="dark"] select{background-color:#0f1522;border-color:#3a4760;color:var(--ink)}
+:root[data-theme="dark"] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23c9d2e3' stroke-width='1.6' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E")}
+:root[data-theme="dark"] #estimate{color:#8fb0ff}
+}
+@media screen and (max-width:1010px){
+:root[data-theme="dark"] nav{background:#111826;border-color:#263042;box-shadow:0 14px 25px #0008}
+}
