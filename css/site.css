@@ -1265,3 +1265,22 @@ label.hs-cap{top:24px}
   #v7:checked~.panels .p7{display:block}
   .dial label:nth-child(7){width:100%;margin-left:0}
 }
+
+/* ==========================================================================
+   AI ASSISTANT = service 08 (Dec 12 2026, his ask). Same final look as v7 above. On wrapped dials
+   (3 a row) the 7th and 8th labels share the last row, half each.
+   ========================================================================== */
+#v8:checked~.panels .p8{display:-webkit-box;display:-webkit-flex;display:flex}
+#v8:checked~.dial [for=v8]{background:var(--card);border-color:#43822a;-webkit-box-shadow:inset 0 0 0 1px #43822a;box-shadow:inset 0 0 0 1px #43822a}
+#v8:checked~.dial [for=v8] .num{background-image:none;-webkit-text-fill-color:currentColor;color:var(--ink)}
+#v8:focus~.dial [for=v8]{outline:3px solid #376d22;outline-offset:3px}
+#v8:focus:not(:focus-visible)~.dial [for=v8]{outline:0}
+@media (max-width:980px){
+  #v8:checked~.panels .p8{display:block}
+  .dial label:nth-child(7),.dial label:nth-child(8){width:48%;width:calc(50% - 7.5px)}
+  .dial label:nth-child(8){margin-left:15px}
+}
+@media (max-width:760px){
+  .dial label:nth-child(7),.dial label:nth-child(8){width:48%;width:calc(50% - 4.5px)}
+  .dial label:nth-child(8){margin-left:9px}
+}
