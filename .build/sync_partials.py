@@ -24,7 +24,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARTS = os.path.join(ROOT, ".build", "partials")
-PAGES = ["index", "work", "about", "order", "website-transfers", "stuck-on-wix", "privacy", "review", "slideshows"]
+PAGES = ["index", "work", "about", "order", "website-transfers", "stuck-on-wix", "privacy", "review"]  # slideshows.html = his own design (Dec 13), no shared parts
 BLOCKS = [("head", "head-common.html"), ("svg", "svg.html"), ("header", "header.html"), ("footer", "footer.html")]
 
 

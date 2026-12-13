@@ -75,27 +75,11 @@
 .ss-acts{margin:0}
 .ss-acts .btn{margin-right:22px;vertical-align:middle}
 .ss-acts .tlink{vertical-align:middle}
-/* the "screen": a flat 16:9 frame with a pasuk in moving gold letters (same block on the home page).
-   Illustration only, not a client's video (no client stills without his + the client's OK). */
-.screen{position:relative;overflow:hidden;margin:0;border:1px solid var(--line);border-radius:22px;background:#0f1640;color:#fff;padding-top:56.25%}
-.screen .sc-in{position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;padding:6% 8%;text-align:center}
-.screen .heb{margin:0;font-family:"Frank Ruehl CLM","David","Times New Roman",serif;font-weight:700;font-size:44px;font-size:clamp(26px,4.4vw,60px);line-height:1.25;color:#e8c872;direction:rtl}
-.screen .heb span{display:inline-block;margin:0 .13em}
-.screen .en{margin:16px 0 0;font-family:var(--serif);font-style:italic;font-size:19px;font-size:clamp(15px,1.6vw,21px);line-height:1.35;color:rgba(255,255,255,.85)}
-.screen .sc-cap{position:absolute;left:18px;bottom:14px;margin:0;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
-@media (prefers-reduced-motion:no-preference){
-  .screen .heb span,.screen .en{-webkit-animation:gl 9s infinite both;animation:gl 9s infinite both}
-  .screen .heb span:nth-child(2){-webkit-animation-delay:.25s;animation-delay:.25s}
-  .screen .heb span:nth-child(3){-webkit-animation-delay:.5s;animation-delay:.5s}
-  .screen .heb span:nth-child(4){-webkit-animation-delay:.75s;animation-delay:.75s}
-  .screen .heb span:nth-child(5){-webkit-animation-delay:1s;animation-delay:1s}
-  .screen .heb span:nth-child(6){-webkit-animation-delay:1.25s;animation-delay:1.25s}
-  .screen .heb span:nth-child(7){-webkit-animation-delay:1.5s;animation-delay:1.5s}
-  .screen .heb span:nth-child(8){-webkit-animation-delay:1.75s;animation-delay:1.75s}
-  .screen .en{-webkit-animation-delay:2.4s;animation-delay:2.4s}
-}
-@-webkit-keyframes gl{0%{opacity:0;-webkit-transform:translateY(.45em) scale(.92)}9%,82%{opacity:1;-webkit-transform:none}94%,100%{opacity:0}}
-@keyframes gl{0%{opacity:0;transform:translateY(.45em) scale(.92)}9%,82%{opacity:1;transform:none}94%,100%{opacity:0}}
+.ss-card{position:relative;display:block;overflow:hidden;border-radius:22px;border:1px solid var(--line);background:#0a192f;line-height:0;-webkit-box-shadow:0 30px 60px -30px rgba(10,25,47,.55);box-shadow:0 30px 60px -30px rgba(10,25,47,.55)}
+.ss-card img{display:block;width:100%;height:auto;-webkit-transition:-webkit-transform .5s;transition:transform .5s}
+.ss-card:hover img{-webkit-transform:scale(1.03);transform:scale(1.03)}
+.ss-play{position:absolute;left:18px;bottom:18px;display:inline-block;padding:11px 18px 11px 14px;border-radius:999px;background:#f7cd83;color:#10223b;font-size:15px;font-weight:800;line-height:1.2;-webkit-box-shadow:0 10px 24px -10px rgba(0,0,0,.6);box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+.ss-play i{display:inline-block;width:0;height:0;margin-right:9px;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #10223b;vertical-align:-1px}
 @media (max-width:980px){
   .ss-grid{display:block}
   .ss-txt{padding:0 0 30px}
@@ -104,8 +88,8 @@
   .hero-new{display:inline-block;font-size:14px}
   .ss-lede{font-size:16.5px}
   .ss-acts .btn{display:block;margin:0 0 16px;text-align:center}
-  .screen{border-radius:16px}
-  .screen .sc-cap{left:12px;bottom:9px;font-size:10px}
+  .ss-card{border-radius:16px}
+  .ss-play{left:12px;bottom:12px;font-size:14px}
 }
 </style>
 </head>
@@ -506,7 +490,7 @@
 </section>
 
 <!-- ============ SLIDESHOWS (his ask Dec 13 2026: "it should also say it in the home page"). Full page: /slideshows.
-     ⚠ Never say here how the pictures are made (that client's rule). The screen is an illustration, not a client's video. ============ -->
+     ⚠ Never say here how the pictures are made (that client's rule). The picture is from HIS /slideshows design (sample "Hinei Ma Tov"). ============ -->
 <section class="sec ssb" id="slideshows" aria-labelledby="ss-h">
   <div class="wrap">
     <div class="rh"><span>Slideshows</span><span>New · for schools, simchas &amp; organizations</span></div>
@@ -522,13 +506,7 @@
         <p class="ss-acts"><a class="btn" href="/slideshows">See how it works<span class="ar" aria-hidden="true">→</span></a><a class="tlink" href="/order?want=slideshow">Ask about a slideshow<span class="ar" aria-hidden="true">→</span></a></p>
       </div>
       <div class="ss-pic">
-        <figure class="screen" aria-label="Example: a pasuk in moving gold letters">
-      <div class="sc-in">
-        <p class="heb" lang="he"><span>הנה</span><span>מה</span><span>טוב</span><span>ומה</span><span>נעים</span><span>שבת</span><span>אחים</span><span>גם יחד</span></p>
-        <p class="en">How good and how pleasant it is when brothers sit together.</p>
-      </div>
-      <figcaption class="sc-cap">Pesukim in moving gold letters</figcaption>
-    </figure>
+        <a class="ss-card" href="/slideshows"><img src="/ss/assets/home.webp" width="960" height="477" loading="lazy" alt="A painted scene from a sample slideshow: two boys on a stone wall, one pointing to the first star over Jerusalem."><span class="ss-play"><i aria-hidden="true"></i>Watch a sample</span></a>
       </div>
     </div>
   </div>
