@@ -6,3 +6,4 @@
 .assetsignore
 *.log
 docs
+workers

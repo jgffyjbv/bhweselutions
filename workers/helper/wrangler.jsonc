@@ -1,0 +1,26 @@
+{
+  // The question helper on bhwebs.com (his ask Dec 12 2026: "put a bot on my site too").
+  // Answers from the LIVE home page text (service binding to the site Worker), so a price
+  // change on the site is a price change in the helper. Its "Talk to Avrumy" form posts to
+  // the site's own contact endpoint (reviews.bhwebs.com/contact), not to this Worker.
+  // Deploy from this folder: npx wrangler deploy   (a site deploy does NOT deploy this)
+  "name": "bhwebs-helper",
+  "account_id": "7595a476b4581184323bab93487cbb3a",
+  "main": "worker.js",
+  "compatibility_date": "2026-09-01",
+  "routes": [
+    { "pattern": "bhwebs.com/helper/*", "zone_name": "bhwebs.com" }
+  ],
+  "ai": { "binding": "AI" },
+  "services": [
+    { "binding": "SITE", "service": "bhweselutions" }
+  ],
+  "kv_namespaces": [
+    { "binding": "KV", "id": "0dbe68807ab24938a111cb48a5709398" }
+  ],
+  // bursts: 8 questions a minute per visitor (KV can't count bursts)
+  "ratelimits": [
+    { "name": "RL", "namespace_id": "2412", "simple": { "limit": 8, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+}
