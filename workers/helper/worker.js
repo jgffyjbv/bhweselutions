@@ -23,6 +23,7 @@ How to answer:
 - An existing client who wants a change on their site: bhwebs.com/support.
 - If asked whether you are a person: you are an automatic helper; Avrumy himself reads every message sent with "Talk to Avrumy".
 - Questions that have nothing to do with websites or this business: say politely that you can only help with BH Web Solutions.
+- Slideshows are one of the services (the "Slideshows" parts of the site text). When someone asks about a slideshow, describe it clearly from the site text and point them to bhwebs.com/slideshows. Do not bring up how the pictures are made; if asked, say Avrumy can tell them (tap "Talk to Avrumy").
 - Never share details about other clients beyond what the site text shows. Never talk about hosting costs unless the site text does.`;
 
 let cache = { at: 0, text: "" };

@@ -58,6 +58,55 @@
   .rvchips button{-webkit-box-flex:0;-webkit-flex:none;flex:none;white-space:nowrap;margin:0 6px 0 0;font-size:14px;padding:8px 13px}
   .rvchips:after{content:"";-webkit-box-flex:0;-webkit-flex:none;flex:none;width:10px}
 }
+/* hero "New" pill → /slideshows (Dec 13 2026) */
+.hero-new{display:table;margin:16px 0 0;padding:9px 16px 9px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:15px;font-weight:700;line-height:1.3;text-decoration:none;-webkit-box-shadow:0 8px 24px -14px rgba(17,22,31,.35);box-shadow:0 8px 24px -14px rgba(17,22,31,.35)}
+.hero-new b{display:inline-block;margin-right:9px;padding:3px 9px;border-radius:999px;background:#43822a;color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;vertical-align:1px}
+.hero-new .ar{margin-left:7px;color:var(--link)}
+.hero-new:hover{border-color:#6cb33f}
+/* the slideshows band (Dec 13 2026): words left, the gold-letters screen right; stacked on phones */
+.ss-grid{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;margin-top:10px}
+.ss-txt{-webkit-box-flex:1;-webkit-flex:1 1 0px;flex:1 1 0px;min-width:0;padding-right:56px}
+.ss-pic{-webkit-box-flex:1.15;-webkit-flex:1.15 1 0px;flex:1.15 1 0px;min-width:0}
+.ss-txt h2{margin:0 0 18px;text-align:left}
+.ss-lede{margin:0 0 20px;font-size:18px;line-height:1.55;color:var(--ink2)}
+.ss-list{list-style:none;margin:0 0 26px;padding:0}
+.ss-list li{position:relative;margin:0 0 10px;padding-left:34px;font-size:16.5px;line-height:1.45;font-weight:600}
+.ss-list li:before{content:"\2713";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--ok-soft);color:var(--link);font-size:13px;font-weight:800;line-height:24px;text-align:center}
+.ss-acts{margin:0}
+.ss-acts .btn{margin-right:22px;vertical-align:middle}
+.ss-acts .tlink{vertical-align:middle}
+/* the "screen": a flat 16:9 frame with a pasuk in moving gold letters (same block on the home page).
+   Illustration only, not a client's video (no client stills without his + the client's OK). */
+.screen{position:relative;overflow:hidden;margin:0;border:1px solid var(--line);border-radius:22px;background:#0f1640;color:#fff;padding-top:56.25%}
+.screen .sc-in{position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;padding:6% 8%;text-align:center}
+.screen .heb{margin:0;font-family:"Frank Ruehl CLM","David","Times New Roman",serif;font-weight:700;font-size:44px;font-size:clamp(26px,4.4vw,60px);line-height:1.25;color:#e8c872;direction:rtl}
+.screen .heb span{display:inline-block;margin:0 .13em}
+.screen .en{margin:16px 0 0;font-family:var(--serif);font-style:italic;font-size:19px;font-size:clamp(15px,1.6vw,21px);line-height:1.35;color:rgba(255,255,255,.85)}
+.screen .sc-cap{position:absolute;left:18px;bottom:14px;margin:0;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+@media (prefers-reduced-motion:no-preference){
+  .screen .heb span,.screen .en{-webkit-animation:gl 9s infinite both;animation:gl 9s infinite both}
+  .screen .heb span:nth-child(2){-webkit-animation-delay:.25s;animation-delay:.25s}
+  .screen .heb span:nth-child(3){-webkit-animation-delay:.5s;animation-delay:.5s}
+  .screen .heb span:nth-child(4){-webkit-animation-delay:.75s;animation-delay:.75s}
+  .screen .heb span:nth-child(5){-webkit-animation-delay:1s;animation-delay:1s}
+  .screen .heb span:nth-child(6){-webkit-animation-delay:1.25s;animation-delay:1.25s}
+  .screen .heb span:nth-child(7){-webkit-animation-delay:1.5s;animation-delay:1.5s}
+  .screen .heb span:nth-child(8){-webkit-animation-delay:1.75s;animation-delay:1.75s}
+  .screen .en{-webkit-animation-delay:2.4s;animation-delay:2.4s}
+}
+@-webkit-keyframes gl{0%{opacity:0;-webkit-transform:translateY(.45em) scale(.92)}9%,82%{opacity:1;-webkit-transform:none}94%,100%{opacity:0}}
+@keyframes gl{0%{opacity:0;transform:translateY(.45em) scale(.92)}9%,82%{opacity:1;transform:none}94%,100%{opacity:0}}
+@media (max-width:980px){
+  .ss-grid{display:block}
+  .ss-txt{padding:0 0 30px}
+}
+@media (max-width:760px){
+  .hero-new{display:inline-block;font-size:14px}
+  .ss-lede{font-size:16.5px}
+  .ss-acts .btn{display:block;margin:0 0 16px;text-align:center}
+  .screen{border-radius:16px}
+  .screen .sc-cap{left:12px;bottom:9px;font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -146,6 +195,8 @@
         <li>Everything in your name</li>
         <li class="price"><!-- PRICES (his ask Nov 22 2026): website $350 · Premium $500 · full online store $500 to $1,000 --><span class="slot">Websites from $350</span></li>
       </ul>
+      <!-- his ask Dec 13 2026: the home page should say clearly that he makes slideshows -->
+      <a class="hero-new" href="/slideshows"><b>New</b>I also make slideshow videos for schools &amp; simchas<span class="ar" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -414,8 +465,9 @@
           <dl class="facts">
             <div><dt>Timeline</dt><dd>In writing before we start</dd></div>
             <div><dt>Price</dt><dd><!-- PRICE SLOT --><span class="slot">Fair price in writing before we start</span></dd></div>
+            <div><dt>Read more</dt><dd><a href="/slideshows">How a slideshow is made</a></dd></div>
           </dl>
-          <a class="tlink" href="/order">Ask about a slideshow<span class="ar" aria-hidden="true">→</span></a>
+          <a class="tlink" href="/order?want=slideshow">Ask about a slideshow<span class="ar" aria-hidden="true">→</span></a>
         </div>
         <div class="pm field">
           <p class="fk">07 · Slideshows</p>
@@ -451,6 +503,35 @@
       </article>
     </div>
   </fieldset>
+</section>
+
+<!-- ============ SLIDESHOWS (his ask Dec 13 2026: "it should also say it in the home page"). Full page: /slideshows.
+     ⚠ Never say here how the pictures are made (that client's rule). The screen is an illustration, not a client's video. ============ -->
+<section class="sec ssb" id="slideshows" aria-labelledby="ss-h">
+  <div class="wrap">
+    <div class="rh"><span>Slideshows</span><span>New · for schools, simchas &amp; organizations</span></div>
+    <div class="ss-grid">
+      <div class="ss-txt">
+        <h2 id="ss-h">I also make <em>slideshows.</em></h2>
+        <p class="ss-lede">A slideshow set to your song, for a school, a simcha or an organization. Painted pictures made for your story in a heimish style, the words on the screen in English, Yiddish or Hebrew, and pesukim in moving gold letters.</p>
+        <ul class="ss-list">
+          <li>Your notes on every picture, until it is right</li>
+          <li>A full-size video for the big screen, and a small copy for WhatsApp</li>
+          <li>A fair price and a timeline in writing before we start</li>
+        </ul>
+        <p class="ss-acts"><a class="btn" href="/slideshows">See how it works<span class="ar" aria-hidden="true">→</span></a><a class="tlink" href="/order?want=slideshow">Ask about a slideshow<span class="ar" aria-hidden="true">→</span></a></p>
+      </div>
+      <div class="ss-pic">
+        <figure class="screen" aria-label="Example: a pasuk in moving gold letters">
+      <div class="sc-in">
+        <p class="heb" lang="he"><span>הנה</span><span>מה</span><span>טוב</span><span>ומה</span><span>נעים</span><span>שבת</span><span>אחים</span><span>גם יחד</span></p>
+        <p class="en">How good and how pleasant it is when brothers sit together.</p>
+      </div>
+      <figcaption class="sc-cap">Pesukim in moving gold letters</figcaption>
+    </figure>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ WORK ============ -->
@@ -633,7 +714,7 @@
   <div class="wrap">
     <div class="foot-cols">
       <div><svg class="foot-mark" aria-hidden="true" focusable="false"><use xlink:href="#bh-c" href="#bh-c"/></svg><p class="about">Websites, online stores and web apps, made in Brooklyn.</p><small>By Avrumy Neumann · Brooklyn, NY</small></div>
-      <div><h4>Site</h4><ul><li><a href="/work">Work</a></li><li><a href="/#build">What I build</a></li><li><a href="/about">About</a></li><li><a href="/guides/">Guides</a></li><li><a href="/web-design/">Areas we serve</a></li><li><a href="/website-transfers">Website transfers</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/work">Work</a></li><li><a href="/#build">What I build</a></li><li><a href="/about">About</a></li><li><a href="/guides/">Guides</a></li><li><a href="/web-design/">Areas we serve</a></li><li><a href="/website-transfers">Website transfers</a></li><li><a href="/slideshows">Slideshows</a></li></ul></div>
       <div><h4>Clients</h4><ul><li><a href="/support">Client support</a></li><li><a href="/order">Start my website</a></li><li><a href="/review">Leave a review</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="tel:8455766607">(845) 576-6607</a></li><li><a href="https://wa.me/18455870531?text=Hi!%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:info@bhwebs.com">info@bhwebs.com</a></li></ul><small>© 2026 Gold Choice Tech LLC. BH Web Solutions is part of Gold Choice Tech LLC (<a href="https://goldchoicetech.com/" rel="noopener">goldchoicetech.com</a>).</small></div>
     </div>
@@ -649,7 +730,7 @@
 </nav>
 <a class="wa" href="https://wa.me/18455870531?text=Hi!%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true" focusable="false"><use xlink:href="#i-wa" href="#i-wa"/></svg></a>
 
-<script defer src="/js/helper.js?v=20261212a"></script>
+<script defer src="/js/helper.js?v=20261213a"></script>
 <!-- /bh:footer -->
 
 <script>

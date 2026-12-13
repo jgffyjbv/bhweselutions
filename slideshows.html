@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slideshow Videos for Schools &amp; Simchas | BH Web Solutions</title>
+<meta name="description" content="A slideshow set to your song, for a school, a simcha or an organization: painted pictures in a heimish style, words in English, Yiddish or Hebrew.">
+<link rel="canonical" href="https://bhwebs.com/slideshows">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Slideshows: your song or story, told in moving pictures">
+<meta property="og:description" content="For a school, a simcha or an organization. Painted pictures in a heimish style, words in English, Yiddish or Hebrew, pesukim in moving gold letters.">
+<meta property="og:url" content="https://bhwebs.com/slideshows">
+<meta property="og:image" content="https://bhwebs.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="BH Web Solutions">
+<meta name="twitter:card" content="summary_large_image">
+<!-- bh:head -->
+<meta name="theme-color" content="#0c111b">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&amp;family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/css/site.css?v=20261201a">
+<script>/* dark mode (Dec 1 2026, his words "dark mode should be default"): dark unless this browser chose light; the Light mode / Dark mode buttons switch it. Without JavaScript (and on paper) the page is light. */(function(d){d.className+=' bh-js';var s=null;try{s=localStorage.getItem('bh-theme')}catch(e){}if(s!=='light'){d.setAttribute('data-theme','dark')}d.addEventListener('click',function(e){var t=e.target;while(t&&t!==d){if(t.getAttribute&&t.getAttribute('data-theme-btn')!==null){var k=d.getAttribute('data-theme')!=='dark';if(k){d.setAttribute('data-theme','dark')}else{d.removeAttribute('data-theme')}try{if(k){localStorage.removeItem('bh-theme')}else{localStorage.setItem('bh-theme','light')}}catch(x){}return}t=t.parentNode}},false)})(document.documentElement)</script>
+<!-- Google Analytics (property bhwebs.com, his ask Nov 16 2026) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PJQ1YQ86ZX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PJQ1YQ86ZX');</script>
+<!-- /bh:head -->
+<style>
+/* slideshows only (his ask Dec 13 2026: "make a separate page about it"). The shared look lives in /css/site.css.
+   Same page parts as /website-transfers. Safari 10.3 safe: flex with -webkit- prefixes, no grid, no gap.
+   ⚠ Never say on this page how the pictures are made (that client's rule, see the memory notes). */
+.phead h1{max-width:none}
+.phead .hero-row{margin-top:30px}
+.phead .lede{margin-top:0}
+.ss-show{max-width:980px;margin:44px auto 0}
+/* the "screen": a flat 16:9 frame with a pasuk in moving gold letters (same block on the home page).
+   Illustration only, not a client's video (no client stills without his + the client's OK). */
+.screen{position:relative;overflow:hidden;margin:0;border:1px solid var(--line);border-radius:22px;background:#0f1640;color:#fff;padding-top:56.25%}
+.screen .sc-in{position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;padding:6% 8%;text-align:center}
+.screen .heb{margin:0;font-family:"Frank Ruehl CLM","David","Times New Roman",serif;font-weight:700;font-size:44px;font-size:clamp(26px,4.4vw,60px);line-height:1.25;color:#e8c872;direction:rtl}
+.screen .heb span{display:inline-block;margin:0 .13em}
+.screen .en{margin:16px 0 0;font-family:var(--serif);font-style:italic;font-size:19px;font-size:clamp(15px,1.6vw,21px);line-height:1.35;color:rgba(255,255,255,.85)}
+.screen .sc-cap{position:absolute;left:18px;bottom:14px;margin:0;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+@media (prefers-reduced-motion:no-preference){
+  .screen .heb span,.screen .en{-webkit-animation:gl 9s infinite both;animation:gl 9s infinite both}
+  .screen .heb span:nth-child(2){-webkit-animation-delay:.25s;animation-delay:.25s}
+  .screen .heb span:nth-child(3){-webkit-animation-delay:.5s;animation-delay:.5s}
+  .screen .heb span:nth-child(4){-webkit-animation-delay:.75s;animation-delay:.75s}
+  .screen .heb span:nth-child(5){-webkit-animation-delay:1s;animation-delay:1s}
+  .screen .heb span:nth-child(6){-webkit-animation-delay:1.25s;animation-delay:1.25s}
+  .screen .heb span:nth-child(7){-webkit-animation-delay:1.5s;animation-delay:1.5s}
+  .screen .heb span:nth-child(8){-webkit-animation-delay:1.75s;animation-delay:1.75s}
+  .screen .en{-webkit-animation-delay:2.4s;animation-delay:2.4s}
+}
+@-webkit-keyframes gl{0%{opacity:0;-webkit-transform:translateY(.45em) scale(.92)}9%,82%{opacity:1;-webkit-transform:none}94%,100%{opacity:0}}
+@keyframes gl{0%{opacity:0;transform:translateY(.45em) scale(.92)}9%,82%{opacity:1;transform:none}94%,100%{opacity:0}}
+.keeps{background-image:linear-gradient(180deg,var(--bg2-0) 0,var(--bg2) 160px)}
+.carry{list-style:none;max-width:1100px;margin:0 auto;padding:16px 44px 18px;background-color:var(--card);border:1px solid var(--line);border-radius:26px;-webkit-box-shadow:none;box-shadow:none;
+  display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between}
+.carry li{width:46%;width:calc(50% - 24px);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-webkit-align-items:center;align-items:center;padding:24px 0 24px;border-bottom:1px solid var(--line)}
+.carry li:nth-last-child(-n+2){border-bottom:0}
+.carry .ck{width:32px;height:32px;margin-right:14px;-webkit-flex:none;flex:none;border-radius:50%;background:var(--ok-soft);color:var(--link);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}
+.carry .ck svg{display:block;width:17px;height:17px}
+.carry b{-webkit-box-flex:1;-webkit-flex:1 1 0px;flex:1 1 0px;min-width:0;font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.15;letter-spacing:-.015em}
+.carry .c{width:100%;padding-left:46px;margin-top:6px;font-size:16px;color:var(--ink2)}
+.four .num{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:64px;line-height:.9;letter-spacing:-.03em;color:#fff;margin:0 0 22px}
+.call .call-grid{display:block;margin-top:30px;text-align:center}
+.call .call-l,.call .call-r{width:auto;padding:0}
+.call .call-sub{margin:0 auto 26px}
+.call-acts{margin:0}
+.call .call-r{margin-top:30px}
+.call .contact li{display:inline-block;vertical-align:top;min-width:228px;margin:0 5px 10px;text-align:left}
+@media (max-width:1180px){
+  .call .contact{max-width:600px;margin:0 auto}
+  .call .contact li{min-width:0;width:46%;width:calc(50% - 16px)}
+}
+@media (max-width:980px){
+  .four{-webkit-flex-wrap:wrap;flex-wrap:wrap}
+  .four li{-webkit-box-flex:0;-webkit-flex:none;flex:none;width:48%;width:calc(50% - 8px);margin:0 0 16px 16px}
+  .four li:nth-child(odd){margin-left:0}
+  .carry{padding:10px 32px 12px}
+}
+@media (max-width:760px){
+  .ss-show{margin-top:30px}
+  .screen{border-radius:16px}
+  .screen .sc-cap{left:12px;bottom:9px;font-size:10px}
+  .carry{display:block;padding:6px 20px 8px;border-radius:22px}
+  .carry li{width:auto;padding:18px 0}
+  .carry li:nth-last-child(2){border-bottom:1px solid var(--line)}
+  .carry b{font-size:21px}
+  .four li{width:auto;margin:0 0 12px}
+  .four .num{font-size:52px;margin-bottom:14px}
+  .call-acts .btn{display:block;text-align:center}
+  .call .contact{max-width:none}
+  .call .contact li{display:block;width:auto;margin:0 0 10px}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Slideshow videos",
+  "serviceType": "Slideshow videos",
+  "provider": {"@type": "ProfessionalService", "name": "BH Web Solutions", "url": "https://bhwebs.com", "telephone": "+1-845-576-6607", "email": "info@bhwebs.com", "address": {"@type": "PostalAddress", "addressLocality": "Brooklyn", "addressRegion": "NY", "addressCountry": "US"}},
+  "description": "A slideshow video set to your song, for a school, a simcha or an organization: painted pictures made for your story in a heimish style, the words on the screen in English, Yiddish or Hebrew, pesukim in moving gold letters, your notes on every picture, and a full-size video plus a small copy for WhatsApp.",
+  "areaServed": ["Brooklyn", "New York", "United States"],
+  "url": "https://bhwebs.com/slideshows"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"What does a slideshow cost?","acceptedAnswer":{"@type":"Answer","text":"It depends on your song and how many pictures it needs. You get a fair price and a timeline in writing before we start."}},
+    {"@type":"Question","name":"What do I need to send?","acceptedAnswer":{"@type":"Answer","text":"Your song, in the best-quality file you have, and the words you want on the screen. If you have an idea for a picture, send that too."}},
+    {"@type":"Question","name":"Which languages can be on the screen?","acceptedAnswer":{"@type":"Answer","text":"English, Yiddish or Hebrew, and pesukim in gold Hebrew letters."}},
+    {"@type":"Question","name":"Can I change things?","acceptedAnswer":{"@type":"Answer","text":"Yes. You get the plan in numbered lines and you see the first part early, so you can give your notes on every picture until it is right."}},
+    {"@type":"Question","name":"What do I get at the end?","acceptedAnswer":{"@type":"Answer","text":"A full-size video for the big screen, and a small copy that sends easily on WhatsApp."}}
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<!-- bh:svg -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="bhg" gradientUnits="userSpaceOnUse" x1="18" y1="24" x2="110" y2="88"><stop offset="0" stop-color="#2b4eff"/><stop offset=".42" stop-color="#7c3aed"/><stop offset=".72" stop-color="#ff5c39"/><stop offset="1" stop-color="#ffc53d"/></linearGradient>
+  </defs>
+  <symbol id="bh-c" viewBox="0 0 120 120">
+    <g fill="none" stroke="url(#bhg)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 18 V88"/><path d="M22 18 H40 a17 17 0 0 1 0 34 H22"/><path d="M22 52 H44 a18 18 0 0 1 0 36 H22"/>
+      <path d="M74 18 V88"/><path d="M106 18 V88"/><path d="M74 53 H106"/>
+    </g>
+    <path d="M20 106 Q 50 96 78 103 T 108 100" fill="none" stroke="#6cb33f" stroke-width="9" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="bh" viewBox="0 0 120 120">
+    <g fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 18 V88"/><path d="M22 18 H40 a17 17 0 0 1 0 34 H22"/><path d="M22 52 H44 a18 18 0 0 1 0 36 H22"/>
+      <path d="M74 18 V88"/><path d="M106 18 V88"/><path d="M74 53 H106"/>
+    </g>
+    <path d="M20 106 Q 50 96 78 103 T 108 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v11H9l-5 4V5z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+</svg>
+<!-- /bh:svg -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+</svg>
+
+<!-- bh:header -->
+<div class="topbar"><a class="gct-strip" href="https://goldchoicetech.com/" target="_blank" rel="noopener">Do you want business software? <b>See Gold Choice Tech<span class="ar" aria-hidden="true">→</span></b></a><button class="theme-btn theme-btn--bar" type="button" data-theme-btn><span class="i-moon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark mode</span><span class="i-sun"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>Light mode</span></button></div>
+<header class="mast">
+  <div class="mast-in">
+    <a class="brand" href="/" aria-label="BH Web Solutions, home"><svg aria-hidden="true" focusable="false"><use xlink:href="#bh-c" href="#bh-c"/></svg><span>BH Web Solutions</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/work">Work</a>
+      <a href="/#build">What I build</a>
+      <a href="/about">About</a>
+      <a href="/#questions">Questions</a>
+    </nav>
+    <a class="tel" href="tel:8455766607"><small>Call or text</small>(845) 576-6607</a>
+    <a class="btn" href="/order">Start my website<span class="ar" aria-hidden="true">→</span></a>
+  </div>
+  <nav class="nav-m" aria-label="Main, small screens">
+    <a href="/work">Work</a>
+    <a href="/#build">What I build</a>
+    <a href="/about">About</a>
+    <a href="/#questions">Questions</a>
+    <a class="tel-m" href="tel:8455766607">(845) 576-6607</a>
+    <button class="theme-btn theme-btn--menu" type="button" data-theme-btn><span class="i-moon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark mode</span><span class="i-sun"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>Light mode</span></button>
+  </nav>
+</header>
+<!-- /bh:header -->
+
+<main id="main">
+
+<!-- ============ PAGE HEAD ============ -->
+<section class="phead" aria-labelledby="h1">
+  <div class="wrap">
+    <p class="eyebrow"><span class="rule" aria-hidden="true"></span><span>Slideshows<span class="wide"> · for schools, simchas &amp; organizations</span></span></p>
+    <h1 id="h1">Your song or story,<br> told in moving <em class="sw">pictures.</em></h1>
+    <div class="hero-row">
+      <p class="lede">A slideshow set to your song, for a school, a simcha or an organization. Painted pictures made for your story in a heimish style, the words on the screen in English, Yiddish or Hebrew, and pesukim in moving gold letters. You give your notes on every picture until it is right.</p>
+      <div class="actions">
+        <a class="btn btn-lg" href="/order?want=slideshow">Ask about a slideshow<span class="ar" aria-hidden="true">→</span></a>
+        <a class="tlink" href="#process">How it works<span class="ar" aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <ul class="proof">
+      <li>Set to your song</li>
+      <li>Heimish painted pictures</li>
+      <li>English · Yiddish · Hebrew</li>
+      <li>Big screen + WhatsApp copy</li>
+      <li class="price"><!-- PRICE SLOT: no slideshow price yet (his rule: never invent prices) --><span class="slot">Fair price in writing before we start</span></li>
+    </ul>
+    <div class="ss-show">
+    <figure class="screen" aria-label="Example: a pasuk in moving gold letters">
+      <div class="sc-in">
+        <p class="heb" lang="he"><span>הנה</span><span>מה</span><span>טוב</span><span>ומה</span><span>נעים</span><span>שבת</span><span>אחים</span><span>גם יחד</span></p>
+        <p class="en">How good and how pleasant it is when brothers sit together.</p>
+      </div>
+      <figcaption class="sc-cap">Pesukim in moving gold letters</figcaption>
+    </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 WHAT YOU GET ============ -->
+<section class="sec" id="get" aria-labelledby="get-h">
+  <div class="wrap">
+    <div class="rh"><span>What you get</span><span>Six parts</span></div>
+    <div class="sec-head">
+      <h2 id="get-h">A slideshow made for <em>your song.</em></h2>
+    </div>
+    <ol class="incl">
+      <li><span class="n">01</span><h3>Set to your song</h3><span class="c">Every line of the song gets its own picture, timed to the singing.</span></li>
+      <li><span class="n">02</span><h3>Painted pictures</h3><span class="c">Pictures made for your story, in a warm painted style that fits a heimish audience.</span></li>
+      <li><span class="n">03</span><h3>Words on the screen</h3><span class="c">The words of the song, or your own wording, in English, Yiddish or Hebrew.</span></li>
+      <li><span class="n">04</span><h3>Pesukim in gold</h3><span class="c">A pasuk here and there, in gold Hebrew letters that move onto the screen.</span></li>
+      <li><span class="n">05</span><h3>Your notes, line by line</h3><span class="c">You get the plan in numbered lines, so you can answer "line 5: change this" and it gets changed.</span></li>
+      <li class="own"><span class="n">06</span><h3>Two copies</h3><span class="c">A full-size video for the big screen, and a small copy that sends easily on WhatsApp.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 02 WHO IT IS FOR ============ -->
+<section class="sec keeps" id="for" aria-labelledby="for-h">
+  <div class="wrap">
+    <div class="rh"><span>Who it is for</span><span>Any song, any story</span></div>
+    <div class="sec-head">
+      <h2 id="for-h">For the big <em>screen.</em></h2>
+    </div>
+    <ul class="carry">
+      <li><span class="ck"><svg aria-hidden="true" focusable="false"><use xlink:href="#i-check" href="#i-check"/></svg></span><b>Schools</b><span class="c">A song for a production, a siyum or a year-end event.</span></li>
+      <li><span class="ck"><svg aria-hidden="true" focusable="false"><use xlink:href="#i-check" href="#i-check"/></svg></span><b>Simchas</b><span class="c">A bar mitzvah, a wedding or a family simcha, with your song.</span></li>
+      <li><span class="ck"><svg aria-hidden="true" focusable="false"><use xlink:href="#i-check" href="#i-check"/></svg></span><b>Organizations</b><span class="c">A dinner, a campaign or an event, with your message on the screen.</span></li>
+      <li><span class="ck"><svg aria-hidden="true" focusable="false"><use xlink:href="#i-check" href="#i-check"/></svg></span><b>Your own story</b><span class="c">A family story or a tribute, told in pictures to the song you choose.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 03 PROCESS (dark band) ============ -->
+<section class="sec dark" id="process" aria-labelledby="process-h">
+  <div class="wrap">
+    <div class="rh"><span>How it works</span><span>Four steps</span></div>
+    <div class="sec-head">
+      <h2 id="process-h">Four simple <em>steps.</em></h2>
+    </div>
+    <ol class="ways four">
+      <li><span class="num" aria-hidden="true">1</span><h3>Send your song</h3><span class="c">The song file and the words you want on the screen, in any of the three languages.</span></li>
+      <li><span class="num" aria-hidden="true">2</span><h3>Get the plan</h3><span class="c">Every line of the song in a numbered list: what is sung, the words on the screen, and the picture for it.</span></li>
+      <li><span class="num" aria-hidden="true">3</span><h3>Give your notes</h3><span class="c">You see the first part early and answer by line number, until every picture is right.</span></li>
+      <li><span class="num" aria-hidden="true">4</span><h3>Get your video</h3><span class="c">A full-size video for the big screen, and a small copy for WhatsApp.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 04 FAQ: open rows, nothing hidden ============ -->
+<section class="sec faqs" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="rh"><span>FAQ</span><span>Before you ask</span></div>
+    <div class="sec-head"><h2 id="faq-h">Straight <em>answers.</em></h2></div>
+    <div class="faq">
+      <div class="qa"><h3><span class="n">Q.1</span><span>What does a slideshow cost?</span></h3><p class="a">It depends on your song and how many pictures it needs. You get a fair price and a timeline in writing before we start.</p></div>
+      <div class="qa"><h3><span class="n">Q.2</span><span>What do I need to send?</span></h3><p class="a">Your song, in the best-quality file you have, and the words you want on the screen. If you have an idea for a picture, send that too.</p></div>
+      <div class="qa"><h3><span class="n">Q.3</span><span>Which languages can be on the screen?</span></h3><p class="a">English, Yiddish or Hebrew, and pesukim in gold Hebrew letters.</p></div>
+      <div class="qa"><h3><span class="n">Q.4</span><span>Can I change things?</span></h3><p class="a">Yes. You get the plan in numbered lines and you see the first part early, so you can give your notes on every picture until it is right.</p></div>
+      <div class="qa"><h3><span class="n">Q.5</span><span>What do I get at the end?</span></h3><p class="a">A full-size video for the big screen, and a small copy that sends easily on WhatsApp.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ START: the cobalt band ============ -->
+<section class="call" id="start" aria-labelledby="call-h">
+  <div class="wrap">
+    <div class="rh"><span>Start</span><span>Brooklyn, NY · and beyond</span></div>
+    <h2 id="call-h">Your song.<br> In <em>pictures.</em></h2>
+    <div class="call-grid">
+      <div class="call-l">
+        <p class="call-sub">Tell me about your song and your event. You get a fair price and a timeline in writing before we start.</p>
+        <p class="call-acts"><a class="btn btn-lg" href="/order?want=slideshow">Ask about a slideshow<span class="ar" aria-hidden="true">→</span></a></p>
+      </div>
+      <div class="call-r">
+        <ul class="contact">
+          <li><small>Call or text</small><a href="tel:8455766607">(845) 576-6607</a></li>
+          <li><small>WhatsApp</small><a href="https://wa.me/18455870531?text=Hi!%20I%27m%20interested%20in%20a%20slideshow." target="_blank" rel="noopener">Message me on WhatsApp</a></li>
+          <li><small>Email</small><a href="mailto:info@bhwebs.com">info@bhwebs.com</a></li>
+          <li><small>Need a website too?</small><a href="/#build">See what I build</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- bh:footer -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div><svg class="foot-mark" aria-hidden="true" focusable="false"><use xlink:href="#bh-c" href="#bh-c"/></svg><p class="about">Websites, online stores and web apps, made in Brooklyn.</p><small>By Avrumy Neumann · Brooklyn, NY</small></div>
+      <div><h4>Site</h4><ul><li><a href="/work">Work</a></li><li><a href="/#build">What I build</a></li><li><a href="/about">About</a></li><li><a href="/guides/">Guides</a></li><li><a href="/web-design/">Areas we serve</a></li><li><a href="/website-transfers">Website transfers</a></li><li><a href="/slideshows">Slideshows</a></li></ul></div>
+      <div><h4>Clients</h4><ul><li><a href="/support">Client support</a></li><li><a href="/order">Start my website</a></li><li><a href="/review">Leave a review</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:8455766607">(845) 576-6607</a></li><li><a href="https://wa.me/18455870531?text=Hi!%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:info@bhwebs.com">info@bhwebs.com</a></li></ul><small>© 2026 Gold Choice Tech LLC. BH Web Solutions is part of Gold Choice Tech LLC (<a href="https://goldchoicetech.com/" rel="noopener">goldchoicetech.com</a>).</small></div>
+    </div>
+    <p class="foot-areas">Websites for businesses in <a href="/web-design/rockland-county-ny">Rockland County</a> · <a href="/web-design/orange-county-ny">Orange County</a> · <a href="/web-design/sullivan-county-ny">Sullivan County</a> · <a href="/web-design/brooklyn-ny">Brooklyn</a> · <a href="/web-design/queens-ny">Queens</a> · <a href="/web-design/long-island-ny">Long Island and the Five Towns</a> · <a href="/web-design/westchester-ny">Westchester County</a> · <a href="/web-design/staten-island-ny">Staten Island</a> · <a href="/web-design/new-jersey">New Jersey</a> · <a href="/web-design/ohio">Ohio</a> · <a href="/web-design/baltimore-md">Baltimore</a> · <a href="/web-design/chicago-il">Chicago</a> · <a href="/web-design/south-florida">Miami and South Florida</a> · <a href="/web-design/los-angeles-ca">Los Angeles</a> · <a href="/web-design/">All areas</a></p>
+  </div>
+  <p class="wordmark" aria-hidden="true">BH Web <em>Solutions</em></p>
+</footer>
+
+<nav class="mbar" aria-label="Quick contact">
+  <a href="tel:8455766607"><svg class="ic" aria-hidden="true"><use xlink:href="#i-phone" href="#i-phone"/></svg>Call</a>
+  <a href="https://wa.me/18455870531?text=Hi!%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use xlink:href="#i-wa" href="#i-wa"/></svg>WhatsApp</a>
+  <a class="go" href="/order">Start my website</a>
+</nav>
+<a class="wa" href="https://wa.me/18455870531?text=Hi!%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true" focusable="false"><use xlink:href="#i-wa" href="#i-wa"/></svg></a>
+
+<script defer src="/js/helper.js?v=20261213a"></script>
+<!-- /bh:footer -->
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"59ed9203e68e4d09833e411cd68485df","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

@@ -11,8 +11,8 @@
   var API = (/(^|\.)bhwebs\.com$/.test(location.hostname) ? '' : 'https://bhwebs.com') + '/helper/ask';
   var CONTACT = 'https://reviews.bhwebs.com/contact';
   var KEY = 'bh-helper';
-  var HELLO = 'Hi! I\'m the automatic helper on this site. Ask me about websites, stores, prices or timing, in English or Yiddish. Want Avrumy himself? Tap "Talk to Avrumy".';
-  var CHIPS = ['What does a website cost?', 'How fast is it?', 'Can you move my Wix site?', 'I sell products. What do I need?'];
+  var HELLO = 'Hi! I\'m the automatic helper on this site. Ask me about websites, online stores, slideshow videos, prices or timing, in English or Yiddish. Want Avrumy himself? Tap "Talk to Avrumy".';
+  var CHIPS = ['What does a website cost?', 'Do you make slideshows?', 'Can you move my Wix site?', 'I sell products. What do I need?'];
 
   var css =
     '.hlp-btn{position:fixed;right:24px;bottom:24px;z-index:46;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;height:56px;padding:0 22px 0 18px;border:1px solid var(--line,#e3e7f0);border-radius:999px;background:var(--card,#fff);color:var(--ink,#11161f);font:700 15.5px/1 var(--sans,-apple-system,"Segoe UI",Arial,sans-serif);cursor:pointer;-webkit-box-shadow:0 12px 30px -12px rgba(17,22,31,.45);box-shadow:0 12px 30px -12px rgba(17,22,31,.45);-webkit-transition:-webkit-transform .15s;transition:transform .15s}' +
