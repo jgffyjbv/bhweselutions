@@ -23,7 +23,7 @@
   <link rel="preload" as="font" type="font/woff" href="/ss/assets/display.woff" crossorigin>
   <link rel="preload" as="font" type="font/woff" href="/ss/assets/italic.woff" crossorigin>
   <link rel="stylesheet" href="/ss/style.css?v=20261213a">
-  <script src="/ss/script.js?v=20261213a" defer></script>
+  <script src="/ss/script.js?v=20261213c" defer></script>
   <!-- /slideshows = HIS design (zip "BH-Slideshows", Dec 13 2026: "use this one of the slideshow page"). Files in /ss/.
        ⚠ Never say on this page how the pictures are made (that client's rule). -->
   <script>/* older iPads / phones: no <dialog> or an old script engine → hide the sample buttons; the quote links work as plain links */(function(d){var e=d.documentElement,ok=typeof window.HTMLDialogElement==='function'&&!!e.replaceChildren&&!!String.prototype.padStart;if(!ok)e.className+=' old';})(document);</script>
@@ -225,12 +225,28 @@
   </div>
 </dialog>
 <dialog id="sample" aria-label="Hinei Ma Tov sample slideshow">
-  <audio preload="none" src="/ss/assets/brothers.mp3"></audio>
+  <!-- Hinei Ma Tov, the traditional melody (public domain), played on instruments; a new picture every 3 seconds (ss/script.js). Pictures past the first two load as the song reaches them (data-src). -->
+  <audio preload="none" data-src="/ss/assets/hinei-ma-tov.mp3"></audio>
   <div class="cinema">
   <div class="screen">
-    <img src="/ss/assets/walk.webp" loading="lazy" alt="Two brothers walk through an archway holding hands.">
-    <img src="/ss/assets/brothers.webp" loading="lazy" alt="The boys sit together and watch the setting sun.">
-    <img src="/ss/assets/star.webp" loading="lazy" alt="The younger brother points to the first star.">
+    <img src="/ss/assets/show/dawn.webp" loading="lazy" decoding="async" alt="Sunrise over the stone houses of Jerusalem.">
+    <img src="/ss/assets/show/door.webp" loading="lazy" decoding="async" alt="Two brothers step out of their blue front door with their school bags.">
+    <img data-src="/ss/assets/walk.webp" loading="lazy" decoding="async" alt="Two brothers walk through an archway holding hands.">
+    <img data-src="/ss/assets/show/shoelace.webp" loading="lazy" decoding="async" alt="The older brother kneels to tie his little brother’s shoelace.">
+    <img data-src="/ss/assets/show/learning.webp" loading="lazy" decoding="async" alt="The brothers learn together from one big sefer.">
+    <img data-src="/ss/assets/show/share.webp" loading="lazy" decoding="async" alt="The older brother shares his roll with his little brother.">
+    <img data-src="/ss/assets/show/ball.webp" loading="lazy" decoding="async" alt="The brothers play ball in a stone courtyard.">
+    <img data-src="/ss/assets/show/help-up.webp" loading="lazy" decoding="async" alt="The older brother helps his little brother up after a fall on the steps.">
+    <img data-src="/ss/assets/show/market.webp" loading="lazy" decoding="async" alt="The brothers carry a basket of fruit through the market.">
+    <img data-src="/ss/assets/show/challah.webp" loading="lazy" decoding="async" alt="The brothers carry challos home on Friday afternoon.">
+    <img data-src="/ss/assets/show/shabbos.webp" loading="lazy" decoding="async" alt="Their father makes kiddush at the Shabbos table.">
+    <img data-src="/ss/assets/show/dance.webp" loading="lazy" decoding="async" alt="The brothers dance hand in hand at a simcha.">
+    <img data-src="/ss/assets/show/zeidy.webp" loading="lazy" decoding="async" alt="The brothers walk to shul with their Zeidy.">
+    <img data-src="/ss/assets/show/shul.webp" loading="lazy" decoding="async" alt="The brothers daven side by side in shul.">
+    <img data-src="/ss/assets/show/climb.webp" loading="lazy" decoding="async" alt="The older brother helps his little brother climb the stone wall.">
+    <img data-src="/ss/assets/brothers.webp" loading="lazy" decoding="async" style="object-position:78% 50%" alt="The boys sit together and watch the setting sun.">
+    <img data-src="/ss/assets/star.webp" loading="lazy" decoding="async" alt="The younger brother points to the first star.">
+    <img data-src="/ss/assets/show/night.webp" loading="lazy" decoding="async" alt="Night falls over the city, full of stars.">
     <div class="lyrics"><p class="hebrew" lang="he" dir="rtl"></p><p class="meaning"></p></div>
     <button id="surface" aria-label="Play or pause slideshow"><i class="play-disc"><svg aria-hidden="true"><use href="#play"/></svg></i></button>
     <div class="sample-heading">Hinei Ma Tov <span>· &nbsp; Slideshow sample</span></div>
@@ -239,8 +255,8 @@
   <div class="controls">
     <button class="toggle" aria-label="Play"><svg aria-hidden="true"><use href="#play"/></svg></button>
     <span class="elapsed">0:00</span>
-    <input type="range" aria-label="Slideshow position" min="0" max="26" value="0" step="0.1">
-    <span>0:26</span>
+    <input type="range" aria-label="Slideshow position" min="0" max="55" value="0" step="0.1">
+    <span>0:55</span>
     <button class="sound" aria-label="Mute"><svg aria-hidden="true"><use href="#sound"/></svg></button>
     <button class="expand" aria-label="Full screen"><svg aria-hidden="true"><use href="#expand"/></svg></button>
   </div>
