@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="950" y1="-60" x2="435" y2="712">
+      <stop stop-color="#4885ff"/>
+      <stop offset=".42" stop-color="#3472ff"/>
+      <stop offset="1" stop-color="#3472ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="1046" y1="-35" x2="591" y2="627">
+      <stop stop-color="#18efdd"/>
+      <stop offset=".35" stop-color="#03c0ff"/>
+      <stop offset=".74" stop-color="#008aff"/>
+      <stop offset="1" stop-color="#088bff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sea" gradientUnits="userSpaceOnUse" x1="1070" y1="615" x2="480" y2="268">
+      <stop stop-color="#1855ff"/>
+      <stop offset=".45" stop-color="#282de2"/>
+      <stop offset="1" stop-color="#0037da" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="horizon" gradientUnits="userSpaceOnUse" x1="297" y1="733" x2="1110" y2="503">
+      <stop stop-color="#269aff" stop-opacity="0"/>
+      <stop offset=".46" stop-color="#229dff"/>
+      <stop offset=".81" stop-color="#00d8ec"/>
+      <stop offset="1" stop-color="#23f1cb"/>
+    </linearGradient>
+    <linearGradient id="silk" gradientUnits="userSpaceOnUse" x1="516" y1="724" x2="1124" y2="647">
+      <stop stop-color="#1547ed" stop-opacity="0"/>
+      <stop offset=".66" stop-color="#067dff"/>
+      <stop offset="1" stop-color="#0ccaff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#blue)" d="M75 705C608 647 335 97 992-30H1110V705Z"/>
+  <path fill="url(#sky)" d="M203 705C633 676 543 116 1110 7V705Z"/>
+  <path fill="url(#sea)" d="M167 705C822 572 653 197 1110 96V705Z"/>
+  <path fill="url(#horizon)" d="M72 705C470 554 819 839 1110 365V705Z"/>
+  <path fill="url(#silk)" d="M349 705C699 623 843 838 1110 467V705Z"/>
+</svg>

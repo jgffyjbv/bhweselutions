@@ -316,3 +316,7 @@ label select{padding-right:2.1rem;background:#fffefa url("data:image/svg+xml,%3C
  html{scroll-behavior:auto}
  *,*:before,*:after{transition:none!important;animation:none!important}
 }
+
+/* while the song downloads after the first tap (ss/player.js adds .loading) */
+#sample.loading .play-disc{opacity:1;animation:ss-wait 1s ease-in-out infinite}
+@keyframes ss-wait{50%{opacity:.4}}

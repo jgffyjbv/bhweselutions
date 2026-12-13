@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 420" fill="none" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="stroke" x2="1" y2=".35">
+      <stop stop-color="#15eed4" stop-opacity=".53"/>
+      <stop offset=".65" stop-color="#4e86ff" stop-opacity=".37"/>
+      <stop offset="1" stop-color="#4e86ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#stroke)">
+    <path d="M-5 13C194 54 95 351 460 441"/>
+    <path d="M-5 36C177 76 79 356 441 448"/>
+    <path d="M-5 59C160 98 63 361 422 455"/>
+    <path d="M-5 82C143 120 47 366 403 462"/>
+    <path d="M-5 105C126 142 31 371 384 469"/>
+    <path d="M-5 128C109 164 15 376 365 476"/>
+    <path d="M-5 151C92 186 -1 381 346 483"/>
+    <path d="M-5 174C75 208 -17 386 327 490"/>
+    <path d="M-5 197C58 230 -33 391 308 497"/>
+    <path d="M-5 220C41 252 -49 396 289 504"/>
+    <path d="M-5 243C24 274 -65 401 270 511"/>
+    <path d="M-5 266C7 296 -81 406 251 518"/>
+  </g>
+</svg>

@@ -44,12 +44,20 @@ function decode(s) {
     .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n));
 }
 
-// home page HTML → plain lines, from "What I build" to the end (services, prices, FAQ, contact, areas)
+// home page HTML → plain lines. Dec 13 2026 home (his design): everything from <main> to the first <dialog>
+// (hero, work, prices, slideshows, services, about, FAQ, contact, footer). Older page: from id="build" down.
 function pageText(html) {
-  let s = html;
-  const i = s.indexOf('id="build"');
-  if (i > 0) s = s.slice(s.lastIndexOf("<section", i));
-  s = s.replace(/<(script|style|svg|noscript)[\s\S]*?<\/\1>/gi, " ").replace(/<!--[\s\S]*?-->/g, " ");
+  let s = html.replace(/<!--[\s\S]*?-->/g, " ").replace(/<(script|style|svg|noscript)[\s\S]*?<\/\1>/gi, " ");
+  const m = s.search(/<main[\s>]/);
+  if (m > 0) {
+    s = s.slice(m);
+    const e = s.search(/<dialog[\s>]/);
+    if (e > 0) s = s.slice(0, e);
+  } else {
+    const i = s.indexOf('id="build"');
+    if (i > 0) s = s.slice(s.lastIndexOf("<section", i));
+  }
+  s = s.replace(/<span class="vh">[\s\S]*?<\/span>/g, "");
   s = decode(s.replace(/<[^>]+>/g, "\n"));
   const out = [];
   for (const raw of s.split("\n")) {

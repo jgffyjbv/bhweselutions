@@ -1,0 +1,106 @@
+@font-face{font-family:Hebrew;src:url(assets/hebrew.woff) format("woff");font-display:swap}
+
+/* The painting reaches the edge of the page. Only its right half opens the film. */
+#slideshows{--night:#071938;--gold:#ffdb96;--slide-space:clamp(4rem,5.75vw,7rem);position:relative;isolation:isolate;overflow:hidden;color:white;background:var(--night)}
+.slide-layout{padding-block:var(--slide-space)}
+.slide-copy{width:48%;position:relative;z-index:1}
+.slide-copy .label{display:flex;gap:.6em;align-items:center;color:var(--aqua)}
+.slide-copy .label svg{width:1.56em;height:1.56em;stroke-width:2.2}
+.slide-copy h2{font-size:clamp(3rem,4.55vw,5rem);line-height:1.05}
+.slide-copy em{color:var(--gold);font:italic 400 1.04em/1.13 Fraunces,Georgia,serif;letter-spacing:-.045em}
+.slide-intro{max-width:27em;line-height:1.6;letter-spacing:-.012em;color:#f1f6ff;font-size:clamp(1.06rem,1.31vw,1.34rem);margin-top:1.12em;text-wrap:pretty}
+.slide-copy .button{font-size:clamp(1rem,1.12vw,1.16rem)}
+.slide-copy .button:focus-visible{outline-color:white}
+.slide-art{width:52%;height:100%;position:absolute;inset:0 0 0 auto}
+.slide-art img,.slide-art:after{position:absolute;right:0;top:0;width:192.3077%;max-width:none;height:100%;pointer-events:none}
+.slide-art img{object-position:82% 47%}
+.slide-art:after{content:"";background:linear-gradient(90deg,#071938f5 0%,#071938e0 23%,#071938ba 38%,#07193800 61%)}
+.sample-button{display:flex;align-items:center;gap:.75em;font-size:clamp(1rem,1.16vw,1.2rem);line-height:1.1;font-weight:700;letter-spacing:-.015em;background:#06132bcc;padding:.55em 1.2em .55em .56em;border:1px solid #ffffff9a;border-radius:100px;box-shadow:0 6px 22px #07153542;backdrop-filter:blur(10px);white-space:nowrap;position:absolute;z-index:1;bottom:var(--slide-space);right:max(var(--gutter),calc((100vw - 1440px)/2));transition:background .2s,transform .2s}
+.play-icon,.play-disc{border-radius:50%;display:grid;place-items:center;aspect-ratio:1}
+.play-icon{width:2.42em;background:var(--gold);color:var(--ink)}
+.play-icon svg{width:44%;height:44%}
+.length{font-size:.9em;letter-spacing:0;font-weight:400;border-left:1px solid #ffffff5e;padding-left:.8em}
+.slide-art:hover .sample-button{background:#081a38;transform:translateY(-2px)}
+.slide-art:focus-visible{outline:none}
+.slide-art:focus-visible .sample-button{outline:3px solid white;outline-offset:5px}
+
+@media(min-width:1011px) and (max-width:1180px){
+  nav{gap:1rem;white-space:nowrap}
+  .call{gap:.8rem}
+  .top{gap:.9rem}
+}
+@media(max-width:1010px){
+  .slide-copy{width:51%}
+  .slide-copy .actions{gap:.65rem}
+  .slide-copy .button{font-size:.96rem;padding-inline:1.12em}
+  .slide-art:after{background:linear-gradient(90deg,#071938fa 0%,#071938da 39%,#07193800 68%)}
+  .slide-art img{object-position:73% center}
+}
+@media(max-width:790px){
+  .slide-layout{width:100%;display:flex;flex-direction:column-reverse;padding:0}
+  .slide-art{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1.78}
+  .slide-art img,.slide-art:after{width:100%}
+  .slide-art img{object-position:right center}
+  .slide-art:after{background:linear-gradient(transparent 63%,var(--night))}
+  .sample-button{right:auto;left:var(--gutter);bottom:9%;font-size:.95rem}
+  .slide-copy{width:auto;padding:1.45rem var(--gutter) 3.35rem}
+  .slide-copy h2{font-size:clamp(2.42rem,8.85vw,3rem)}
+  .slide-intro{font-size:1.04rem;max-width:34em}
+}
+@media(max-width:460px){
+  .slide-art{aspect-ratio:1.56}
+  .sample-button{font-size:.9rem;padding-block:.42em;gap:.56em}
+  .slide-copy .button{padding-inline:1em;font-size:.93rem}
+  .slide-copy .actions{margin-top:1.45rem}
+}
+@media(max-width:365px){
+  .slide-copy .button{padding-inline:.86em;font-size:.885rem}
+  .slide-copy .actions{gap:.5rem}
+}
+
+/* Hinei Ma Tov sample */
+#sample{width:min(1080px,94vw,140vh);color:white;background:#08162a;overflow:hidden;border-radius:16px;max-height:none;padding:0}
+#sample::backdrop{background:#030e1fce}
+#sample :focus-visible{outline-color:#43edda}
+.screen{position:relative;aspect-ratio:16/9;overflow:hidden;background:#071629;isolation:isolate}
+.screen img,.screen:after,#surface{position:absolute;inset:0;width:100%;height:100%}
+.screen img{z-index:-3;transform-origin:center;opacity:0}
+.screen img:nth-child(2){object-position:78% 50%}
+.screen:after{content:"";z-index:-1;background:linear-gradient(180deg,#07142992,transparent 24%,transparent 47%,#051327f5)}
+.sample-heading{position:absolute;top:21px;left:24px;font-size:1.05rem;pointer-events:none}
+.sample-heading span{opacity:.92;margin-left:.3rem;font-size:.9rem}
+#surface{z-index:1}
+#surface:focus-visible{outline-offset:-4px}
+.play-disc{width:clamp(3rem,5vw,5.5rem);position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);background:#081a307a;border:1px solid #fff9;backdrop-filter:blur(8px)}
+.play-disc svg{width:41%;height:41%}
+.playing .play-disc{opacity:0}
+.lyrics{text-align:center;position:absolute;bottom:7.3%;left:4%;right:4%;color:white;text-shadow:0 2px 8px #000c}
+.lyrics .hebrew{font:400 clamp(1.35rem,min(4vw,6vh),3.2rem)/1.47 Hebrew,"Times New Roman",serif;color:#ffda8a}
+.lyrics .meaning{font:italic 400 clamp(1rem,min(2.12vw,3.9vh),1.7rem)/1.32 Fraunces,Georgia,serif;text-wrap:balance}
+.controls{display:flex;align-items:center;gap:clamp(.38rem,1vw,.9rem);padding:8px 16px;font-variant-numeric:tabular-nums;font-size:.88rem}
+.controls input{flex:auto;cursor:pointer;accent-color:#ffda8a;height:32px}
+.screen .x,.controls button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;transition:background .2s;flex:none}
+.screen .x{background:#091729ab;position:absolute;right:14px;top:14px;z-index:5;backdrop-filter:blur(9px)}
+.screen .x:hover,.controls button:hover{background:#314663}
+#sample .cinema:fullscreen,#sample.big .cinema,#sample.big{width:100vw;height:100dvh;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:0;background:#040b13}
+#sample .cinema:fullscreen .screen,#sample.big .screen,#sample .cinema:fullscreen .controls,#sample.big .controls{width:min(100vw,calc((100dvh - 60px) * 16 / 9))}
+.player-error{text-align:center;margin:.8rem;color:white}
+@media(max-width:650px){
+  .sample-heading{font-size:.87rem;top:15px;left:15px}
+  .sample-heading span{font-size:.8rem}
+  .screen .x{top:4px;right:4px;width:38px;height:38px}
+  .controls{padding:4px 6px;gap:.25rem;font-size:.8rem}
+  .controls button{width:36px;height:40px}
+  .lyrics .hebrew{font-size:clamp(1rem,4.23vw,1.6rem)}
+  .lyrics .meaning{font-size:clamp(.875rem,3.6vw,1.1rem)}
+  .lyrics{bottom:5%}
+  .screen .play-disc{width:2.7rem}
+}
+
+/* bhwebs.com additions (Dec 13 2026) */
+dialog:not([open]){display:none}
+.old .sample-button{display:none}
+
+/* while the song downloads after the first tap (ss/player.js adds .loading) */
+#sample.loading .play-disc{opacity:1;animation:ss-wait 1s ease-in-out infinite}
+@keyframes ss-wait{50%{opacity:.4}}

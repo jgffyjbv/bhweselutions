@@ -1,834 +1,345 @@
-<!DOCTYPE html>
+<!doctype html>
+<!-- HOME PAGE = his own design (zip BH-Homepage-Slideshows, Dec 13 2026). Standalone: NOT in .build/sync_partials.py.
+     Styles /hp/site.css, script /hp/site.js (ES5), sample player /ss/player.js (shared with /slideshows).
+     ⚠ The helper bot (workers/helper) reads this page's <main> for its answers: keep prices and services in the text.
+     ⚠ Never say on the site how the slideshow pictures are made. -->
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BH Web Solutions | Web Design in Brooklyn &amp; Monsey from $350</title>
-<meta name="description" content="Websites $350, Premium $500, online stores $500 to $1,000. See your design before you pay the balance. English &amp; Yiddish. Most websites go live within days.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Web Design in Brooklyn &amp; Monsey From $350 | BH Web Solutions</title>
+<meta name="description" content="Work directly with Avrumy Neumann on a website, online store or custom web app. See real client sites, compare prices, and request a quote in English or Yiddish.">
+<meta property="og:title" content="BH Web Solutions | Custom websites from $350">
+<meta property="og:description" content="See real sites for local businesses. Work directly with Avrumy in English or Yiddish and review the design before paying the balance.">
+<meta property="og:type" content="website">
 <link rel="canonical" href="https://bhwebs.com/">
-<meta property="og:site_name" content="BH Web Solutions">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://bhwebs.com/#website","name":"BH Web Solutions","alternateName":"bhwebs.com","url":"https://bhwebs.com/"}</script>
 <link rel="alternate" hreflang="en" href="https://bhwebs.com/">
 <link rel="alternate" hreflang="x-default" href="https://bhwebs.com/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="BH Web Solutions · Websites that make your business look established">
-<meta property="og:description" content="Websites, online stores and web apps for businesses in Monsey, Brooklyn, Lakewood and beyond. Most websites go live within days.">
+<meta property="og:site_name" content="BH Web Solutions">
 <meta property="og:url" content="https://bhwebs.com/">
 <meta property="og:image" content="https://bhwebs.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="BH Web Solutions: websites that make your business look established">
 <meta name="twitter:card" content="summary_large_image">
-<!-- bh:head -->
-<meta name="theme-color" content="#0c111b">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&amp;family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="/css/site.css?v=20261201a">
-<script>/* dark mode (Dec 1 2026, his words "dark mode should be default"): dark unless this browser chose light; the Light mode / Dark mode buttons switch it. Without JavaScript (and on paper) the page is light. */(function(d){d.className+=' bh-js';var s=null;try{s=localStorage.getItem('bh-theme')}catch(e){}if(s!=='light'){d.setAttribute('data-theme','dark')}d.addEventListener('click',function(e){var t=e.target;while(t&&t!==d){if(t.getAttribute&&t.getAttribute('data-theme-btn')!==null){var k=d.getAttribute('data-theme')!=='dark';if(k){d.setAttribute('data-theme','dark')}else{d.removeAttribute('data-theme')}try{if(k){localStorage.removeItem('bh-theme')}else{localStorage.setItem('bh-theme','light')}}catch(x){}return}t=t.parentNode}},false)})(document.documentElement)</script>
-<!-- Google Analytics (property bhwebs.com, his ask Nov 16 2026) -->
+<link rel="preload" as="image" href="/hp/assets/haven.webp" fetchpriority="high">
+<link rel="preload" as="font" crossorigin type="font/woff" href="/hp/assets/display.woff">
+<link rel="preload" as="font" crossorigin type="font/woff" href="/hp/assets/sans.woff">
+<link rel="stylesheet" href="/hp/site.css?v=20261213e">
+<link rel="stylesheet" href="/hp/slideshows.css?v=20261213b">
+<script>/* older iPads / phones without <dialog> or fetch: hide the "Watch sample" button (the picture stays) */(function(d){if(typeof HTMLDialogElement!=='function'||!window.fetch)d.documentElement.className+=' old';})(document)</script>
+<script src="/hp/site.js?v=20261213a" defer></script>
+<script src="/ss/player.js?v=20261213a" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJQ1YQ86ZX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PJQ1YQ86ZX');</script>
-<!-- /bh:head -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://bhwebs.com/#website","name":"BH Web Solutions","alternateName":"bhwebs.com","url":"https://bhwebs.com/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"BH Web Solutions","parentOrganization":{"@type":"Organization","name":"Gold Choice Tech LLC","url":"https://goldchoicetech.com/"},"url":"https://bhwebs.com/","description":"Custom websites, online stores, web apps, website migrations, SEO & Google Ads and business phone lines, in English and Yiddish.","telephone":"+1-845-576-6607","email":"info@bhwebs.com","areaServed":[{"@type":"AdministrativeArea","name":"Rockland County, New York"},{"@type":"AdministrativeArea","name":"Orange County, New York"},{"@type":"AdministrativeArea","name":"Sullivan County, New York"},{"@type":"AdministrativeArea","name":"Brooklyn, New York"},{"@type":"AdministrativeArea","name":"Queens, New York"},{"@type":"AdministrativeArea","name":"Nassau County, New York"},{"@type":"AdministrativeArea","name":"Westchester County, New York"},{"@type":"AdministrativeArea","name":"Staten Island, New York"},{"@type":"AdministrativeArea","name":"New Jersey"},{"@type":"AdministrativeArea","name":"Ohio"},{"@type":"AdministrativeArea","name":"Baltimore, Maryland"},{"@type":"AdministrativeArea","name":"Chicago, Illinois"},{"@type":"AdministrativeArea","name":"South Florida"},{"@type":"AdministrativeArea","name":"Los Angeles, California"}],"knowsLanguage":["English","Yiddish"],"serviceType":["Web design","E-commerce development","Custom web applications","Website migration","Search engine optimization","Business phone lines","Slideshow videos","AI assistants"],"founder":{"@type":"Person","name":"Avrumy Neumann"},"priceRange":"$350–$1,000"}</script>
-<style>/* reviews by type (Nov 23 2026, his ask): chips + 6 per type (3 on phones) + Show all; cards get avatar initials + type line */
-.rvchips{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;margin:0 auto 26px;max-width:940px}
-.rvchips:empty{display:none}
-.rvchips button{display:-webkit-inline-box;display:-webkit-inline-flex;display:inline-flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;margin:0 5px 10px;padding:9px 16px;min-height:44px;border-radius:999px;background:var(--card);border:1.5px solid var(--line2);font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
-.rvchips button span{margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--soft);font-size:12.5px;color:var(--ink)}
-.rvchips button:hover{border-color:var(--ink)}
-.rvchips button.on{background:var(--btn);border-color:var(--btn);color:#fff}
-.rvchips button.on span{background:rgba(0,0,0,.28);color:#fff}
-.rev .rtop{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-webkit-align-items:center;align-items:center;margin-bottom:12px}
-.rev .rtop .rstars{margin:0 12px 0 0}
-.rev .rtags{display:block;width:100%;margin-top:6px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
-.rev .rwho{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-.rev .rav{-webkit-box-flex:0;-webkit-flex:none;flex:none;width:42px;height:42px;margin-right:12px;border-radius:50%;line-height:42px;text-align:center;font-weight:800;font-size:14px;color:#fff;background:#2b4eff}
-.rev .rav1{background:#7c3aed}.rev .rav2{background:#c8361b}.rev .rav3{background:#3a7524}
-.rev .rm{padding-top:0}
-.rvmore-wrap{margin:6px 0 0;text-align:center}
-.rvmore{display:inline-block;padding:12px 24px;min-height:46px;border-radius:999px;background:var(--card);border:1.5px solid var(--ink);font:inherit;font-size:15.5px;font-weight:700;color:var(--ink);cursor:pointer}
-.rvmore:hover{background:var(--ink);color:var(--bg)}
-.rvmore[hidden]{display:none}
-@media (max-width:760px){
-  .rvchips{-webkit-flex-wrap:nowrap;flex-wrap:nowrap;-webkit-box-pack:start;-webkit-justify-content:flex-start;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -16px 18px;padding:2px 16px 6px}
-  .rvchips button{-webkit-box-flex:0;-webkit-flex:none;flex:none;white-space:nowrap;margin:0 6px 0 0;font-size:14px;padding:8px 13px}
-  .rvchips:after{content:"";-webkit-box-flex:0;-webkit-flex:none;flex:none;width:10px}
-}
-/* hero "New" pill → /slideshows (Dec 13 2026) */
-.hero-new{display:table;margin:16px 0 0;padding:9px 16px 9px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:15px;font-weight:700;line-height:1.3;text-decoration:none;-webkit-box-shadow:0 8px 24px -14px rgba(17,22,31,.35);box-shadow:0 8px 24px -14px rgba(17,22,31,.35)}
-.hero-new b{display:inline-block;margin-right:9px;padding:3px 9px;border-radius:999px;background:#43822a;color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;vertical-align:1px}
-.hero-new .ar{margin-left:7px;color:var(--link)}
-.hero-new:hover{border-color:#6cb33f}
-/* the slideshows band (Dec 13 2026): words left, the gold-letters screen right; stacked on phones */
-.ss-grid{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;margin-top:10px}
-.ss-txt{-webkit-box-flex:1;-webkit-flex:1 1 0px;flex:1 1 0px;min-width:0;padding-right:56px}
-.ss-pic{-webkit-box-flex:1.15;-webkit-flex:1.15 1 0px;flex:1.15 1 0px;min-width:0}
-.ss-txt h2{margin:0 0 18px;text-align:left}
-.ss-lede{margin:0 0 20px;font-size:18px;line-height:1.55;color:var(--ink2)}
-.ss-list{list-style:none;margin:0 0 26px;padding:0}
-.ss-list li{position:relative;margin:0 0 10px;padding-left:34px;font-size:16.5px;line-height:1.45;font-weight:600}
-.ss-list li:before{content:"\2713";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--ok-soft);color:var(--link);font-size:13px;font-weight:800;line-height:24px;text-align:center}
-.ss-acts{margin:0}
-.ss-acts .btn{margin-right:22px;vertical-align:middle}
-.ss-acts .tlink{vertical-align:middle}
-.ss-card{position:relative;display:block;overflow:hidden;border-radius:22px;border:1px solid var(--line);background:#0a192f;line-height:0;-webkit-box-shadow:0 30px 60px -30px rgba(10,25,47,.55);box-shadow:0 30px 60px -30px rgba(10,25,47,.55)}
-.ss-card img{display:block;width:100%;height:auto;-webkit-transition:-webkit-transform .5s;transition:transform .5s}
-.ss-card:hover img{-webkit-transform:scale(1.03);transform:scale(1.03)}
-.ss-play{position:absolute;left:18px;bottom:18px;display:inline-block;padding:11px 18px 11px 14px;border-radius:999px;background:#f7cd83;color:#10223b;font-size:15px;font-weight:800;line-height:1.2;-webkit-box-shadow:0 10px 24px -10px rgba(0,0,0,.6);box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
-.ss-play i{display:inline-block;width:0;height:0;margin-right:9px;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #10223b;vertical-align:-1px}
-@media (max-width:980px){
-  .ss-grid{display:block}
-  .ss-txt{padding:0 0 30px}
-}
-@media (max-width:760px){
-  .hero-new{display:inline-block;font-size:14px}
-  .ss-lede{font-size:16.5px}
-  .ss-acts .btn{display:block;margin:0 0 16px;text-align:center}
-  .ss-card{border-radius:16px}
-  .ss-play{left:12px;bottom:12px;font-size:14px}
-}
-</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do you need from me?", "acceptedAnswer": {"@type": "Answer", "text": "Start with your business name, what you offer, and how customers should reach you. Send any photos or wording you already have. If you need a logo, I’ll include one in the price."}}, {"@type": "Question", "name": "How soon can we launch?", "acceptedAnswer": {"@type": "Answer", "text": "Most business websites go live within days. Stores and custom apps usually take longer. I’ll confirm the timing in writing before we begin."}}, {"@type": "Question", "name": "When do I pay?", "acceptedAnswer": {"@type": "Answer", "text": "I’ll give you a written price up front, including any recurring costs. You get to review your site’s design before paying the balance."}}, {"@type": "Question", "name": "Can I sell just one or two products?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I can often include one or two products on a business website. A full store makes sense when you need a larger catalog, search, and a shopping cart."}}, {"@type": "Question", "name": "Can I make changes after launch?", "acceptedAnswer": {"@type": "Answer", "text": "You can edit content and prices yourself. For help, send a message, photo, or voice note through client support. Support is available 24 hours a day, six days a week, and ongoing work is billed separately."}}, {"@type": "Question", "name": "Will it work on filtered phones and older iPads?", "acceptedAnswer": {"@type": "Answer", "text": "I test sites on older devices and with filters in mind. If your customers use a particular filter, tell me at the start so I can plan for it."}}, {"@type": "Question", "name": "Who owns the website?", "acceptedAnswer": {"@type": "Answer", "text": "You do. Your domain, payment account, and admin access are in your name. You keep them if you ever decide to switch providers."}}]}</script>
 </head>
-<body>
+<body id="home">
 <a class="skip" href="#main">Skip to content</a>
-<!-- bh:svg -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-  <defs>
-    <linearGradient id="bhg" gradientUnits="userSpaceOnUse" x1="18" y1="24" x2="110" y2="88"><stop offset="0" stop-color="#2b4eff"/><stop offset=".42" stop-color="#7c3aed"/><stop offset=".72" stop-color="#ff5c39"/><stop offset="1" stop-color="#ffc53d"/></linearGradient>
-  </defs>
-  <symbol id="bh-c" viewBox="0 0 120 120">
-    <g fill="none" stroke="url(#bhg)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M22 18 V88"/><path d="M22 18 H40 a17 17 0 0 1 0 34 H22"/><path d="M22 52 H44 a18 18 0 0 1 0 36 H22"/>
-      <path d="M74 18 V88"/><path d="M106 18 V88"/><path d="M74 53 H106"/>
-    </g>
-    <path d="M20 106 Q 50 96 78 103 T 108 100" fill="none" stroke="#6cb33f" stroke-width="9" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="bh" viewBox="0 0 120 120">
-    <g fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M22 18 V88"/><path d="M22 18 H40 a17 17 0 0 1 0 34 H22"/><path d="M22 52 H44 a18 18 0 0 1 0 36 H22"/>
-      <path d="M74 18 V88"/><path d="M106 18 V88"/><path d="M74 53 H106"/>
-    </g>
-    <path d="M20 106 Q 50 96 78 103 T 108 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
-  </symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v11H9l-5 4V5z"/></symbol>
-  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+<svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="phone" viewBox="0 0 24 24"><path d="M5.4 2.75H4.2A2.2 2.2 0 0 0 2 5.2C2.85 14 10.1 21.2 18.8 22a2.2 2.2 0 0 0 2.45-2.2v-2.6a1.9 1.9 0 0 0-1.36-1.82l-3.5-1a2 2 0 0 0-2 .65l-1.19 1.5a16.3 16.3 0 0 1-5.79-5.79l1.48-1.21a1.85 1.85 0 0 0 .69-1.98L8.45 4.1A1.9 1.9 0 0 0 6.6 2.75Z"/></symbol>
+ <symbol id="wa" viewBox="0 0 24 24"><path d="M3.6 17.5 2.2 22l4.9-1.3A10 10 0 1 0 3.6 17.5Z"/><path fill="currentColor" stroke="none" d="M8.7 6.6c-.6 0-1.1.3-1.6 1.1-.7 1-.4 2.6.6 4.1 1.6 2.6 4.2 4.6 6.9 5.1 1.6.3 3.3-1.1 3.2-2.6 0-.5-2.1-1.4-2.8-1.6-.4-.2-.7.1-1 .6l-.8 1c-1.7-.5-3.3-2.2-3.9-3.5l.8-1c.5-.6.1-1.3-.4-2.5-.2-.6-.4-.7-1-.7Z"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.1" height="7.1" rx="1.8"/><rect x="14" y="3" width="7.1" height="7.1" rx="1.8"/><rect x="3" y="14" width="7.1" height="7.1" rx="1.8"/><rect x="14" y="14" width="7.1" height="7.1" rx="1.8"/></symbol>
+ <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 6.8" stroke-width="2.6"/></symbol>
+ <symbol id="bubble" viewBox="0 0 24 24"><path d="M21 11.5c0 5.1-3.9 8.9-9 8.9a10 10 0 0 1-4-.8l-5.3 1.7 1.4-5a9.5 9.5 0 0 1-1.2-4.8 9.05 9.05 0 1 1 18.1 0Z"/><path d="M8 10h8m-8 4h5"/></symbol>
+ <symbol id="browser" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="4"/><path d="M3 12h26M8 8.5h.1m3.4 0h.1M8 17h7m-7 5h12"/></symbol>
+ <symbol id="bag" viewBox="0 0 32 32"><path d="M6 10h20l2 16a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3ZM11 13V8a5 5 0 0 1 10 0v5"/></symbol>
+ <symbol id="layers" viewBox="0 0 32 32"><path d="m3 10 13-7 13 7-13 7zM3 16l13 7 13-7M3 22l13 7 13-7"/></symbol>
+ <symbol id="move" viewBox="0 0 24 24"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></symbol>
+ <symbol id="seo" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m20.5 20.5-5-5M7.2 12.2l2.1-2.1 1.7 1.7 2.9-2.9"/></symbol>
+ <symbol id="server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+ <symbol id="spark" viewBox="0 0 24 24"><path d="M10 3c.7 6.7 2.1 8.3 9 9-6.9.7-8.3 2.3-9 9-.7-6.7-2.1-8.3-9-9 6.9-.7 8.3-2.3 9-9ZM19 2v6m-3-3h6"/></symbol>
+ <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11 2.4a1.1 1.1 0 0 1 2 0l2.74 5.7 6.19.88a1.1 1.1 0 0 1 .58 1.88l-4.5 4.38 1.1 6.18a1.05 1.05 0 0 1-1.57 1.12L12 19.6l-5.54 2.94a1.05 1.05 0 0 1-1.57-1.12l1.1-6.18-4.5-4.38a1.1 1.1 0 0 1 .58-1.88l6.2-.88Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4a1.5 1.5 0 0 1 2.3-1.2l12 8a1.5 1.5 0 0 1 0 2.4l-12 8A1.5 1.5 0 0 1 6 20Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M7 5v14M17 5v14" stroke-width="4"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2ZM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="muted" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Zm14 0 6 6m0-6-6 6"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5M9 20v-5H4"/></symbol>
+  <symbol id="notes" viewBox="0 0 32 32"><path d="M11 23V8l16-4v16M11 13l16-4"/><ellipse cx="7" cy="24" rx="4" ry="3.4" transform="rotate(-16 7 24)"/><ellipse cx="23" cy="21" rx="4" ry="3.4" transform="rotate(-16 23 21)"/></symbol>
 </svg>
-<!-- /bh:svg -->
-
-<!-- bh:header -->
-<div class="topbar"><a class="gct-strip" href="https://goldchoicetech.com/" target="_blank" rel="noopener">Do you want business software? <b>See Gold Choice Tech<span class="ar" aria-hidden="true">→</span></b></a><button class="theme-btn theme-btn--bar" type="button" data-theme-btn><span class="i-moon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark mode</span><span class="i-sun"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>Light mode</span></button></div>
-<header class="mast">
-  <div class="mast-in">
-    <a class="brand" href="/" aria-label="BH Web Solutions, home"><svg aria-hidden="true" focusable="false"><use xlink:href="#bh-c" href="#bh-c"/></svg><span>BH Web Solutions</span></a>
-    <nav class="nav" aria-label="Main">
-      <a href="/work">Work</a>
-      <a href="/#build">What I build</a>
-      <a href="/about">About</a>
-      <a href="/#questions">Questions</a>
-    </nav>
-    <a class="tel" href="tel:8455766607"><small>Call or text</small>(845) 576-6607</a>
-    <a class="btn" href="/order">Start my website<span class="ar" aria-hidden="true">→</span></a>
-  </div>
-  <nav class="nav-m" aria-label="Main, small screens">
-    <a href="/work">Work</a>
-    <a href="/#build">What I build</a>
-    <a href="/about">About</a>
-    <a href="/#questions">Questions</a>
-    <a class="tel-m" href="tel:8455766607">(845) 576-6607</a>
-    <button class="theme-btn theme-btn--menu" type="button" data-theme-btn><span class="i-moon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark mode</span><span class="i-sun"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>Light mode</span></button>
-  </nav>
+<header>
+ <div class="wrap top">
+   <a class="brand" href="#home" aria-label="BH Web Solutions home"><img width="77" height="46" src="/hp/assets/bh.svg" alt="BH"><span>Web Solutions</span></a>
+   <nav aria-label="Main" id="nav">
+    <a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#slideshows">Slideshows</a><a href="#services">More services</a><a href="#about">About</a><a href="#faq">FAQ</a>
+    <a class="mobile-link" href="tel:+18455766607">Call (845) 576-6607</a><a class="mobile-link" href="https://wa.me/18455870531" target="_blank" rel="noopener">WhatsApp Avrumy</a>
+   </nav>
+   <div class="call"><a class="number" href="tel:+18455766607" aria-label="Call (845) 576-6607"><svg aria-hidden="true"><use href="#phone"/></svg><span>(845) 576-6607</span></a>
+    <a class="button compact blue" href="#contact" data-quote>Get a quote</a>
+    <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+   </div>
+ </div>
 </header>
-<!-- /bh:header -->
-
 <main id="main">
-
-<!-- ============ HERO ============ -->
-<section class="hero" aria-labelledby="h1">
-  <!-- motion on/off (pure CSS; the script below only remembers the choice). Only the client sites move on this screen. -->
-  <input class="vh" type="checkbox" id="hsPause" aria-label="Pause the moving client websites">
-  <div class="hslides" role="group" aria-label="Five of our live client websites, cross-fading">
-    <img src="/images/shots/finease.jpg" srcset="/images/shots/finease-m.jpg 640w, /images/shots/finease.jpg 1000w" sizes="100vw" width="1000" height="625" alt="Finease website: anti-tarnish covers for silver" decoding="async" fetchpriority="high">
-    <img src="/images/shots/fifthc.jpg" srcset="/images/shots/fifthc-m.jpg 640w, /images/shots/fifthc.jpg 1000w" sizes="100vw" width="1000" height="625" alt="The Fifth C website: a fine-jewelry catalog" decoding="async" fetchpriority="low">
-    <img src="/images/shots/premierprint.jpg" srcset="/images/shots/premierprint-m.jpg 640w, /images/shots/premierprint.jpg 1000w" sizes="100vw" width="1000" height="625" alt="Premier Print USA website" decoding="async" fetchpriority="low">
-    <img src="/images/shots/preshburg.jpg" srcset="/images/shots/preshburg-m.jpg 640w, /images/shots/preshburg.jpg 1000w" sizes="100vw" width="1000" height="625" alt="Preshburg Gluten Free website: an online bakery store" decoding="async" fetchpriority="low">
-    <img src="/images/shots/abctoys.jpg" srcset="/images/shots/abctoys-m.jpg 640w, /images/shots/abctoys.jpg 1000w" sizes="100vw" width="1000" height="625" alt="ABC Toys website: a toy store with delivery" decoding="async" fetchpriority="low">
-  </div>
-  <span class="hero-scrim" aria-hidden="true"></span>
-  <label class="hs-cap" for="hsPause"><span class="hs-on"><b aria-hidden="true"></b>Pause</span><span class="hs-off"><b aria-hidden="true"></b>Play</span><span class="hs-sep" aria-hidden="true">·</span><span>Live client sites</span></label>
-  <div class="wrap">
-    <div class="hero-panel">
-      <!-- mirror test (Nov 16 2026): who it is for (eyebrow) · what you get (h1 + lede) · one button -->
-      <p class="eyebrow"><span class="rule" aria-hidden="true"></span><span>For local business owners · Brooklyn<span class="wide">, NY</span> · Monsey · Lakewood</span></p>
-      <h1 id="h1">A website that brings your business more <em>customers.</em></h1>
-      <div class="hero-row">
-        <p class="lede">It looks established, works on every phone, and most websites go live within days. You see your design before you pay the balance.</p>
-        <div class="actions">
-          <a class="btn btn-lg" href="/order">Start my website<span class="ar" aria-hidden="true">→</span></a>
-        </div>
-      </div>
-      <a class="hero-rating" id="heroRating" href="#reviews" hidden><span class="hr-stars" aria-hidden="true">★★★★★</span> <b id="hrAvg">5.0</b> <span class="hr-sep">·</span> <span id="hrN"></span> client reviews <span aria-hidden="true">→</span></a>
-      <ul class="proof">
-        <li>Best service</li>
-        <li>English &amp; Yiddish</li>
-        <li>Works on old iPads &amp; filtered phones</li>
-        <li>Everything in your name</li>
-        <li class="price"><!-- PRICES (his ask Nov 22 2026): website $350 · Premium $500 · full online store $500 to $1,000 --><span class="slot">Websites from $350</span></li>
-      </ul>
-      <!-- his ask Dec 13 2026: the home page should say clearly that he makes slideshows -->
-      <a class="hero-new" href="/slideshows"><b>New</b>I also make slideshow videos for schools &amp; simchas<span class="ar" aria-hidden="true">→</span></a>
+ <section class="hero">
+   <div class="wrap hero-content">
+    <div class="pitch">
+     <a class="rating" href="#reviews"><span class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span><strong id="hrAvg">5.0</strong> from <span id="hrN">21</span> client reviews</a>
+     <h1>Websites that<br>turn clicks into<br><span>customers.</span></h1>
+     <p class="intro">I build custom websites from <strong>$350</strong>. Most go live in days. You see your design before you pay the balance.</p>
+     <div class="actions">
+      <a class="button blue" href="/order" data-quote="website">Start my website</a>
+      <a class="button outline" href="#work"><svg aria-hidden="true"><use href="#grid"/></svg>See my work</a>
+     </div>
+     <ul class="promises">
+      <li><svg aria-hidden="true"><use href="#tick"/></svg>Free logo</li>
+      <li><svg aria-hidden="true"><use href="#tick"/></svg>English &amp; Yiddish</li>
+      <li><svg aria-hidden="true"><use href="#tick"/></svg>24/6 support</li>
+     </ul>
     </div>
+    <figure class="demo" aria-label="Illustrative design concept for a home builder">
+      <img src="/hp/assets/haven.webp" alt="A sample architectural website shown on a laptop and phone." fetchpriority="high" width="1200" height="800">
+      <figcaption class="notice" aria-label="Example customer inquiry">
+        <i><svg aria-hidden="true"><use href="#bubble"/></svg></i>
+        <div><strong>Sample quote request</strong><span>“Can you quote a home addition?”</span></div>
+      </figcaption>
+    </figure>
+   </div>
+ </section>
+ <section class="clients" aria-label="Selected clients">
+  <div class="wrap client-row">
+   <a class="client-count" href="/work"><b>28</b><span>client sites<br> launched</span></a>
+   <div class="wordmarks">
+    <a class="premier" href="https://www.premierprintusa.com/" target="_blank" rel="noopener" aria-label="Premier Print USA"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="m12 3 19 0c16 0 11 23-4 23H16l3-8h8c4 0 6-7 1-7H9Z"/><path fill="#009cdf" d="M8 15h9L9 39H0Z"/></svg><span>PREMIER<small>PRINT USA</small></span></a>
+    <a class="fifth" href="https://shopthefifthc.com/" target="_blank" rel="noopener">The Fifth <span>C</span></a>
+    <a class="presh" href="https://preshburgglutenfree.com/" target="_blank" rel="noopener">Preshburg<small>Gluten Free</small></a>
+    <a class="kellner" href="https://kellnerandco.com/" target="_blank" rel="noopener">Kellner <span>&amp;</span> Co.</a>
+    <a class="fish" href="https://seabluefish.com/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 60 36"><path d="M3 29C19-2 40 9 55 23c-11 3-32 8-40-3C11 14 9 8 4 6m8 14c17-9 28-5 42 3" fill="none" stroke="currentColor" stroke-width="3.8"/><circle cx="44" cy="20" r="1.3"/></svg><span>Sea Blue<small>Fish</small></span></a>
+   </div>
   </div>
-</section>
-
-<!-- ============ REVIEWS (shown only when approved reviews load from reviews.bhwebs.com) ============ -->
-<section class="sec tight" id="reviews" aria-labelledby="rev-h" hidden>
-  <div class="wrap">
-    <div class="rh"><span>Reviews</span></div>
-    <div class="sec-head"><h2 id="rev-h">What clients <em>say.</em></h2><a class="sec-more" href="/review">Leave a review →</a></div>
-    <div class="rvchips" id="rchips" role="group" aria-label="Show reviews by type"></div>
-    <ol class="revs" id="rgrid"></ol>
-    <p class="rvmore-wrap"><button type="button" class="rvmore" id="rmore" hidden></button></p>
-  </div>
-</section>
-
-<!-- ============ FREE SAMPLE (Nov 16 2026): "what do I need?" in three taps, before any contact details.
-     Pure CSS (radios first, :checked ~ shows the answer), so it works with no script, on old iPads and behind filters.
-     Prices (Nov 22 2026): website $350 / Premium $500, full online store $500 to $1,000; apps and SEO keep the "in writing" line. ============ -->
-<section class="fit" id="fit" aria-labelledby="fit-h">
-  <div class="fit-band">
-    <div class="wrap">
-      <div class="rh"><span>Three quick questions</span></div>
-      <div class="sec-head">
-        <h2 id="fit-h">What do you need? <em>Find out in three taps.</em></h2>
-        <p>No email, no phone number. Tap your answers and see what I would build for you, how long it takes, and a live site like yours.</p>
-      </div>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="fit-card">
-      <input class="vh" type="radio" name="fitk" id="fk1" aria-describedby="fq1"><input class="vh" type="radio" name="fitk" id="fk2" aria-describedby="fq1"><input class="vh" type="radio" name="fitk" id="fk3" aria-describedby="fq1"><input class="vh" type="radio" name="fitk" id="fk4" aria-describedby="fq1"><input class="vh" type="radio" name="fitk" id="fk5" aria-describedby="fq1">
-      <input class="vh" type="radio" name="fitd" id="fd1" aria-describedby="fq2"><input class="vh" type="radio" name="fitd" id="fd2" aria-describedby="fq2"><input class="vh" type="radio" name="fitd" id="fd3" aria-describedby="fq2"><input class="vh" type="radio" name="fitd" id="fd4" aria-describedby="fq2">
-      <input class="vh" type="radio" name="fits" id="fs1" aria-describedby="fq3"><input class="vh" type="radio" name="fits" id="fs2" aria-describedby="fq3"><input class="vh" type="radio" name="fits" id="fs3" aria-describedby="fq3">
-
-      <div class="fit-qs">
-        <div class="fq"><p class="fq-h" id="fq1"><b>1</b>What kind of business do you have?</p>
-          <div class="fq-o"><label for="fk1">Food, bakery or grocery</label><label for="fk2">A store with products</label><label for="fk3">A service: printing, rentals, repairs</label><label for="fk4">An office: CPA, lawyer, therapist</label><label for="fk5">A shul, kollel or nonprofit</label></div></div>
-        <div class="fq"><p class="fq-h" id="fq2"><b>2</b>What should the website do for you?</p>
-          <div class="fq-o"><label for="fd1">Make the phone ring</label><label for="fd2">Sell online</label><label for="fd3">Take bookings or orders</label><label for="fd4">Get found on Google</label></div></div>
-        <div class="fq"><p class="fq-h" id="fq3"><b>3</b>Do you have a website now?</p>
-          <div class="fq-o"><label for="fs1">No, this is my first</label><label for="fs2">Yes, on WordPress or Wix</label><label for="fs3">Yes, something else</label></div></div>
-      </div>
-
-      <div class="fit-res" aria-live="polite">
-        <p class="fr-k">Your answer</p>
-        <p class="fr-wait">Tap an answer to question 2 and your recommendation shows here.</p>
-
-        <div class="fr fr-d1"><h3>A website</h3><p class="fr-p">A site that makes your business look established.</p>
-          <ul class="inc"><li>Live within days, for most websites</li><li>A free logo</li><li>An admin you run yourself</li></ul>
-          <dl class="facts"><div><dt>Timeline</dt><dd>Within days, for most websites</dd></div><div><dt>Price</dt><dd>$350, or $500 for Premium. You see your design before you pay the balance.</dd></div></dl>
-          <a class="btn" href="/order">Start my website<span class="ar" aria-hidden="true">→</span></a></div>
-        <div class="fr fr-d2"><h3>An online store</h3><p class="fr-p">Fast checkout, and an admin you run yourself.</p>
-          <ul class="inc"><li>Payment account in your name</li><li>Works on old iPads and filtered devices</li><li>English &amp; Yiddish</li></ul>
-          <dl class="facts"><div><dt>Timeline</dt><dd>In writing before we start</dd></div><div><dt>Price</dt><dd>$500 to $1,000 for a full store. Only 1 or 2 items? Then it is a website: $350 or $500.</dd></div></dl>
-          <a class="btn" href="/order">Start my store<span class="ar" aria-hidden="true">→</span></a></div>
-        <div class="fr fr-d3"><h3>A web app</h3><p class="fr-p">Booking, ordering and portals built around how you work.</p>
-          <ul class="inc"><li>Booking</li><li>Ordering</li><li>Portals for your customers or your team</li></ul>
-          <dl class="facts"><div><dt>Timeline</dt><dd>In writing before we start</dd></div><div><dt>Price</dt><dd>A fair price in writing before we start. You see your design before you pay the balance.</dd></div></dl>
-          <a class="btn" href="/order">Tell me how you work<span class="ar" aria-hidden="true">→</span></a></div>
-        <div class="fr fr-d4"><h3>SEO &amp; Google Ads</h3><p class="fr-p">Your Google page, reviews and listings, looked after every month.</p>
-          <ul class="inc"><li>Your Google business page, with a post every week</li><li>A reply to every review, and more reviews</li><li>A written report every month</li></ul>
-          <dl class="facts"><div><dt>Rhythm</dt><dd>Every month, three months minimum</dd></div><div><dt>Price</dt><dd>A fair price in writing before we start.</dd></div></dl>
-          <a class="btn" href="/order">Ask about SEO<span class="ar" aria-hidden="true">→</span></a></div>
-
-        <p class="fr fr-n fr-s1"><b>First website?</b> A free logo comes with it.</p>
-        <p class="fr fr-n fr-s2"><b>On WordPress or Wix?</b> I move it too: the same look your customers know, faster pages, domain and admin in your name. <a href="/website-transfers">How a move works</a></p>
-        <p class="fr fr-n fr-s3"><b>Have another site?</b> Put its address in the form, and I will tell you whether to move it or start fresh.</p>
-
-        <a class="fr fr-x fr-k1" href="https://preshburgglutenfree.com" target="_blank" rel="noopener"><img src="/images/shots/preshburg-m.jpg" width="640" height="400" loading="lazy" alt="Preshburg Gluten Free website: an online bakery store"><span><small>A live site like yours</small>Preshburg Gluten Free ↗</span></a>
-        <a class="fr fr-x fr-k2" href="https://abctoysusa.com" target="_blank" rel="noopener"><img src="/images/shots/abctoys-m.jpg" width="640" height="400" loading="lazy" alt="ABC Toys website: a toy store with delivery"><span><small>A live site like yours</small>ABC Toys ↗</span></a>
-        <a class="fr fr-x fr-k3" href="https://www.premierprintusa.com" target="_blank" rel="noopener"><img src="/images/shots/premierprint-m.jpg" width="640" height="400" loading="lazy" alt="Premier Print USA website"><span><small>A live site like yours</small>Premier Print USA ↗</span></a>
-        <a class="fr fr-x fr-k4" href="https://kellnerandco.com" target="_blank" rel="noopener"><img src="/images/work/kellner.jpg" width="700" height="560" loading="lazy" alt="Kellner and Co. website: a CPA firm"><span><small>A live site like yours</small>Kellner &amp; Co ↗</span></a>
-        <a class="fr fr-x fr-k5" href="https://fineaseny.com" target="_blank" rel="noopener"><img src="/images/shots/finease-m.jpg" width="640" height="400" loading="lazy" alt="Finease website: silver covers"><span><small>A live site like yours</small>Finease ↗</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ WHAT I BUILD: the number is the interface (pure CSS) ============ -->
-<section class="sec build" id="build" aria-labelledby="build-h">
-  <div class="wrap">
-    <div class="rh"><span>What I build</span><span>Eight services · pick a number</span></div>
-    <div class="sec-head">
-      <h2 id="build-h">Eight things I build. <em>Pick a number.</em></h2>
-      <p>Each one comes with a fair price and a timeline in writing before we start, and an admin you run yourself.</p>
-    </div>
-  </div>
-
-  <fieldset class="dialwrap" id="services">
-    <legend class="vh">Choose a service to see what it includes</legend>
-    <input class="vh" type="radio" name="svc" id="v1" checked>
-    <input class="vh" type="radio" name="svc" id="v2">
-    <input class="vh" type="radio" name="svc" id="v3">
-    <input class="vh" type="radio" name="svc" id="v4">
-    <input class="vh" type="radio" name="svc" id="v5">
-    <input class="vh" type="radio" name="svc" id="v6">
-    <input class="vh" type="radio" name="svc" id="v7">
-    <input class="vh" type="radio" name="svc" id="v8">
-
-    <div class="dial">
-      <label for="v1"><span class="num" aria-hidden="true">01</span><span class="nm">Websites</span></label>
-      <label for="v2"><span class="num" aria-hidden="true">02</span><span class="nm">Online stores</span></label>
-      <label for="v3"><span class="num" aria-hidden="true">03</span><span class="nm">Web apps</span></label>
-      <label for="v4"><span class="num" aria-hidden="true">04</span><span class="nm">Moving your site</span></label>
-      <label for="v5"><span class="num" aria-hidden="true">05</span><span class="nm">SEO &amp; Google Ads <span class="new">· new</span></span></label>
-      <label for="v6"><span class="num" aria-hidden="true">06</span><span class="nm">Phone line <span class="new">· new</span></span></label>
-      <label for="v7"><span class="num" aria-hidden="true">07</span><span class="nm">Slideshows <span class="new">· new</span></span></label>
-      <label for="v8"><span class="num" aria-hidden="true">08</span><span class="nm">AI assistant <span class="new">· new</span></span></label>
-    </div>
-    <p class="dial-hint">Tap a number to see what it includes.</p>
-
-    <div class="panels">
-      <article class="panel p1" aria-labelledby="t1">
-        <div class="pt">
-          <p class="kicker"><b>01</b> / 08</p>
-          <h3 id="t1">Websites</h3>
-          <p class="promise">A site that makes your business look established.</p>
-          <ul class="inc">
-            <li>Live within days, for most websites</li>
-            <li>A free logo</li>
-            <li>English &amp; Yiddish</li>
-            <li>Works on old iPads and filtered devices</li>
-            <li>SEO-ready, with an admin you run yourself</li>
-          </ul>
-          <dl class="facts">
-            <div><dt>Timeline</dt><dd>Within days, for most websites</dd></div>
-            <div><dt>Price</dt><dd><span class="slot">$350 · Premium $500</span></dd></div>
-            <div><dt>See it on</dt><dd><a href="https://kellnerandco.com" target="_blank" rel="noopener">Kellner &amp; Co</a> · <a href="https://yancheinu.com" target="_blank" rel="noopener">Yancheinu</a> · <a href="https://yossikleintherapy.com" target="_blank" rel="noopener">Yosef Klein LMHC</a></dd></div>
-          </dl>
-          <a class="tlink" href="/order">Start my website<span class="ar" aria-hidden="true">→</span></a>
-        </div>
-        <figure class="pm"><img src="/images/work/kellner.jpg" width="700" height="560" loading="lazy" alt="Kellner and Co. website: a CPA firm"><figcaption><b>Live</b>Kellner &amp; Co · CPA</figcaption></figure>
-      </article>
-
-      <article class="panel p2" aria-labelledby="t2">
-        <div class="pt">
-          <p class="kicker"><b>02</b> / 08</p>
-          <h3 id="t2">Online stores</h3>
-          <p class="promise">Fast checkout, and an admin you run yourself.</p>
-          <ul class="inc">
-            <li>Fast checkout</li>
-            <li>An admin you run yourself</li>
-            <li>Payment account in your name</li>
-            <li>Works on old iPads and filtered devices</li>
-            <li>English &amp; Yiddish</li>
-          </ul>
-          <dl class="facts">
-            <div><dt>Timeline</dt><dd>In writing before we start</dd></div>
-            <div><dt>Price</dt><dd><span class="slot">$500 to $1,000</span><small class="pnote">A full store. Only 1 or 2 items? Then it is a website: $350 or $500.</small></dd></div>
-            <div><dt>See it on</dt><dd><a href="https://trademarkgreetings.com" target="_blank" rel="noopener">Trademark Greetings</a> · <a href="https://preshburgglutenfree.com" target="_blank" rel="noopener">Preshburg Gluten Free</a> · <a href="https://abctoysusa.com" target="_blank" rel="noopener">ABC Toys</a></dd></div>
-          </dl>
-          <a class="tlink" href="/order">Start my store<span class="ar" aria-hidden="true">→</span></a>
-        </div>
-        <figure class="pm"><img src="/images/work/trademark.jpg" width="700" height="560" loading="lazy" alt="Trademark Greetings website: an online card store with wholesale"><figcaption><b>Live</b>Trademark Greetings · Online store + wholesale</figcaption></figure>
-      </article>
-
-      <article class="panel p3" aria-labelledby="t3">
-        <div class="pt">
-          <p class="kicker"><b>03</b> / 08</p>
-          <h3 id="t3">Web apps</h3>
-          <p class="promise">Booking, ordering and portals built around how you work.</p>
-          <ul class="inc">
-            <li>Booking</li>
-            <li>Ordering</li>
-            <li>Portals for your customers or your team</li>
-            <li>Built around how you already work</li>
-            <li>Everything in your name</li>
-          </ul>
-          <dl class="facts">
-            <div><dt>Timeline</dt><dd>In writing before we start</dd></div>
-            <div><dt>Price</dt><dd><!-- PRICE SLOT --><span class="slot">Fair price in writing before we start</span></dd></div>
-            <div><dt>See it on</dt><dd><a href="https://ccmeals.net" target="_blank" rel="noopener">MealFlow</a> · <a href="https://freefoodstockpile.org" target="_blank" rel="noopener">Free Food Stockpile</a> · <a href="https://sanz1.com" target="_blank" rel="noopener">Sanz Records</a></dd></div>
-          </dl>
-          <a class="tlink" href="/order">Tell me how you work<span class="ar" aria-hidden="true">→</span></a>
-        </div>
-        <figure class="pm"><img src="/images/work/mealflow.jpg" width="700" height="560" loading="lazy" alt="MealFlow web app: four portals for a meal program"><figcaption><b>Live</b>MealFlow · Web app</figcaption></figure>
-      </article>
-
-      <article class="panel p4" aria-labelledby="t4" id="migration">
-        <div class="pt">
-          <p class="kicker"><b>04</b> / 08</p>
-          <h3 id="t4">Moving your site</h3>
-          <p class="promise">Your WordPress or Wix site, faster and safer, same look.</p>
-          <ul class="inc">
-            <li>From WordPress or Wix</li>
-            <li>The same look your customers know</li>
-            <li>Faster pages</li>
-            <li>Safer to run</li>
-            <li>Domain and admin in your name</li>
-          </ul>
-          <dl class="facts">
-            <div><dt>Timeline</dt><dd>In writing before we start</dd></div>
-            <div><dt>Price</dt><dd><!-- PRICE SLOT --><span class="slot">Fair price in writing before we start</span></dd></div>
-            <div><dt>Read more</dt><dd><a href="/website-transfers">How a move works</a> · <a href="/stuck-on-wix">Stuck on Wix?</a></dd></div>
-          </dl>
-          <a class="tlink" href="/order">Move my site<span class="ar" aria-hidden="true">→</span></a>
-        </div>
-        <div class="pm field">
-          <p class="fk">04 · Moving your site</p>
-          <p class="big">Same look.<em>Faster. Safer.</em></p>
-          <ol><li><b>from</b>WordPress</li><li><b>or</b>Wix</li><li><b>to</b>a site in your name</li></ol>
-        </div>
-      </article>
-
-      <article class="panel p5" aria-labelledby="t5">
-        <div class="pt">
-          <p class="kicker"><b>05</b> / 08 · New</p>
-          <h3 id="t5">SEO &amp; Google Ads</h3>
-          <p class="promise">Your Google page, reviews and listings, looked after every month.</p>
-          <ul class="inc">
-            <li>Your Google business page, with a post every week</li>
-            <li>A reply to every review, and more reviews</li>
-            <li>The same listings on Google, Bing, Apple Maps and Yelp</li>
-            <li>New pages on your site every month</li>
-            <li>A Google Ads tune-up, and a written report every month</li>
-          </ul>
-          <dl class="facts">
-            <div><dt>Rhythm</dt><dd>Every month, three months minimum</dd></div>
-            <div><dt>Price</dt><dd><!-- PRICE SLOT --><span class="slot">Fair price in writing before we start</span></dd></div>
-          </dl>
-          <a class="tlink" href="/order">Ask about SEO<span class="ar" aria-hidden="true">→</span></a>
-        </div>
-        <div class="pm field">
-          <p class="fk">05 · SEO &amp; Google Ads</p>
-          <p class="big">Looked after,<em>every month.</em></p>
-          <ol><li><b>01</b>Google page</li><li><b>02</b>Reviews</li><li><b>03</b>Listings</li><li><b>04</b>Pages</li><li><b>05</b>Ads</li><li><b>06</b>Report</li></ol>
-        </div>
-      </article>
-
-      <article class="panel p6" aria-labelledby="t6">
-        <div class="pt">
-          <p class="kicker"><b>06</b> / 08 · New</p>
-          <h3 id="t6">Business phone line</h3>
-          <p class="promise">A number that rings your cell, records calls, and emails you a written summary of each call.</p>
-          <ul class="inc">
-            <li>A business number that rings your cell</li>
-            <li>Every call recorded</li>
-            <li>A written summary of each call, by email</li>
-            <li>A call log you can search, on your phone or computer</li>
-          </ul>
-          <dl class="facts">
-            <div><dt>Price</dt><dd><!-- PRICE SLOT --><span class="slot">Fair price in writing before we start</span></dd></div>
-          </dl>
-          <a class="tlink" href="/order">Get a business line<span class="ar" aria-hidden="true">→</span></a>
-        </div>
-        <div class="pm field">
-          <p class="fk">06 · Business phone line</p>
-          <p class="big">Every call,<em>in writing.</em></p>
-          <ol><li><b>01</b>Rings your cell</li><li><b>02</b>Recorded</li><li><b>03</b>Summary by email</li></ol>
-        </div>
-      </article>
-      <!-- SLIDESHOWS (his ask Dec 11 2026: "add that I do slideshows"; first one = a song slideshow for a school).
-           ⚠ Never say AI here (that client's rule). No client stills on the page without his OK. -->
-      <article class="panel p7" aria-labelledby="t7">
-        <div class="pt">
-          <p class="kicker"><b>07</b> / 08 · New</p>
-          <h3 id="t7">Slideshows</h3>
-          <p class="promise">Your song or story, told in moving pictures.</p>
-          <ul class="inc">
-            <li>A slideshow set to your song, for a school, a simcha or an organization</li>
-            <li>Painted pictures made for your story, in a heimish style</li>
-            <li>Words on the screen in English, Yiddish or Hebrew, and pesukim in moving gold letters</li>
-            <li>Your notes on every picture, until it is right</li>
-            <li>A full-size video for the big screen, and a small copy for WhatsApp</li>
-          </ul>
-          <dl class="facts">
-            <div><dt>Timeline</dt><dd>In writing before we start</dd></div>
-            <div><dt>Price</dt><dd><!-- PRICE SLOT --><span class="slot">Fair price in writing before we start</span></dd></div>
-            <div><dt>Read more</dt><dd><a href="/slideshows">How a slideshow is made</a></dd></div>
-          </dl>
-          <a class="tlink" href="/order?want=slideshow">Ask about a slideshow<span class="ar" aria-hidden="true">→</span></a>
-        </div>
-        <div class="pm field">
-          <p class="fk">07 · Slideshows</p>
-          <p class="big">Your song,<em>in pictures.</em></p>
-          <ol><li><b>01</b>Your song</li><li><b>02</b>Pictures</li><li><b>03</b>Words</li><li><b>04</b>Your notes</li><li><b>05</b>Video</li></ol>
-        </div>
-      </article>
-      <!-- AI ASSISTANT (his ask Dec 12 2026: the AI-assistant offer "should show in the front page", no price for now).
-           Built on what is live: the chat on journeysaba.org (answers + "talk to a person") and the WhatsApp bots (bots.bhwebs.com). -->
-      <article class="panel p8" aria-labelledby="t8">
-        <div class="pt">
-          <p class="kicker"><b>08</b> / 08 · New</p>
-          <h3 id="t8">AI assistant</h3>
-          <p class="promise">Answers your customers day and night, in your own words.</p>
-          <ul class="inc">
-            <li>A chat on your website that answers your customers' questions</li>
-            <li>The same helper on WhatsApp, if you want it</li>
-            <li>It answers from your own information, in English or Yiddish</li>
-            <li>Someone wants a person? It takes their name and number and sends them to you</li>
-            <li>You change what it knows yourself, any time</li>
-          </ul>
-          <dl class="facts">
-            <div><dt>Works on</dt><dd>Your website, and WhatsApp</dd></div>
-            <div><dt>Price</dt><dd><!-- PRICE SLOT --><span class="slot">Fair price in writing before we start</span></dd></div>
-          </dl>
-          <a class="tlink" href="/order">Ask about an AI assistant<span class="ar" aria-hidden="true">→</span></a>
-        </div>
-        <div class="pm field">
-          <p class="fk">08 · AI assistant</p>
-          <p class="big">Answers,<em>day and night.</em></p>
-          <ol><li><b>01</b>Your info</li><li><b>02</b>Website chat</li><li><b>03</b>WhatsApp</li><li><b>04</b>Hands off to you</li></ol>
-        </div>
-      </article>
-    </div>
-  </fieldset>
-</section>
-
-<!-- ============ SLIDESHOWS (his ask Dec 13 2026: "it should also say it in the home page"). Full page: /slideshows.
-     ⚠ Never say here how the pictures are made (that client's rule). The picture is from HIS /slideshows design (sample "Hinei Ma Tov"). ============ -->
-<section class="sec ssb" id="slideshows" aria-labelledby="ss-h">
-  <div class="wrap">
-    <div class="rh"><span>Slideshows</span><span>New · for schools, simchas &amp; organizations</span></div>
-    <div class="ss-grid">
-      <div class="ss-txt">
-        <h2 id="ss-h">I also make <em>slideshows.</em></h2>
-        <p class="ss-lede">A slideshow set to your song, for a school, a simcha or an organization. Painted pictures made for your story in a heimish style, the words on the screen in English, Yiddish or Hebrew, and pesukim in moving gold letters.</p>
-        <ul class="ss-list">
-          <li>Your notes on every picture, until it is right</li>
-          <li>A full-size video for the big screen, and a small copy for WhatsApp</li>
-          <li>A fair price and a timeline in writing before we start</li>
-        </ul>
-        <p class="ss-acts"><a class="btn" href="/slideshows">See how it works<span class="ar" aria-hidden="true">→</span></a><a class="tlink" href="/order?want=slideshow">Ask about a slideshow<span class="ar" aria-hidden="true">→</span></a></p>
-      </div>
-      <div class="ss-pic">
-        <a class="ss-card" href="/slideshows"><img src="/ss/assets/home.webp" width="960" height="477" loading="lazy" alt="A painted scene from a sample slideshow: two boys on a stone wall, one pointing to the first star over Jerusalem."><span class="ss-play"><i aria-hidden="true"></i>Watch a sample</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ WORK ============ -->
-<section class="sec work" id="work" aria-labelledby="work-h">
-  <div class="wrap">
-    <div class="rh"><span>Work</span></div>
-    <div class="sec-head">
-      <h2 id="work-h">Twenty-eight businesses, <em>live on the web.</em></h2>
-      <p>A toy store, a CPA, a fish store, a therapist, a travel agency, a care agency. Each site built for one business, in its own colours. Tap any site to look inside.</p>
-      <a class="sec-more" href="/work">All work by topic →</a>
-    </div>
-  </div>
-
-  <ol class="grid">
-    <li class="w2"><a href="https://www.premierprintusa.com" target="_blank" rel="noopener" data-peek="premierprint"><figure class="duo"><img src="/images/shots/premierprint.jpg" srcset="/images/shots/premierprint-m.jpg 640w, /images/shots/premierprint.jpg 1000w" sizes="(max-width:980px) 50vw, 48vw" width="1000" height="625" loading="lazy" alt="Premier Print USA website"></figure><span class="cap"><span class="n">01</span><span class="nm">Premier Print USA</span><span class="tr">Custom printing</span><span class="go" aria-hidden="true">↗</span></span></a></li>
-    <li class="w2"><a href="https://sanz1.com" target="_blank" rel="noopener" data-peek="sanz1"><figure class="duo"><img src="/images/shots/sanz1.jpg" srcset="/images/shots/sanz1-m.jpg 640w, /images/shots/sanz1.jpg 1000w" sizes="(max-width:980px) 50vw, 48vw" width="1000" height="625" loading="lazy" alt="Sanz Records website"></figure><span class="cap"><span class="n">02</span><span class="nm">Sanz Records</span><span class="tr">Genealogy records</span><span class="go" aria-hidden="true">↗</span></span></a></li>
-    <li><a href="https://bleemin.com" target="_blank" rel="noopener" data-peek="bleemin"><figure class="duo"><img src="/images/shots/bleemin.jpg" srcset="/images/shots/bleemin-m.jpg 640w, /images/shots/bleemin.jpg 1000w" sizes="(max-width:980px) 50vw, 32vw" width="1000" height="625" loading="lazy" alt="Bleemin website"></figure><span class="cap"><span class="n">03</span><span class="nm">Bleemin</span><span class="tr">Simcha florals</span></span></a></li>
-    <li><a href="https://fineaseny.com" target="_blank" rel="noopener" data-peek="finease"><figure class="duo"><img src="/images/shots/finease.jpg" srcset="/images/shots/finease-m.jpg 640w, /images/shots/finease.jpg 1000w" sizes="(max-width:980px) 50vw, 32vw" width="1000" height="625" loading="lazy" alt="Finease website"></figure><span class="cap"><span class="n">04</span><span class="nm">Finease</span><span class="tr">Silver covers</span></span></a></li>
-    <li><a href="https://yancheinu.com" target="_blank" rel="noopener" data-peek="yancheinu"><figure class="duo"><img src="/images/shots/yancheinu.jpg" srcset="/images/shots/yancheinu-m.jpg 640w, /images/shots/yancheinu.jpg 1000w" sizes="(max-width:980px) 50vw, 32vw" width="1000" height="625" loading="lazy" alt="Yancheinu Coaching website"></figure><span class="cap"><span class="n">05</span><span class="nm">Yancheinu</span><span class="tr">Coaching</span></span></a></li>
-    <li class="w2"><a href="https://junkoutli.com" target="_blank" rel="noopener" data-peek="junkoutli"><figure class="duo"><img src="/images/shots/junkoutli.jpg" srcset="/images/shots/junkoutli-m.jpg 640w, /images/shots/junkoutli.jpg 1000w" sizes="(max-width:980px) 50vw, 48vw" width="1000" height="625" loading="lazy" alt="JunkOutLI website"></figure><span class="cap"><span class="n">06</span><span class="nm">JunkOutLI</span><span class="tr">Junk removal · English &amp; Spanish</span><span class="go" aria-hidden="true">↗</span></span></a></li>
-    <li class="w2"><a href="https://seabluefish.com" target="_blank" rel="noopener" data-peek="seabluefish"><figure class="duo"><img src="/images/work/seabluefish.jpg" width="700" height="560" loading="lazy" alt="Sea Blue Fish website"></figure><span class="cap"><span class="n">07</span><span class="nm">Sea Blue Fish</span><span class="tr">Fish store</span><span class="go" aria-hidden="true">↗</span></span></a></li>
-    <li><a href="https://kellnerandco.com" target="_blank" rel="noopener" data-peek="kellner"><figure class="duo"><img src="/images/work/kellner.jpg" width="700" height="560" loading="lazy" alt="Kellner and Co website"></figure><span class="cap"><span class="n">08</span><span class="nm">Kellner &amp; Co</span><span class="tr">CPA</span></span></a></li>
-    <li><a href="https://highbarfit.com" target="_blank" rel="noopener" data-peek="highbar"><figure class="duo"><img src="/images/work/highbar.jpg" width="700" height="560" loading="lazy" alt="High Bar Fitness website"></figure><span class="cap"><span class="n">09</span><span class="nm">High Bar Fitness</span><span class="tr">Fitness studio</span></span></a></li>
-    <li><a href="https://chaimhersh.com" target="_blank" rel="noopener" data-peek="samemunim"><figure class="duo"><img src="/images/work/samemunim.jpg" width="700" height="560" loading="lazy" alt="Samemunim website"></figure><span class="cap"><span class="n">10</span><span class="nm">Samemunim</span><span class="tr">Besamim gifts</span></span></a></li>
-    <li class="w2"><a href="https://flyaheadtravel.com" target="_blank" rel="noopener" data-peek="flyahead"><figure class="duo"><img src="/images/work/flyahead.jpg" width="700" height="560" loading="lazy" alt="Fly Ahead Travel website"></figure><span class="cap"><span class="n">11</span><span class="nm">Fly Ahead Travel</span><span class="tr">Travel agency</span><span class="go" aria-hidden="true">↗</span></span></a></li>
-    <li class="w2"><a href="https://bakerspantryny.com" target="_blank" rel="noopener" data-peek="bakers"><figure class="duo"><img src="/images/work/bakers.jpg" width="700" height="560" loading="lazy" alt="The Baker's Pantry website"></figure><span class="cap"><span class="n">12</span><span class="nm">The Baker’s Pantry</span><span class="tr">Bakery</span><span class="go" aria-hidden="true">↗</span></span></a></li>
+ </section>
+ <section id="work" class="wrap space">
+  <div class="section-title"><div><p class="label">Selected work</p><h2>Built for <span>real businesses.</span></h2></div>
+  <a class="button outline compact" href="/work"><svg aria-hidden="true"><use href="#grid"/></svg>View all 28 sites</a></div>
+  <ol class="sites">
+   <li class="site s-print">
+    <div class="stage" aria-hidden="true"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>premierprintusa.com</span></div><img loading="lazy" decoding="async" src="/images/shots/premierprint.jpg" width="1000" height="625" alt=""></div><span class="go">Visit website ↗</span></div>
+    <div class="meta"><span class="tag">Custom printing</span><h3><a href="https://www.premierprintusa.com/" target="_blank" rel="noopener">Premier Print USA<span class="vh"> (opens in a new tab)</span></a></h3><p>Since the online quote form went live, the owner reports a few new printing inquiries every week.</p></div>
+   </li>
+   <li class="site s-bakery">
+    <div class="stage" aria-hidden="true"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>preshburgglutenfree.com</span></div><img loading="lazy" decoding="async" src="/images/shots/preshburg.jpg" width="1000" height="625" alt=""></div><span class="go">Visit website ↗</span></div>
+    <div class="meta"><span class="tag">Online store</span><h3><a href="https://preshburgglutenfree.com/" target="_blank" rel="noopener">Preshburg Gluten Free<span class="vh"> (opens in a new tab)</span></a></h3><p>Shoppers can choose their cakes and cookies, place an order, and pay online without calling the bakery.</p></div>
+   </li>
+   <li class="site s-jewel">
+    <div class="stage" aria-hidden="true"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>shopthefifthc.com</span></div><img loading="lazy" decoding="async" src="/images/shots/fifthc.jpg" width="1000" height="625" alt=""></div><span class="go">Visit website ↗</span></div>
+    <div class="meta"><span class="tag">Jewelry catalog</span><h3><a href="https://shopthefifthc.com/" target="_blank" rel="noopener">The Fifth C<span class="vh"> (opens in a new tab)</span></a></h3><p>Shoppers can browse the collection and try out ideas for a custom piece with the AI jewelry designer.</p></div>
+   </li>
+   <li class="site s-cpa">
+    <div class="stage" aria-hidden="true"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>kellnerandco.com</span></div><img loading="lazy" decoding="async" src="/images/work/kellner.jpg" width="700" height="560" alt=""></div><span class="go">Visit website ↗</span></div>
+    <div class="meta"><span class="tag">CPA firm</span><h3><a href="https://kellnerandco.com/" target="_blank" rel="noopener">Kellner &amp; Co.<span class="vh"> (opens in a new tab)</span></a></h3><p>Business owners can find the accounting services they need and contact the firm from the same page.</p></div>
+   </li>
+   <li class="site s-toys">
+    <div class="stage" aria-hidden="true"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>abctoysusa.com</span></div><img loading="lazy" decoding="async" src="/images/shots/abctoys.jpg" width="1000" height="625" alt=""></div><span class="go">Visit website ↗</span></div>
+    <div class="meta"><span class="tag">Toy store</span><h3><a href="https://abctoysusa.com/" target="_blank" rel="noopener">ABC Toys<span class="vh"> (opens in a new tab)</span></a></h3><p>Families in Monroe can order toys, gifts, and school supplies for delivery.</p></div>
+   </li>
+   <li class="site s-flowers">
+    <div class="stage" aria-hidden="true"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>bleemin.com</span></div><img loading="lazy" decoding="async" src="/images/shots/bleemin.jpg" width="1000" height="625" alt=""></div><span class="go">Visit website ↗</span></div>
+    <div class="meta"><span class="tag">Simcha florals</span><h3><a href="https://bleemin.com/" target="_blank" rel="noopener">Bleemin<span class="vh"> (opens in a new tab)</span></a></h3><p>Families planning a simcha can browse centerpieces and candelabras and send a request.</p></div>
+   </li>
+   <li class="site s-junk">
+    <div class="stage" aria-hidden="true"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>junkoutli.com</span></div><img loading="lazy" decoding="async" src="/images/shots/junkoutli.jpg" width="1000" height="625" alt=""></div><span class="go">Visit website ↗</span></div>
+    <div class="meta"><span class="tag">Junk removal</span><h3><a href="https://junkoutli.com/" target="_blank" rel="noopener">JunkOutLI<span class="vh"> (opens in a new tab)</span></a></h3><p>Homeowners on Long Island can send photos for an estimate, in English or Spanish.</p></div>
+   </li>
+   <li class="site s-fish">
+    <div class="stage" aria-hidden="true"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>seabluefish.com</span></div><img loading="lazy" decoding="async" src="/images/work/seabluefish.jpg" width="700" height="560" alt=""></div><span class="go">Visit website ↗</span></div>
+    <div class="meta"><span class="tag">Fish store</span><h3><a href="https://seabluefish.com/" target="_blank" rel="noopener">Sea Blue Fish<span class="vh"> (opens in a new tab)</span></a></h3><p>Customers can order fresh kosher fish online and pay by card.</p></div>
+   </li>
+   <li class="site all-sites"><a href="/work">
+    <span class="mosaic" aria-hidden="true"><img loading="lazy" decoding="async" src="/images/strip/kiyor.jpg" width="640" height="400" alt=""><img loading="lazy" decoding="async" src="/images/strip/compass.jpg" width="640" height="400" alt=""><img loading="lazy" decoding="async" src="/images/strip/trademark.jpg" width="640" height="400" alt=""><img loading="lazy" decoding="async" src="/images/strip/sprout.jpg" width="640" height="400" alt=""></span>
+    <div class="meta"><span class="tag">20 more live sites</span><h3>See all 28 websites</h3><p>A travel agency, a care agency, a therapist, a vitamin store and more. Each one built for one business.</p><span class="all-go">Open the work page →</span></div>
+   </a></li>
   </ol>
-
-  <div class="wrap">
-    <div class="idx-head strip-head"><h3>And sixteen more</h3><div class="strip-side"><p>13 – 28 · all live · tap one to look inside</p><div class="strip-nav" data-strip="more-sites"><button type="button" data-dir="-1" aria-label="Scroll back">←</button><button type="button" data-dir="1" aria-label="Scroll on">→</button></div></div></div>
+ </section>
+ <figure class="review" id="reviews">
+   <div><span class="stars" aria-label="5 out of 5 stars" role="img"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></span></div>
+   <blockquote cite="/#reviews">“Even though I wasn’t sure exactly what I wanted, they patiently guided me and put together a beautiful website.”</blockquote>
+   <figcaption>Journeys ABA</figcaption>
+ </figure>
+ <span class="anchor" id="build"></span>
+ <section id="pricing" class="prices">
+  <div class="wrap space">
+   <p class="label">Pricing</p>
+   <h2>What will your website <span>cost?</span></h2>
+   <div class="options">
+    <article>
+     <svg aria-hidden="true"><use href="#browser"/></svg>
+     <h3>Business website</h3>
+     <p>For businesses that want more calls, bookings, or quote requests.</p>
+     <p class="price">$350</p>
+     <ul>
+      <li>Custom design and logo</li><li>Click to call, WhatsApp, and inquiry forms</li><li>Update your own photos, prices, and text</li>
+     </ul>
+     <a href="/order" class="button blue" data-quote="website">Start my website</a>
+    </article>
+    <article>
+     <svg aria-hidden="true"><use href="#bag"/></svg>
+     <h3>Online store</h3>
+     <p>For customers who want to shop and pay from their phone.</p>
+     <p class="price">$500–$1,000</p>
+     <ul><li>Product catalog and search</li><li>Cart and secure checkout</li><li>Manage products and orders yourself</li></ul>
+     <a class="button outline" href="/order" data-quote="store">Plan my store</a>
+    </article>
+    <article>
+     <svg aria-hidden="true"><use href="#layers"/></svg>
+     <h3>Custom web app</h3>
+     <p>For businesses coordinating staff, bookings, or customer accounts.</p>
+     <p class="price">Custom quote</p>
+     <ul><li>Customer and staff logins</li><li>Dashboards built around your process</li><li>Price and timeline agreed in writing</li></ul>
+     <a class="button outline" href="/order" data-quote="app">Discuss my app</a>
+    </article>
+   </div>
+   <div class="price-extras">
+    <div><svg aria-hidden="true"><use href="#spark"/></svg><div><b>Premium website · $500</b><span>For more hands-on support.</span></div><button type="button" data-quote="premium">Choose Premium</button></div>
+    <div><svg aria-hidden="true"><use href="#server"/></svg><div><b>Hosting &amp; ongoing support</b><span>Quoted separately, in writing, before you commit.</span></div></div>
+   </div>
   </div>
-  <div class="strip">
-    <ol class="strip-row" id="more-sites" start="13" aria-label="Sixteen more client websites">
-      <li><a href="https://shopthefifthc.com" target="_blank" rel="noopener" data-peek="fifthc"><span class="strip-bar" aria-hidden="true"><i></i><i></i><i></i><span>shopthefifthc.com</span></span><span class="strip-pic"><img src="/images/strip/fifthc.jpg" width="640" height="400" loading="lazy" alt="The Fifth C website"></span><span class="strip-cap"><span class="n">13</span><span class="txt"><span class="nm">The Fifth C</span><span class="tr">Jewelry catalog</span></span></span></a></li>
-      <li><a href="https://abctoysusa.com" target="_blank" rel="noopener" data-peek="abctoys"><span class="strip-bar" aria-hidden="true"><i></i><i></i><i></i><span>abctoysusa.com</span></span><span class="strip-pic"><img src="/images/strip/abctoys.jpg" width="640" height="400" loading="lazy" alt="ABC Toys website"></span><span class="strip-cap"><span class="n">14</span><span class="txt"><span class="nm">ABC Toys</span><span class="tr">Toy store</span></span></span></a></li>
-      <li><a href="https://preshburgglutenfree.com" target="_blank" rel="noopener" data-peek="preshburg"><span class="strip-bar" aria-hidden="true"><i></i><i></i><i></i><span>preshburgglutenfree.com</span></span><span class="strip-pic"><img src="/images/strip/preshburg.jpg" width="640" height="400" loading="lazy" alt="Preshburg Gluten Free website"></span><span class="strip-cap"><span class="n">15</span><span class="txt"><span class="nm">Preshburg Gluten Free</span><span class="tr">Online store</span></span></span></a></li>
-      <li><a href="https://trademarkgreetings.com" target="_blank" rel="noopener" data-peek="trademark"><span class="strip-bar" aria-hidden="true"><i></i><i></i><i></i><span>trademarkgreetings.com</span></span><span class="strip-pic"><img src="/images/strip/trademark.jpg" width="640" height="400" loading="lazy" alt="Trademark Greetings website"></span><span class="strip-cap"><span class="n">16</span><span class="txt"><span class="nm">Trademark Greetings</span><span class="tr">Online store + wholesale</span></span></span></a></li>
-      <li><a href="https://ccmeals.net" target="_blank" rel="noopener" data-peek="mealflow"><span class="strip-bar" aria-hidden="true"><i></i><i></i><i></i><span>ccmeals.net</span></span><span class="strip-pic"><img src="/images/strip/mealflow.jpg" width="640" height="400" loading="lazy" alt="MealFlow website"></span><span class="strip-cap"><span class="n">17</span><span class="txt"><span class="nm">MealFlow</span><span class="tr">Web app · 4 role portals</span></span></span></a></li>
-      <li><a href="https://sproutvitamins.com" target="_blank" rel="noopener" data-peek="sprout"><span class="strip-bar" aria-hidden="true"><i></i><i></i><i></i><span>sproutvitamins.com</span></span><span class="strip-pic"><img src="/images/strip/sprout.jpg" width="640" height="400" loading="lazy" alt="Sprout Vitamins website"></span><span class="strip-cap"><span class="n">18</span><span class="txt"><span class="nm">Sprout Vitamins</span><span class="tr">E-commerce</span></span></span></a></li>
-      <li><a href="https://yossikleintherapy.com" target="_blank" rel="noopener" data-peek="yosefklein"><span class="strip-bar" aria-hidden="true"><i></i><i></i><i></i><span>yossikleintherapy.com</span></span><span class="strip-pic"><img src="/images/strip/yosefklein.jpg" width="640" height="400" loading="lazy" alt="Yosef Klein, LMHC website"></span><span class="strip-cap"><span class="n">19</span><span class="txt"><span class="nm">Yosef Klein, LMHC</span><span class="tr">Therapy practice · Yiddish &amp; English</span></span></span></a></li>
-      <li><a href="https://kiyorusa.com" target="_blank" rel="noopener" data-peek="kiyor"><span class="strip-bar" aria-hidden="true"><i></i><i></i><i></i><span>kiyorusa.com</span></span><span class="strip-pic"><img src="/images/strip/kiyor.jpg" width="640" height="400" loading="lazy" alt="KIYOR website"></span><span class="strip-cap"><span class="n">20</span><span class="txt"><span class="nm">KIYOR</span><span class="tr">Vanity catalog</span></span></span></a></li>
-      <li><a href="https://freefoodstockpile.org" target="_blank" rel="noopener" data-peek="stockpile"><span class="strip-bar" aria-hidden="true"><i></i><i></i><i></i><span>freefoodstockpile.org</span></span><span class="strip-pic"><img src="/images/strip/stockpile.jpg" width="640" height="400" loading="lazy" alt="Free Food Stockpile website"></span><span class="strip-cap"><span class="n">21</span><span class="txt"><span class="nm">Free Food Stockpile</span><span class="tr">Web app · applications</span></span></span></a></li>
-      <li><a href="https://albonsolicitors.com" target="_blank" rel="noopener" data-peek="albon"><span class="strip-bar" aria-hidden="true"><i></i><i></i><i></i><span>albonsolicitors.com</span></span><span class="strip-pic"><img src="/images/strip/albon.jpg" width="640" height="400" loading="lazy" alt="Albon Solicitors website"></span><span class="strip-cap"><span class="n">22</span><span class="txt"><span class="nm">Albon Solicitors</span><span class="tr">Law firm</span></span></span></a></li>
-      <li><a href="https://jerseyportapotty.com" target="_blank" rel="noopener" data-peek="jerseypp"><span class="strip-bar" aria-hidden="true"><i></i><i></i><i></i><span>jerseyportapotty.com</span></span><span class="strip-pic"><img src="/images/strip/jerseypp.jpg" width="640" height="400" loading="lazy" alt="Jersey Porta Potty website"></span><span class="strip-cap"><span class="n">23</span><span class="txt"><span class="nm">Jersey Porta Potty</span><span class="tr">Restroom rentals</span></span></span></a></li>
-      <li><a href="https://thecompasscareny.com" target="_blank" rel="noopener" data-peek="compass"><span class="strip-bar" aria-hidden="true"><i></i><i></i><i></i><span>thecompasscareny.com</span></span><span class="strip-pic"><img src="/images/strip/compass.jpg" width="640" height="400" loading="lazy" alt="The Compass Care website"></span><span class="strip-cap"><span class="n">24</span><span class="txt"><span class="nm">The Compass Care</span><span class="tr">Care agency</span></span></span></a></li>
-      <li><a href="https://lindenseablue.com" target="_blank" rel="noopener" data-peek="lindenseablue"><span class="strip-bar" aria-hidden="true"><i></i><i></i><i></i><span>lindenseablue.com</span></span><span class="strip-pic"><img src="/images/strip/lindenseablue.jpg" width="640" height="400" loading="lazy" alt="Linden SeaBlue website"></span><span class="strip-cap"><span class="n">25</span><span class="txt"><span class="nm">Linden SeaBlue</span><span class="tr">Kosher grocery</span></span></span></a></li>
-      <li><a href="https://priluxvillas.com" target="_blank" rel="noopener"><span class="strip-bar" aria-hidden="true"><i></i><i></i><i></i><span>priluxvillas.com</span></span><span class="strip-pic"><img src="/images/strip/prilux.jpg" width="640" height="400" loading="lazy" alt="Prilux Villas website"></span><span class="strip-cap"><span class="n">26</span><span class="txt"><span class="nm">Prilux Villas</span><span class="tr">Vacation rental</span></span></span></a></li>
-      <li><a href="https://silverblue.avrumy95.workers.dev/?design=new" target="_blank" rel="noopener" data-peek="silverblue"><span class="strip-bar" aria-hidden="true"><i></i><i></i><i></i><span>silverblue.avrumy95.workers.dev</span></span><span class="strip-pic"><img src="/images/strip/silverblue.jpg" width="640" height="400" loading="lazy" alt="Silverblue Connections website"></span><span class="strip-cap"><span class="n">27</span><span class="txt"><span class="nm">Silverblue Connections</span><span class="tr">Child &amp; family therapy</span></span></span></a></li>
-      <li><a href="https://mahoningtower.com" target="_blank" rel="noopener" data-peek="mahoning"><span class="strip-bar" aria-hidden="true"><i></i><i></i><i></i><span>mahoningtower.com</span></span><span class="strip-pic"><img src="/images/strip/mahoning.jpg" width="640" height="400" loading="lazy" alt="Mahoning Tower website"></span><span class="strip-cap"><span class="n">28</span><span class="txt"><span class="nm">Mahoning Tower</span><span class="tr">Apartments &amp; offices · Youngstown</span></span></span></a></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ AFTER LAUNCH (dark band) ============ -->
-<section class="sec after dark" id="results" aria-labelledby="after-h">
-  <div class="wrap">
-    <div class="rh"><span>After launch</span></div>
-    <h2 class="said" id="after-h">What clients tell me after their site goes live</h2>
-    <p class="pull"><span>The phone rings more.</span><em>More quote requests come in.</em></p>
-    <p class="said-by">That is what I hear back, in their own words, once a new site has been up for a while: new customers arrive already knowing what you offer.<span class="by">Avrumy Neumann · owner</span></p>
-    <p class="said-more"><a class="sec-more" href="/support">bhwebs.com/support</a></p>
-
-    <div class="aft-row">
-      <div class="h24 h246">
-        <span class="big">24/6</span>
-        <span class="unit">Support, every site</span>
-        <p>Around the clock, six days a week. Changes after launch are usually done within 24 hours.</p>
-      </div>
-      <ol class="ways">
-        <li><span class="n">01</span><b>Type it</b><span class="c">Write what you want changed.</span></li>
-        <li><span class="n">02</span><b>Send a photo</b><span class="c">The flyer, the menu, the new price list.</span></li>
-        <li><span class="n">03</span><b>Leave a voice note</b><span class="c">All from your phone, at <a href="/support">bhwebs.com/support</a>.</span></li>
-      </ol>
+ </section>
+ <section id="slideshows" aria-labelledby="slides-title">
+  <div class="wrap slide-layout">
+   <div class="slide-copy">
+    <p class="label"><svg aria-hidden="true"><use href="#notes"/></svg> Custom slideshows</p>
+    <h2 id="slides-title">Your song,<br><em>brought to life.</em></h2>
+    <p class="slide-intro">For a school production, a simcha, or a dinner, I match each line of your song to a heimish illustration. Add lyrics in English, Yiddish, or Hebrew and pesukim in moving gold letters.</p>
+    <div class="actions">
+     <a class="button blue" href="/slideshows">Explore slideshows</a>
+     <a class="button outline" href="/order?want=slideshow" data-quote="slideshow">Get a quote</a>
     </div>
+   </div>
+   <button class="slide-art" data-play aria-haspopup="dialog" aria-controls="sample" aria-label="Play Hinei Ma Tov slideshow sample, 55 seconds">
+    <img loading="lazy" decoding="async" src="/hp/assets/slides-home.webp" width="1200" height="533" alt="Two brothers sit together overlooking Jerusalem at sunset.">
+    <span class="sample-button"><span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span> Watch sample <span class="length">0:55</span></span>
+   </button>
   </div>
-</section>
-
-<!-- ============ INCLUDED ============ -->
-<section class="sec included" id="included" aria-labelledby="inc-h">
+ </section>
+ <section id="services" class="wrap space extras split">
+  <div class="side">
+   <p class="label">More services</p>
+   <h2>Already have <span>a site?</span></h2>
+   <p>I can move it, help people find it on Google, or make it easier to follow up with customers.</p>
+   <a href="https://wa.me/18455870531?text=Hi%20Avrumy%2C%20could%20we%20talk%20about%20my%20current%20website%3F" class="inline" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Talk to me on WhatsApp</a>
+  </div>
+  <div class="svc">
+   <article class="c1"><span class="ic"><svg aria-hidden="true"><use href="#move"/></svg></span><h3>Move a WordPress or Wix site</h3><p>Keep the look your customers recognize while I rebuild the site for faster loading. Your domain and admin access stay in your name.</p><a class="inline" href="/website-transfers">See how a transfer works</a></article>
+   <article class="c2"><span class="ic"><svg aria-hidden="true"><use href="#seo"/></svg></span><h3>SEO and Google Ads</h3><p>I update business listings, work on the pages customers find through search, and manage Google Ads. You get a monthly report. The minimum term is three months.</p><button type="button" class="inline" data-quote="seo">Ask about monthly pricing</button></article>
+   <article class="c3"><span class="ic"><svg aria-hidden="true"><use href="#phone"/></svg></span><h3>Business phone line</h3><p>Use a separate business number that rings on your cell. Get a searchable call history and a written summary by email.</p><button type="button" class="inline" data-quote="phone">Ask about a business line</button></article>
+   <article class="c4"><span class="ic"><svg aria-hidden="true"><use href="#bubble"/></svg></span><h3>AI chat for your site or WhatsApp</h3><p>Answer routine questions in English or Yiddish using information you provide. When a customer wants to speak with you, the assistant takes their contact details.</p><button type="button" class="inline" data-quote="assistant">Ask about an AI assistant</button></article>
+  </div>
+ </section>
+ <section id="about" class="owner wrap">
+  <div class="portrait"><img loading="lazy" src="/hp/assets/avrumy.webp" width="800" height="1000" alt="Avrumy Neumann, owner of BH Web Solutions"></div>
+  <div class="bio">
+   <p class="label">Meet your developer</p>
+   <h2>Hi, I’m Avrumy.</h2>
+   <p class="opening">When you call, you’re speaking to the person who’ll design and build your site.</p>
+   <p>I’m based in Brooklyn and work with businesses in Monsey, Lakewood, and beyond. We can talk in English or Yiddish. We’ll start with what you want customers to do when they land on your site.</p>
+   <p>Send me your current website, a flyer, or even a voice note about your business. I’ll tell you what I’d build, how long it’ll take, and what it’ll cost.</p>
+   <div class="actions"><a class="button white" href="tel:+18455766607"><svg aria-hidden="true"><use href="#phone"/></svg>(845) 576-6607</a><a href="/about" class="about-link">More about me</a></div>
+  </div>
+ </section>
+ <span class="anchor" id="questions"></span>
+ <section id="faq" class="wrap space split">
+  <div class="side"><p class="label">FAQ</p><h2>Before you <span>start.</span></h2><p>Have a question about your business?</p>
+  <a class="inline" href="mailto:info@bhwebs.com"><svg aria-hidden="true"><use href="#mail"/></svg>info@bhwebs.com</a></div>
+  <div class="rows">
+    <details open><summary>What do you need from me?</summary><div><p>Start with your business name, what you offer, and how customers should reach you. Send any photos or wording you already have. If you need a logo, I’ll include one in the price.</p></div></details>
+    <details><summary>How soon can we launch?</summary><div><p>Most business websites go live within days. Stores and custom apps usually take longer. I’ll confirm the timing in writing before we begin.</p></div></details>
+    <details><summary>When do I pay?</summary><div><p>I’ll give you a written price up front, including any recurring costs. You get to review your site’s design before paying the balance.</p></div></details>
+    <details><summary>Can I sell just one or two products?</summary><div><p>Yes. I can often include one or two products on a business website. A full store makes sense when you need a larger catalog, search, and a shopping cart.</p></div></details>
+    <details><summary>Can I make changes after launch?</summary><div><p>You can edit content and prices yourself. For help, send a message, photo, or voice note through client support. Support is available 24 hours a day, six days a week, and ongoing work is billed separately.</p><a class="inline" href="/support">Get support for an existing site</a></div></details>
+    <details><summary>Will it work on filtered phones and older iPads?</summary><div><p>I test sites on older devices and with filters in mind. If your customers use a particular filter, tell me at the start so I can plan for it.</p></div></details>
+    <details><summary>Who owns the website?</summary><div><p>You do. Your domain, payment account, and admin access are in your name. You keep them if you ever decide to switch providers.</p></div></details>
+  </div>
+ </section>
+ <section class="contact" id="contact">
   <div class="wrap">
-    <div class="rh"><span>Included</span><span>With every project</span></div>
-    <div class="sec-head">
-      <h2 id="inc-h">Included with <em>every project.</em></h2>
-      <p>No add-on list to read through later. These come standard.</p>
-    </div>
-    <ol class="incl">
-      <li><span class="n">01</span><b>Live within days</b><span class="c">For most websites. Stores and apps take longer, and you get that timeline in writing first.</span></li>
-      <li><span class="n">02</span><b>A free logo</b><span class="c">Part of the project, not an extra.</span></li>
-      <li><span class="n">03</span><b>24/6 support</b><span class="c">Around the clock, six days a week, on every site.</span></li>
-      <li><span class="n">04</span><b>See it before you pay the balance</b><span class="c">You see your design first.</span></li>
-      <li><span class="n">05</span><b>An admin you run yourself</b><span class="c">Prices, photos, hours and products, in plain language.</span></li>
-      <li><span class="n">06</span><b>English &amp; Yiddish</b><span class="c">For the customers you actually have.</span></li>
-      <li><span class="n">07</span><b>Works on old iPads and filtered devices</b><span class="c">Built and tested on them, so your customers can always see it.</span></li>
-      <li><span class="n">08</span><b>SEO-ready</b><span class="c">Set up so Google can read every page from day one.</span></li>
-      <li class="own"><span class="n">09</span><b>Everything in your name</b><span class="c">Domain, payment account and admin. Yours, not mine.</span></li>
-    </ol>
-    <!-- PRICES (his ask Nov 22 2026). "Ongoing support is charged separately" stays present but quiet (his words: "not too clearly"). -->
-    <div class="slotbox prices" id="prices">
-      <b>Prices</b>
-      <ul class="plist">
-        <li><span class="pn">Website</span><span class="pp">$350</span></li>
-        <li><span class="pn">Premium website<small>Premium support, better service, higher quality.</small></span><span class="pp">$500</span></li>
-        <li><span class="pn">Full online store<small>Selling only 1 or 2 items? That is a website: $350 or $500.</small></span><span class="pp">$500 to $1,000</span></li>
-      </ul>
-      <p class="pfoot">Every site gets 24/6 support. You pay the balance only after you have seen your design.</p>
-      <p class="pquiet">Ongoing support after launch is charged separately.</p>
-    </div>
+   <h2>What should your <span>website do?</span></h2>
+   <p>Tell me about your business. I’ll reply with a recommendation, a price, and a timeline in writing.</p>
+   <div class="actions"><a class="button blue" href="/order" data-quote>Get a quote</a><a class="button outline" href="https://wa.me/18455870531?text=Hi%20Avrumy%2C%20I%27d%20like%20to%20discuss%20a%20website." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp me</a></div>
   </div>
-</section>
-
-<!-- ============ QUESTIONS ============ -->
-<section class="sec faqs" id="questions" aria-labelledby="faq-h">
-  <div class="wrap">
-    <span id="faq"></span>
-    <div class="rh"><span>Questions</span><span>The ones I hear most</span></div>
-    <div class="sec-head"><h2 id="faq-h">Straight <em>answers.</em></h2></div>
-    <div class="faq">
-      <div class="qa"><h3><span class="n">Q.1</span><span>How fast is it?</span></h3><p class="a">Most websites are live within days. Online stores and web apps take a little longer, and you get the timeline before we start.</p></div>
-      <div class="qa"><h3><span class="n">Q.2</span><span>What does it cost?</span></h3><p class="a">A website is $350. Premium is $500: premium support, better service and higher quality. A full online store is $500 to $1,000; if you sell only 1 or 2 items, it is a website, so $350 or $500. You pay the balance only after you have seen your design, and any running costs are told up front. Ongoing support after launch is charged separately.</p></div>
-      <div class="qa"><h3><span class="n">Q.3</span><span>What if I need a change after launch?</span></h3><p class="a">Every site gets 24/6 support. Send the change from your phone at <a href="/support">bhwebs.com/support</a>: typed, a photo or a voice message. It is usually done within 24 hours.</p></div>
-      <div class="qa"><h3><span class="n">Q.4</span><span>Can I update it myself?</span></h3><p class="a">Yes. Prices, photos, hours and products are in a plain-language admin you run yourself.</p></div>
-      <div class="qa"><h3><span class="n">Q.5</span><span>Who owns the website?</span></h3><p class="a">You do. Your domain, your payment account and your admin password are in your name. If you ever leave, you leave with all of it.</p></div>
-      <div class="qa"><h3><span class="n">Q.6</span><span>Does it work on old iPads and filtered phones?</span></h3><p class="a">Yes. Every site is built and tested for older iPads and filtered devices, so your customers can always see it.</p></div>
-      <div class="qa"><h3><span class="n">Q.7</span><span>Can you move my existing website?</span></h3><p class="a">Yes. We move WordPress and Wix sites to a faster, safer setup without changing how they look. <a href="/website-transfers">How a move works</a>.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ START: the contact form on the cobalt band ============ -->
-<section class="call" id="contact" aria-labelledby="call-h">
-  <div class="wrap">
-    <div class="rh"><span>Start</span><span>Brooklyn, NY · and beyond</span></div>
-    <h2 id="call-h">Let’s make your business look <em>established.</em></h2>
-    <div class="call-grid">
-      <div class="call-l">
-        <p class="call-sub">Tell me about your business. You get a fair price and a timeline in writing before we start, and you see the design before you pay the balance.</p>
-        <ul class="contact">
-          <li><small>Call or text</small><a href="tel:8455766607">(845) 576-6607</a></li>
-          <li><small>WhatsApp</small><a href="https://wa.me/18455870531?text=Hi!%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener">Message me on WhatsApp</a></li>
-          <li><small>Email</small><a href="mailto:info@bhwebs.com">info@bhwebs.com</a></li>
-          <li><small>Prefer the full form?</small><a href="/order">Start my website (3 questions)</a></li>
-        </ul>
-      </div>
-      <div class="call-r">
-        <div class="card">
-          <form id="inquiry" class="form" action="https://reviews.bhwebs.com/contact" method="POST" novalidate>
-            <div class="row2">
-              <div class="fgroup"><label for="f-name">Name *</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-              <div class="fgroup"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-            </div>
-            <div class="row2">
-              <div class="fgroup"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-              <div class="fgroup"><label for="f-org">Business / Organization</label><input id="f-org" name="business" type="text" autocomplete="organization"></div>
-            </div>
-            <div class="fgroup"><label for="f-site">Current website</label><input id="f-site" name="existing_site" type="url" placeholder="https://"></div>
-            <div class="fgroup"><label for="f-msg">What do you need?</label><textarea id="f-msg" name="message" placeholder="A website, an online store, a booking system, moving an existing site&hellip;"></textarea></div>
-            <input type="hidden" name="landing_page" id="c_landing">
-            <input type="hidden" name="loaded_at" id="c_loaded">
-            <input type="hidden" name="submitted_at" id="c_submitted">
-            <input type="text" class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button type="submit" class="btn btn-lg" id="cSubmit">Start my project<span class="ar" aria-hidden="true">→</span></button>
-            <p class="cnote">* required. I reply within hours, usually much sooner. You see your design before you pay the balance.</p>
-            <div class="cstatus" id="cStatus" role="status" aria-live="polite"></div>
-          </form>
-          <div class="csuccess" id="cSuccess" role="status" aria-live="polite">
-            <h3>Thanks, I got it.</h3>
-            <p>I’ll be in touch soon. Need me sooner? Call or text <a href="tel:8455766607">(845) 576-6607</a>.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <p class="areas"><b>Areas served</b> <a href="/web-design/rockland-county-ny">Rockland</a> · <a href="/web-design/orange-county-ny">Orange</a> · <a href="/web-design/sullivan-county-ny">Sullivan / Catskills</a> · <a href="/web-design/brooklyn-ny">Brooklyn</a> · <a href="/web-design/queens-ny">Queens</a> · <a href="/web-design/long-island-ny">Long Island &amp; Five Towns</a> · <a href="/web-design/westchester-ny">Westchester</a> · <a href="/web-design/staten-island-ny">Staten Island</a> · <a href="/web-design/new-jersey">New Jersey</a> · <a href="/web-design/ohio">Ohio</a> · <a href="/web-design/baltimore-md">Baltimore</a> · <a href="/web-design/chicago-il">Chicago</a> · <a href="/web-design/south-florida">South Florida</a> · <a href="/web-design/los-angeles-ca">Los Angeles</a></p>
-  </div>
-</section>
-
+ </section>
 </main>
-
-<!-- bh:footer -->
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-cols">
-      <div><svg class="foot-mark" aria-hidden="true" focusable="false"><use xlink:href="#bh-c" href="#bh-c"/></svg><p class="about">Websites, online stores and web apps, made in Brooklyn.</p><small>By Avrumy Neumann · Brooklyn, NY</small></div>
-      <div><h4>Site</h4><ul><li><a href="/work">Work</a></li><li><a href="/#build">What I build</a></li><li><a href="/about">About</a></li><li><a href="/guides/">Guides</a></li><li><a href="/web-design/">Areas we serve</a></li><li><a href="/website-transfers">Website transfers</a></li><li><a href="/slideshows">Slideshows</a></li></ul></div>
-      <div><h4>Clients</h4><ul><li><a href="/support">Client support</a></li><li><a href="/order">Start my website</a></li><li><a href="/review">Leave a review</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="tel:8455766607">(845) 576-6607</a></li><li><a href="https://wa.me/18455870531?text=Hi!%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:info@bhwebs.com">info@bhwebs.com</a></li></ul><small>© 2026 Gold Choice Tech LLC. BH Web Solutions is part of Gold Choice Tech LLC (<a href="https://goldchoicetech.com/" rel="noopener">goldchoicetech.com</a>).</small></div>
-    </div>
-    <p class="foot-areas">Websites for businesses in <a href="/web-design/rockland-county-ny">Rockland County</a> · <a href="/web-design/orange-county-ny">Orange County</a> · <a href="/web-design/sullivan-county-ny">Sullivan County</a> · <a href="/web-design/brooklyn-ny">Brooklyn</a> · <a href="/web-design/queens-ny">Queens</a> · <a href="/web-design/long-island-ny">Long Island and the Five Towns</a> · <a href="/web-design/westchester-ny">Westchester County</a> · <a href="/web-design/staten-island-ny">Staten Island</a> · <a href="/web-design/new-jersey">New Jersey</a> · <a href="/web-design/ohio">Ohio</a> · <a href="/web-design/baltimore-md">Baltimore</a> · <a href="/web-design/chicago-il">Chicago</a> · <a href="/web-design/south-florida">Miami and South Florida</a> · <a href="/web-design/los-angeles-ca">Los Angeles</a> · <a href="/web-design/">All areas</a></p>
+<footer>
+ <div class="wrap">
+  <div class="foot-top">
+    <div><a class="brand" href="#home" aria-label="BH Web Solutions home"><img width="77" height="46" src="/hp/assets/bh.svg" alt="BH"><span>Web Solutions</span></a><p>Avrumy Neumann · Brooklyn, NY</p><p>English &amp; Yiddish</p></div>
+    <div><h3>Explore</h3><a href="/work">All client work</a><a href="/about">About Avrumy</a><a href="/guides/">Guides</a><a href="/web-design/">Areas served</a></div>
+    <div><h3>Projects</h3><a href="/order">Project form</a><a href="/website-transfers">Website transfers</a><a href="/slideshows">Slideshows</a><a href="https://goldchoicetech.com/">Business software</a></div>
+    <div><h3>Clients</h3><a href="/support">Client support</a><a href="https://reviews.bhwebs.com/r">Leave a review</a><a href="/privacy">Privacy policy</a></div>
+    <div><h3>Contact</h3><a href="tel:+18455766607">(845) 576-6607</a><a href="sms:+18455766607">Text me</a><a href="https://wa.me/18455870531" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@bhwebs.com">info@bhwebs.com</a></div>
   </div>
-  <p class="wordmark" aria-hidden="true">BH Web <em>Solutions</em></p>
+  <div class="legal">© 2026 Gold Choice Tech LLC. BH Web Solutions is part of <a href="https://goldchoicetech.com/">Gold Choice Tech LLC</a>.</div>
+ </div>
 </footer>
-
-<nav class="mbar" aria-label="Quick contact">
-  <a href="tel:8455766607"><svg class="ic" aria-hidden="true"><use xlink:href="#i-phone" href="#i-phone"/></svg>Call</a>
-  <a href="https://wa.me/18455870531?text=Hi!%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use xlink:href="#i-wa" href="#i-wa"/></svg>WhatsApp</a>
-  <a class="go" href="/order">Start my website</a>
-</nav>
-<a class="wa" href="https://wa.me/18455870531?text=Hi!%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true" focusable="false"><use xlink:href="#i-wa" href="#i-wa"/></svg></a>
-
+<dialog aria-labelledby="quote-title">
+ <button type="button" class="close" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+ <p class="label">Get a quote</p>
+ <h2 id="quote-title">What do you need?</h2>
+ <form id="request">
+  <label>Project type
+   <select name="project">
+    <option value="website">Business website</option><option value="premium">Premium website</option><option value="store">Online store</option><option value="app">Custom web app</option><option value="transfer">Website transfer</option><option value="seo">SEO and Google Ads</option><option value="phone">Business phone line</option><option value="assistant">AI assistant</option><option value="slideshow">Slideshow</option><option value="other">I’m not sure yet</option>
+   </select>
+  </label>
+  <p id="estimate" aria-live="polite"></p>
+  <label>About your project <span>(optional)</span>
+   <textarea dir="auto" rows="3" name="message" maxlength="650" placeholder="I run a bakery in Monsey and want customers to order online…"></textarea>
+  </label>
+  <p class="help">Choose where to review and send your request. You can add photos or a voice note in WhatsApp.</p>
+  <div class="actions">
+    <a class="button blue" id="whatsapp" href="https://wa.me/18455870531" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+    <a class="button outline" id="email" href="mailto:info@bhwebs.com"><svg aria-hidden="true"><use href="#mail"/></svg>Email</a>
+  </div>
+ </form>
+ <div class="more-contact"><a href="/order" id="brief">Use the full project form</a><a href="tel:+18455766607">(845) 576-6607</a></div>
+</dialog>
+<dialog id="sample" aria-label="Hinei Ma Tov sample slideshow">
+  <!-- Hinei Ma Tov, the traditional melody (public domain), played on instruments; a new picture every 3 seconds (ss/script.js). Pictures past the first two load as the song reaches them (data-src). -->
+  <audio preload="none" data-src="/ss/assets/hinei-ma-tov.mp3"></audio>
+  <div class="cinema">
+  <div class="screen">
+    <img src="/ss/assets/show/dawn.webp" loading="lazy" decoding="async" alt="Sunrise over the stone houses of Jerusalem.">
+    <img src="/ss/assets/show/door.webp" loading="lazy" decoding="async" alt="Two brothers step out of their blue front door with their school bags.">
+    <img data-src="/ss/assets/walk.webp" loading="lazy" decoding="async" alt="Two brothers walk through an archway holding hands.">
+    <img data-src="/ss/assets/show/shoelace.webp" loading="lazy" decoding="async" alt="The older brother kneels to tie his little brother’s shoelace.">
+    <img data-src="/ss/assets/show/learning.webp" loading="lazy" decoding="async" alt="The brothers learn together from one big sefer.">
+    <img data-src="/ss/assets/show/share.webp" loading="lazy" decoding="async" alt="The older brother shares his roll with his little brother.">
+    <img data-src="/ss/assets/show/ball.webp" loading="lazy" decoding="async" alt="The brothers play ball in a stone courtyard.">
+    <img data-src="/ss/assets/show/help-up.webp" loading="lazy" decoding="async" alt="The older brother helps his little brother up after a fall on the steps.">
+    <img data-src="/ss/assets/show/market.webp" loading="lazy" decoding="async" alt="The brothers carry a basket of fruit through the market.">
+    <img data-src="/ss/assets/show/challah.webp" loading="lazy" decoding="async" alt="The brothers carry challos home on Friday afternoon.">
+    <img data-src="/ss/assets/show/shabbos.webp" loading="lazy" decoding="async" alt="Their father makes kiddush at the Shabbos table.">
+    <img data-src="/ss/assets/show/dance.webp" loading="lazy" decoding="async" alt="The brothers dance hand in hand at a simcha.">
+    <img data-src="/ss/assets/show/zeidy.webp" loading="lazy" decoding="async" alt="The brothers walk to shul with their Zeidy.">
+    <img data-src="/ss/assets/show/shul.webp" loading="lazy" decoding="async" alt="The brothers daven side by side in shul.">
+    <img data-src="/ss/assets/show/climb.webp" loading="lazy" decoding="async" alt="The older brother helps his little brother climb the stone wall.">
+    <img data-src="/ss/assets/brothers.webp" loading="lazy" decoding="async" style="object-position:78% 50%" alt="The boys sit together and watch the setting sun.">
+    <img data-src="/ss/assets/star.webp" loading="lazy" decoding="async" alt="The younger brother points to the first star.">
+    <img data-src="/ss/assets/show/night.webp" loading="lazy" decoding="async" alt="Night falls over the city, full of stars.">
+    <div class="lyrics"><p class="hebrew" lang="he" dir="rtl"></p><p class="meaning"></p></div>
+    <button id="surface" aria-label="Play or pause slideshow"><i class="play-disc"><svg aria-hidden="true"><use href="#play"/></svg></i></button>
+    <div class="sample-heading">Hinei Ma Tov <span>· &nbsp; Slideshow sample</span></div>
+    <button aria-label="Close sample" class="x" data-close><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div class="controls">
+    <button class="toggle" aria-label="Play"><svg aria-hidden="true"><use href="#play"/></svg></button>
+    <span class="elapsed">0:00</span>
+    <input type="range" aria-label="Slideshow position" min="0" max="55" value="0" step="0.1">
+    <span>0:55</span>
+    <button class="sound" aria-label="Mute"><svg aria-hidden="true"><use href="#sound"/></svg></button>
+    <button class="expand" aria-label="Full screen"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+  </div>
+  <p class="player-error" role="status" hidden>The sample couldn’t play. Please close it and try again.</p>
+  </div>
+</dialog>
 <script defer src="/js/helper.js?v=20261213a"></script>
-<!-- /bh:footer -->
-
-<script>
-/* ES5 only (old iPads, filtered browsers). Script adds the live reviews and sends the form; nothing on the page depends on it. */
-(function(){
-  var d=document;
-  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-
-  /* ---- approved reviews (moderated at reviews.bhwebs.com) ---- */
-  var sec=d.getElementById('reviews'),list=d.getElementById('rgrid');
-  if(sec&&list&&window.XMLHttpRequest&&window.JSON){
-    var x=new XMLHttpRequest();
-    x.open('GET','https://reviews.bhwebs.com/list',true);
-    x.onreadystatechange=function(){
-      if(x.readyState!==4||x.status!==200)return;
-      var data;try{data=JSON.parse(x.responseText);}catch(e){return;}
-      if(!data||!data.length)return;
-      /* Nov 23 2026 (his ask: the reviews were ~3,500 px tall; "more designful … in sections like different types of compliments"):
-         short reviews first, Hebrew last; type chips; 6 per type (3 on phones) + "Show all". Types come from the review's own words,
-         so a new review sorts itself (same list as goldchoicetech.com src/pages.js REV_TYPES). Review texts are never changed. */
-      var TYPES=[['fast','Fast work',/\b(fast|quick|quickly|speed|speedy|promptly|right away|immediately|in an instant|same day)\b/i],
-        ['service','Great service',/(service|support|responsive|respond|response|communication|helpful|help with|helping|always available|every change)/i],
-        ['design','Beautiful design',/(beautiful|beutiful|design|elegant|nicest|graphics|perfection|gorgeous|stunning)/i],
-        ['understands','Understands you',/(understand|understood|vision|guided|what (you|the customer)|without having to explain)/i],
-        ['easy','Easy to work with',/(pleasure|enjoy|breeze|dream|\beasy\b|נהני)/i],
-        ['results','More business',/(orders|thriving|a real hit|more customers|more calls|more leads)/i]];
-      var HEB=/[֐-׿]/;
-      var rows=[];for(var a=0;a<data.length;a++)rows.push({r:data[a],i:a});
-      rows.sort(function(p,q){var hp=HEB.test(p.r.quote||'')?1:0,hq=HEB.test(q.r.quote||'')?1:0;if(hp!==hq)return hp-hq;
-        var lp=String(p.r.quote||'').length+String(p.r.after||'').length,lq=String(q.r.quote||'').length+String(q.r.after||'').length;return lp!==lq?lp-lq:p.i-q.i;});
-      var counts={all:rows.length};for(var c0=0;c0<TYPES.length;c0++)counts[TYPES[c0][0]]=0;
-      var h='';
-      for(var i=0;i<rows.length;i++){
-        var r=rows[i].r;var n=Math.max(0,Math.min(5,parseInt(r.stars,10)||0)),st='';
-        for(var j=0;j<n;j++)st+='★';
-        var txt=[r.quote,r.after,r.surprise].join(' '),tags=[],labels=[];
-        for(var t=0;t<TYPES.length;t++){if(TYPES[t][2].test(txt)){tags.push('t-'+TYPES[t][0]);labels.push(TYPES[t][1]);counts[TYPES[t][0]]++;}}
-        var nm=String(r.name||'').replace(/^\s+|\s+$/g,''),w=nm.split(/\s+/),ini=nm?(w[0].charAt(0)+(w.length>1&&!HEB.test(nm)?w[w.length-1].charAt(0):'')).toUpperCase():'★';
-        h+='<li class="rev '+tags.join(' ')+'">'
-          +'<div class="rtop">'+(st?'<span class="rstars" role="img" aria-label="'+n+' out of 5 stars">'+st+'</span>':'')
-          +(labels.length?'<span class="rtags">'+esc(labels.slice(0,2).join(' · '))+'</span>':'')+'</div>'
-          +'<p class="rq" dir="auto">'+esc(r.quote)+'</p><div class="rm">'
-          +(r.surprise?'<p class="rafter"><i>What surprised them</i>'+esc(r.surprise)+'</p>':'')
-          +(r.after?'<p class="rafter"><i>After launch</i>'+esc(r.after)+'</p>':'')
-          +'<div class="rwho"><span class="rav rav'+(i%4)+'" aria-hidden="true">'+esc(ini)+'</span><span><b dir="auto">'+esc(nm)+'</b>'+(r.business?esc(r.business):'')+'</span></div>'
-          +'</div></li>';
-      }
-      list.innerHTML=h;sec.removeAttribute('hidden');
-      var chips=d.getElementById('rchips'),more=d.getElementById('rmore'),cur='all',open=false,names={all:'All'};
-      for(var t2=0;t2<TYPES.length;t2++)names[TYPES[t2][0]]=TYPES[t2][1];
-      function phone(){return !!(window.matchMedia&&window.matchMedia('(max-width:760px)').matches);}
-      function show(){
-        var lis=list.getElementsByTagName('li'),k=0,lim=open?1e9:(phone()?3:6);
-        for(var q=0;q<lis.length;q++){var inT=cur==='all'||(' '+lis[q].className+' ').indexOf(' t-'+cur+' ')>=0;lis[q].style.display=inT&&k<lim?'':'none';if(inT)k++;}
-        var bs=chips?chips.getElementsByTagName('button'):[];
-        for(var b=0;b<bs.length;b++){var on=bs[b].getAttribute('data-t')===cur;bs[b].className=on?'on':'';bs[b].setAttribute('aria-pressed',on?'true':'false');}
-        if(more){if(k>lim||open){more.removeAttribute('hidden');more.innerHTML=open?'Show fewer':(cur==='all'?'Show all '+k+' reviews':'Show all '+k+' “'+esc(names[cur])+'” reviews');}else more.setAttribute('hidden','');}
-      }
-      if(chips&&rows.length>=6){
-        var ch='<button type="button" data-t="all">All<span>'+counts.all+'</span></button>';
-        for(var t3=0;t3<TYPES.length;t3++)if(counts[TYPES[t3][0]])ch+='<button type="button" data-t="'+TYPES[t3][0]+'">'+esc(TYPES[t3][1])+'<span>'+counts[TYPES[t3][0]]+'</span></button>';
-        chips.innerHTML=ch;
-        chips.addEventListener('click',function(e){var el=e.target;while(el&&el!==chips&&!el.getAttribute('data-t'))el=el.parentNode;if(!el||el===chips)return;cur=el.getAttribute('data-t');open=false;show();});
-      }
-      if(more)more.addEventListener('click',function(){var wasOpen=open;open=!open;show();if(wasOpen)try{sec.scrollIntoView();}catch(e){}});
-      window.addEventListener('resize',show);
-      show();
-      /* the star line in the hero (his Nov 16 2026 ask: reviews more prominent): average of the rated reviews, all reviews counted */
-      var hr=d.getElementById('heroRating'),sum=0,rated=0;for(var k=0;k<data.length;k++){var sk=parseInt(data[k].stars,10)||0;if(sk>0){sum+=sk;rated++;}}
-      if(hr&&data.length>=3&&rated&&sum/rated>=4.5){d.getElementById('hrAvg').innerHTML=(sum/rated).toFixed(1);d.getElementById('hrN').innerHTML=data.length;hr.removeAttribute('hidden');}
-    };
-    try{x.send();}catch(e){}
-  }
-
-  /* ---- hero motion on/off: the switch is pure CSS; this only remembers the visitor's choice ---- */
-  var mp=d.getElementById('hsPause');
-  if(mp){
-    try{if(window.localStorage&&localStorage.getItem('bhMotion')==='off')mp.checked=true;}catch(e){}
-    mp.addEventListener('change',function(){try{localStorage.setItem('bhMotion',mp.checked?'off':'on');}catch(e){}});
-  }
-
-  /* ---- contact form -> the hardened Worker endpoint (plain POST still works without script) ---- */
-  var f=d.getElementById('inquiry'),btn=d.getElementById('cSubmit'),status=d.getElementById('cStatus'),ok=d.getElementById('cSuccess');
-  if(!f)return;
-  function val(id){var el=d.getElementById(id);return el?String(el.value).replace(/^\s+|\s+$/g,''):'';}
-  function show(el){el.className+=' show';}
-  function err(m){status.innerHTML=m;if(status.className.indexOf('show')<0)show(status);}
-  try{d.getElementById('c_landing').value=d.referrer||location.href;d.getElementById('c_loaded').value=new Date().toISOString();}catch(e){}
-  if(/[?&]sent=1/.test(location.search)){f.style.display='none';show(ok);}
-  f.addEventListener('submit',function(e){
-    try{d.getElementById('c_submitted').value=new Date().toISOString();}catch(x){}
-    if(!window.XMLHttpRequest||!window.FormData)return;            /* old browser: the plain POST goes through */
-    e.preventDefault();
-    if(!val('f-name')||!val('f-email')){err('Please add your name and email so I can reach you.');return;}
-    var hp=f.querySelector('input[name="_honey"]');
-    if(hp&&hp.value){f.style.display='none';show(ok);return;}
-    status.className=status.className.replace(/\s*show/g,'');
-    btn.disabled=true;btn.innerHTML='Sending…';
-    if(hp)hp.disabled=true;                                         /* leave the trap field out of the request */
-    var fd=new FormData(f);
-    if(hp)hp.disabled=false;
-    var xhr=new XMLHttpRequest();
-    xhr.open('POST','https://reviews.bhwebs.com/contact',true);
-    xhr.setRequestHeader('Accept','application/json');
-    xhr.timeout=25000;
-    var done=false;
-    function fail(){if(done)return;done=true;btn.disabled=false;btn.innerHTML='Start my project<span class="ar" aria-hidden="true">→</span>';
-      err('Something went wrong sending your message. Please try again, or call or text <a href="tel:8455766607">(845) 576-6607</a>.');}
-    xhr.onreadystatechange=function(){
-      if(xhr.readyState!==4||done)return;
-      var r=null;try{r=JSON.parse(xhr.responseText);}catch(x){r=null;}
-      if(xhr.status>=200&&xhr.status<300&&r&&r.ok===true){done=true;f.style.display='none';show(ok);try{ok.scrollIntoView();}catch(x){}}
-      else fail();
-    };
-    xhr.ontimeout=fail;xhr.onerror=fail;
-    xhr.send(fd);
-  });
-})();
-</script>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"59ed9203e68e4d09833e411cd68485df","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
-<script defer src="/js/peek.js?v=20261123a"></script>
 </body>
 </html>
