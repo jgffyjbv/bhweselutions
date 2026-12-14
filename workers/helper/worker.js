@@ -77,7 +77,7 @@ async function siteText(env) {
     }
   } catch (e) { console.error("site fetch failed", String(e)); }
   // no prices here on purpose: a stale price is worse than "see the site"
-  return cache.text || `BH Web Solutions builds websites, online stores and web apps, moves WordPress and Wix sites, and offers SEO & Google Ads, a business phone line, slideshows and an AI assistant. Prices are on bhwebs.com. Contact: call or text ${PHONE}, WhatsApp, info@bhwebs.com, or the form at bhwebs.com/order. Client support: bhwebs.com/support.`;
+  return cache.text || `BH Web Solutions builds websites, online stores and web apps, moves WordPress and Wix sites, and offers SEO & Google Ads, a business phone line, slideshows and an AI assistant. Every project gets a fair price in writing before it starts. Contact: call or text ${PHONE}, WhatsApp, info@bhwebs.com, or the form at bhwebs.com/order. Client support: bhwebs.com/support.`;
 }
 
 // KV daily counters: approximate on purpose (bursts are the RL binding's job)
