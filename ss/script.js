@@ -50,7 +50,7 @@ const channels={whatsapp:$('#whatsapp'),email:$('#email')};
 function updateInquiry(){
   const {occasion,eventDate,story}=form.elements;
   const occasionName=occasion.options[occasion.selectedIndex].textContent;
-  const message=['Hi Avrumy, I’d like a quote for a slideshow.'];
+  const message=['Hi, I’d like a quote for a slideshow.'];
   if(occasion.value) message.push('Occasion: '+occasionName);
   if(eventDate.value) {
     const date=new Date(eventDate.value+'T12:00:00');

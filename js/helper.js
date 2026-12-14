@@ -1,6 +1,6 @@
 /* bhwebs.com question helper (Dec 12 2026, his ask "put a bot on my site too").
    A round "Ask a question" button → a small chat that answers from the live home page
-   (POST /helper/ask = the bhwebs-helper Worker, workers/helper/). "Talk to Avrumy" sends
+   (POST /helper/ask = the bhwebs-helper Worker, workers/helper/). "Talk to us" sends
    name + email + note to the site's own contact endpoint, same inbox as the contact form.
    ES5 only (old iPads / filtered phones). Model text is only ever set with textContent. */
 (function (w, d) {
@@ -11,8 +11,8 @@
   var API = (/(^|\.)bhwebs\.com$/.test(location.hostname) ? '' : 'https://bhwebs.com') + '/helper/ask';
   var CONTACT = 'https://reviews.bhwebs.com/contact';
   var KEY = 'bh-helper';
-  var HELLO = 'Hi! I\'m the automatic helper on this site. Ask me about websites, online stores, slideshow videos, prices or timing, in English or Yiddish. Want Avrumy himself? Tap "Talk to Avrumy".';
-  var CHIPS = ['What does a website cost?', 'Do you make slideshows?', 'Can you move my Wix site?', 'I sell products. What do I need?'];
+  var HELLO = 'Hi! I\'m the automatic helper on this site. Ask me about websites, online stores, slideshow videos or timing, in English or Yiddish. Want a real person? Tap "Talk to us".';
+  var CHIPS = ['How fast can my site be live?', 'Do you make slideshows?', 'Can you move my Wix site?', 'I sell products. What do I need?'];
 
   var css =
     '.hlp-btn{position:fixed;right:24px;bottom:24px;z-index:46;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;height:56px;padding:0 22px 0 18px;border:1px solid var(--line,#e3e7f0);border-radius:999px;background:var(--card,#fff);color:var(--ink,#11161f);font:700 15.5px/1 var(--sans,-apple-system,"Segoe UI",Arial,sans-serif);cursor:pointer;-webkit-box-shadow:0 12px 30px -12px rgba(17,22,31,.45);box-shadow:0 12px 30px -12px rgba(17,22,31,.45);-webkit-transition:-webkit-transform .15s;transition:transform .15s}' +
@@ -87,7 +87,7 @@
   box.setAttribute('aria-label', 'Ask a question');
   var head = el('div', 'hlp-h');
   head.appendChild(el('b', '', 'Ask a question'));
-  head.appendChild(el('small', '', 'An automatic helper. Avrumy reads every message you send him.'));
+  head.appendChild(el('small', '', 'An automatic helper. A real person reads every message you send.'));
   var x = el('button', 'hlp-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close');
   head.appendChild(x);
   var log = el('div', 'hlp-log'); log.setAttribute('aria-live', 'polite');
@@ -97,7 +97,7 @@
   var go = el('button', 'hlp-go', 'Send'); go.type = 'submit';
   form.appendChild(input); form.appendChild(go);
   var alt = el('div', 'hlp-alt');
-  var talk = el('button', '', 'Talk to Avrumy'); talk.type = 'button';
+  var talk = el('button', '', 'Talk to us'); talk.type = 'button';
   var call = el('a', '', 'or call ' + PHONE); call.href = 'tel:8455766607';
   alt.appendChild(talk); alt.appendChild(call);
   foot.appendChild(form); foot.appendChild(alt);
@@ -181,20 +181,20 @@
     xhr.onreadystatechange = function () {
       if (xhr.readyState !== 4 || done) return;
       var r = null; try { r = JSON.parse(xhr.responseText); } catch (e) { r = null; }
-      finish(r && r.reply ? String(r.reply) : 'Sorry, I can\'t answer right now. Tap "Talk to Avrumy", or call or text ' + PHONE + '.');
+      finish(r && r.reply ? String(r.reply) : 'Sorry, I can\'t answer right now. Tap "Talk to us", or call or text ' + PHONE + '.');
     };
-    xhr.ontimeout = xhr.onerror = function () { finish('Sorry, I can\'t answer right now. Tap "Talk to Avrumy", or call or text ' + PHONE + '.'); };
+    xhr.ontimeout = xhr.onerror = function () { finish('Sorry, I can\'t answer right now. Tap "Talk to us", or call or text ' + PHONE + '.'); };
     var send = [];
     for (var i = Math.max(0, msgs.length - 10); i < msgs.length; i++) send.push(msgs[i]);
     xhr.send(JSON.stringify({ messages: send, page: location.pathname }));
   }
 
-  /* "Talk to Avrumy": name + email (+ phone) + note → the site's contact endpoint */
+  /* "Talk to us": name + email (+ phone) + note → the site's contact endpoint */
   function handoff() {
     if (d.getElementById('hlp-ho')) { d.getElementById('hlp-name').focus(); return; }
     if (chipsEl && chipsEl.parentNode) chipsEl.parentNode.removeChild(chipsEl);
     var f = el('form', 'hlp-ho'); f.id = 'hlp-ho'; f.setAttribute('novalidate', '');
-    f.appendChild(el('p', '', 'Leave your name and email and Avrumy will get back to you, usually within hours.'));
+    f.appendChild(el('p', '', 'Leave your name and email and we will get back to you, usually within hours.'));
     function field(id, label, type, ac) {
       var l = el('label', '', label); l.setAttribute('for', id); f.appendChild(l);
       var i = el(type === 'area' ? 'textarea' : 'input'); i.id = id; if (type !== 'area') i.type = type;
@@ -208,7 +208,7 @@
     var er = el('p', 'hlp-err'); er.style.display = 'none'; f.appendChild(er);
     var row = el('div', 'hlp-row');
     var back = el('button', 'hlp-back', 'Back'); back.type = 'button';
-    var sb = el('button', 'hlp-go', 'Send to Avrumy'); sb.type = 'submit';
+    var sb = el('button', 'hlp-go', 'Send'); sb.type = 'submit';
     row.appendChild(back); row.appendChild(sb); f.appendChild(row);
     log.appendChild(f); log.scrollTop = log.scrollHeight;
     foot.style.display = 'none';
@@ -220,9 +220,9 @@
       if (e && e.preventDefault) e.preventDefault();
       var name = trim(nm.value), email = trim(em.value);
       if (!name || !/^[^@\s]+@[^@\s.]+\.[^@\s]{2,}$/.test(email)) {
-        er.textContent = 'Please add your name and email so Avrumy can reach you.'; er.style.display = ''; return false;
+        er.textContent = 'Please add your name and email so we can reach you.'; er.style.display = ''; return false;
       }
-      if (hp.value) { shut(); bubble('assistant', 'Thanks! Avrumy got your message.'); return false; }
+      if (hp.value) { shut(); bubble('assistant', 'Thanks! We got your message.'); return false; }
       var asked = [];
       for (var i = 0; i < msgs.length && asked.length < 8; i++) {
         if (msgs[i].role === 'user') asked.push('- ' + msgs[i].content.replace(/https?:\/\/\S+/g, '').slice(0, 300));
@@ -232,7 +232,7 @@
       sb.disabled = true; sb.textContent = 'Sending…'; er.style.display = 'none';
       var xhr = new XMLHttpRequest(), done = false;
       function fail() {
-        if (done) return; done = true; sb.disabled = false; sb.textContent = 'Send to Avrumy';
+        if (done) return; done = true; sb.disabled = false; sb.textContent = 'Send';
         er.textContent = 'Something went wrong. Please try again, or call or text ' + PHONE + '.'; er.style.display = '';
       }
       xhr.open('POST', CONTACT, true);
@@ -245,7 +245,7 @@
         if (xhr.status >= 200 && xhr.status < 300 && r && r.ok === true) {
           done = true; shut();
           var first = name.split(/\s+/)[0];
-          var t = 'Thanks, ' + first + '! Avrumy got your message and will get back to you, usually within hours.';
+          var t = 'Thanks, ' + first + '! We got your message and will get back to you, usually within hours.';
           msgs.push({ role: 'assistant', content: t }); bubble('assistant', t); save();
         } else fail();
       };

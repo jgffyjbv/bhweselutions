@@ -560,3 +560,7 @@ dialog .button{font-size:1rem;flex:1;padding-inline:.6rem;min-height:3.26em}
 @media screen and (max-width:1010px){
 :root[data-theme="dark"] nav{background:#111826;border-color:#263042;box-shadow:0 14px 25px #0008}
 }
+
+/* Dec 14 2026 (his ask): no photo of him on the site → the owner band is the words only, full width */
+#about.owner{grid-template-columns:1fr}
+#about.owner .bio{max-width:58rem}

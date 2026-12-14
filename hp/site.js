@@ -22,15 +22,14 @@ if(burger&&nav){
 /* quote window: builds a WhatsApp / email message; no dialog support → the full project form */
 var dialog=one('dialog[aria-labelledby="quote-title"]'),form=one('#request');
 var notes={
- website:'$350 · Most business sites go live within days.',
- premium:'$500 · Includes more hands-on support.',
- store:'$500–$1,000 · Based on your catalog and checkout needs.',
+ website:'Most business sites go live within days.',
+ store:'Built around your catalog and checkout needs.',
  app:'I’ll quote your app based on what your team and customers need to do.',
  transfer:'Share your current site address and I’ll quote the move.',
- seo:'Monthly pricing by project · Three-month minimum.',
- phone:'Tell me how you handle calls now and I’ll send pricing.',
+ seo:'Every month, three months minimum.',
+ phone:'Tell me how you handle calls now.',
  assistant:'Let me know if you want chat on your website, WhatsApp, or both.',
- slideshow:'Pricing depends on the song length and number of pictures.',
+ slideshow:'Tell me the song, the language and the date of your event.',
  other:'Tell me what you want customers to do. I’ll suggest the simplest option.'
 };
 var placeholders={
@@ -46,7 +45,7 @@ function refresh(){
   var extra=form.elements.message.value.replace(/^\s+|\s+$/g,'');
   one('#estimate').textContent=notes[id]||'';
   form.elements.message.placeholder=placeholders[id]||'Tell me a little about your business and what you need…';
-  var lines=['Hi Avrumy, I’d like to discuss a project.',id==='other'?'Can you help me choose the right service?':'Project: '+label,extra,'Could you send me your recommendation, price, and timeline?'];
+  var lines=['Hi, I’d like to discuss a project.',id==='other'?'Can you help me choose the right service?':'Project: '+label,extra,'Could you send me your recommendation, price, and timeline?'];
   var body=[];for(var i=0;i<lines.length;i++)if(lines[i])body.push(lines[i]);
   body=body.join('\n');
   one('#email').href='mailto:info@bhwebs.com?subject='+encodeURIComponent('Quote request · '+label)+'&body='+encodeURIComponent(body);
