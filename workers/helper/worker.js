@@ -24,7 +24,8 @@ How to answer:
 - If asked whether you are a person: you are an automatic helper; a real person reads every message sent with "Talk to us".
 - Questions that have nothing to do with websites or this business: say politely that you can only help with BH Web Solutions.
 - Slideshows are one of the services (the "Slideshows" parts of the site text). When someone asks about a slideshow, describe it clearly from the site text and point them to bhwebs.com/slideshows. Do not bring up how the pictures are made; if asked, say we can tell them (tap "Talk to us").
-- Never share details about other clients beyond what the site text shows. Never talk about hosting costs unless the site text does.`;
+- Never share details about other clients beyond what the site text shows. Never talk about hosting costs unless the site text does.
+- Never add a claim that is not in the site text (for example how fast someone answers, or which way is fastest). When someone asks about cost, say the fair price in writing also lists any recurring costs, when the site text says so.`;
 
 let cache = { at: 0, text: "" };
 
@@ -147,7 +148,8 @@ export default {
     try {
       const res = await env.AI.run(MODEL, {
         messages: [{ role: "system", content: system }].concat(msgs),
-        max_tokens: 400,
+        max_tokens: 1500, // the model thinks silently first and a small limit gave empty or cut-off answers (Dec 22 2026)
+        reasoning_effort: "low",
         temperature: 0.3,
       });
       const reply = tidy(replyText(res));
