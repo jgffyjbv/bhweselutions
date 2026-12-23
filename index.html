@@ -1,8 +1,5 @@
 <!doctype html>
-<!-- HOME PAGE = his own design (zip BH-Homepage-Slideshows, Dec 13 2026) + dark mode button (dark first, like the rest of the site). Standalone: NOT in .build/sync_partials.py.
-     Styles /hp/site.css, script /hp/site.js (ES5), sample player /ss/player.js (shared with /slideshows).
-     ⚠ The helper bot (workers/helper) reads this page's <main> for its answers: keep prices and services in the text.
-     ⚠ Never say on the site how the slideshow pictures are made. -->
+<!-- Standalone home. The helper reads the text inside main, up to the first dialog. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -18,23 +15,26 @@
 <meta property="og:site_name" content="BH Web Solutions">
 <meta property="og:url" content="https://bhwebs.com/">
 <meta property="og:image" content="https://bhwebs.com/og-image.jpg">
+<meta property="og:image:secure_url" content="https://bhwebs.com/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="BH Web Solutions. Websites reimagined. A luminous blue circle above a mountain lake.">
+<meta name="twitter:image" content="https://bhwebs.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="BH Web Solutions: websites that make your business look established">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#050b17">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="image" href="/hp/assets/haven.webp" fetchpriority="high">
-<link rel="preload" as="font" crossorigin type="font/woff" href="/hp/assets/display.woff">
+<link rel="preload" as="image" href="/hp/assets/portal.webp" fetchpriority="high">
 <link rel="preload" as="font" crossorigin type="font/woff" href="/hp/assets/sans.woff">
-<link rel="stylesheet" href="/hp/site.css?v=20261214a">
-<link rel="stylesheet" href="/hp/slideshows.css?v=20261213b">
+<link rel="stylesheet" href="/hp/site.css?v=20261222b">
+<link rel="stylesheet" href="/hp/slideshows.css?v=20261222b">
 <script>/* older iPads / phones without <dialog> or fetch: hide the "Watch sample" button (the picture stays) */(function(d){if(typeof HTMLDialogElement!=='function'||!window.fetch)d.documentElement.className+=' old';})(document)</script>
 <script>/* dark mode: the same switch as the rest of bhwebs.com (his Dec 1 rule "dark mode should be default"): dark unless this browser chose light (bh-theme=light).
-   Only on browsers that understand the dark styles; older ones, no JavaScript and paper = light (his design as sent). */(function(d){var ok=false;try{ok=!!(window.CSS&&CSS.supports&&CSS.supports('selector(:is(a))'))}catch(e){}if(!ok)return;d.className+=' can-theme';function meta(){var k=d.getAttribute('data-theme')==='dark',m=document.querySelector('meta[name="theme-color"]'),b=document.querySelectorAll('.theme-toggle'),i;if(m)m.setAttribute('content',k?'#0f1522':'#ffffff');for(i=0;i<b.length;i++)b[i].title=k?'Light mode':'Dark mode'}var s=null;try{s=localStorage.getItem('bh-theme')}catch(e){}if(s!=='light'){d.setAttribute('data-theme','dark')}meta();document.addEventListener('DOMContentLoaded',meta,false);d.addEventListener('click',function(e){var t=e.target;while(t&&t!==d){if(t.getAttribute&&t.getAttribute('data-theme-btn')!==null){var k=d.getAttribute('data-theme')!=='dark';if(k){d.setAttribute('data-theme','dark')}else{d.removeAttribute('data-theme')}try{if(k){localStorage.removeItem('bh-theme')}else{localStorage.setItem('bh-theme','light')}}catch(x){}meta();return}t=t.parentNode}},false)})(document.documentElement)</script>
-<script src="/hp/site.js?v=20261214a" defer></script>
+   Only on browsers that understand the dark styles; older ones, no JavaScript and paper = light (his design as sent). */(function(d){var ok=false;try{ok=!!(window.CSS&&CSS.supports&&CSS.supports('selector(:is(a))'))}catch(e){}if(!ok)return;d.className+=' can-theme';function meta(){var k=d.getAttribute('data-theme')==='dark',m=document.querySelector('meta[name="theme-color"]'),b=document.querySelectorAll('.theme-toggle'),i;if(m)m.setAttribute('content',k?'#050b17':'#f4f7fc');for(i=0;i<b.length;i++)b[i].title=k?'Light mode':'Dark mode'}var s=null;try{s=localStorage.getItem('bh-theme')}catch(e){}if(s!=='light'){d.setAttribute('data-theme','dark')}meta();document.addEventListener('DOMContentLoaded',meta,false);d.addEventListener('click',function(e){var t=e.target;while(t&&t!==d){if(t.getAttribute&&t.getAttribute('data-theme-btn')!==null){var k=d.getAttribute('data-theme')!=='dark';if(k){d.setAttribute('data-theme','dark')}else{d.removeAttribute('data-theme')}try{if(k){localStorage.removeItem('bh-theme')}else{localStorage.setItem('bh-theme','light')}}catch(x){}meta();return}t=t.parentNode}},false)})(document.documentElement)</script>
+<script src="/hp/site.js?v=20261222b" defer></script>
+<script src="/hp/scene.js?v=20261222b" defer></script>
 <script src="/ss/player.js?v=20261213a" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJQ1YQ86ZX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PJQ1YQ86ZX');</script>
@@ -67,145 +67,140 @@
   <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
   <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5M9 20v-5H4"/></symbol>
   <symbol id="notes" viewBox="0 0 32 32"><path d="M11 23V8l16-4v16M11 13l16-4"/><ellipse cx="7" cy="24" rx="4" ry="3.4" transform="rotate(-16 7 24)"/><ellipse cx="23" cy="21" rx="4" ry="3.4" transform="rotate(-16 23 21)"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M5 14l7 7 7-7"/></symbol>
 </svg>
-<header>
- <div class="wrap top">
-   <a class="brand" href="#home" aria-label="BH Web Solutions home"><img width="77" height="46" src="/hp/assets/bh.svg" alt="BH"><span>Web Solutions</span></a>
+<header class="mast">
+ <div class="edge top">
+   <a class="brand" href="#home" aria-label="BH Web Solutions home"><img width="77" height="46" src="/hp/assets/bh.svg" alt="BH"><span>Web<br>Solutions</span></a>
    <nav aria-label="Main" id="nav">
-    <a href="#work">Work</a><a href="#pricing">Websites</a><a href="#slideshows">Slideshows</a><a href="#services">More services</a><a href="#about">About</a><a href="#faq">FAQ</a>
-    <a class="mobile-link" href="tel:+18455766607">Call (845) 576-6607</a><a class="mobile-link" href="https://wa.me/18455870531" target="_blank" rel="noopener">WhatsApp</a><button class="theme-row" type="button" data-theme-btn><span class="i-moon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark mode</span><span class="i-sun"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>Light mode</span></button>
+    <a href="#work">Work</a><a href="#services">Services</a><a href="/slideshows">Slideshows</a><a href="#about">About</a>
+    <a class="mobile-link" href="#faq">FAQ</a><a class="mobile-link" href="tel:+18455766607">(845) 576-6607</a><a class="mobile-link" href="https://wa.me/18455870531" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="theme-row" type="button" data-theme-btn><span class="i-moon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark mode</span><span class="i-sun"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>Light mode</span></button>
+
    </nav>
-   <div class="call"><button class="theme-toggle" type="button" data-theme-btn title="Dark mode"><span class="i-moon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="vh">Dark mode</span></span><span class="i-sun"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span class="vh">Light mode</span></span></button><a class="number" href="tel:+18455766607" aria-label="Call (845) 576-6607"><svg aria-hidden="true"><use href="#phone"/></svg><span>(845) 576-6607</span></a>
-    <a class="button compact blue" href="#contact" data-quote>Get a quote</a>
-    <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+   <div class="call"><button class="theme-toggle" type="button" data-theme-btn title="Dark mode"><span class="i-moon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="vh">Dark mode</span></span><span class="i-sun"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span class="vh">Light mode</span></span></button><a href="/order" class="button compact" data-quote>Start a project <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+    <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
    </div>
  </div>
 </header>
 <main id="main">
- <section class="hero">
-   <div class="wrap hero-content">
-    <div class="pitch">
-     <a class="rating" href="#reviews"><span class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span><strong id="hrAvg">5.0</strong> from <span id="hrN">21</span> client reviews</a>
-     <h1>Websites that<br>turn clicks into<br><span>customers.</span></h1>
-     <p class="intro">I build custom websites for local businesses. Most go live in days. You see your design before you pay the balance.</p>
-     <div class="actions">
-      <a class="button blue" href="/order" data-quote="website">Start my website</a>
-      <a class="button outline" href="#work"><svg aria-hidden="true"><use href="#grid"/></svg>See my work</a>
+ <section class="hero" aria-label="Design and development" data-scene="0">
+   <div class="vista" aria-hidden="true">
+     <div class="scenery">
+       <img class="world current" fetchpriority="high" src="/hp/assets/portal.webp" alt="" width="1672" height="941">
+       <img class="world" fetchpriority="low" src="/hp/assets/prism.webp" alt="" width="1672" height="941">
+       <img class="world" fetchpriority="low" src="/hp/assets/orbit.webp" alt="" width="1672" height="941">
+       <canvas class="air"></canvas>
      </div>
-     <ul class="promises">
-      <li><svg aria-hidden="true"><use href="#tick"/></svg>Free logo</li>
-      <li><svg aria-hidden="true"><use href="#tick"/></svg>English &amp; Yiddish</li>
-      <li><svg aria-hidden="true"><use href="#tick"/></svg>24/6 support</li>
-     </ul>
-    </div>
-    <figure class="demo" aria-label="Illustrative design concept for a home builder">
-      <img src="/hp/assets/haven.webp" alt="A sample architectural website shown on a laptop and phone." fetchpriority="high" width="1200" height="800">
-      <figcaption class="notice" aria-label="Example customer inquiry">
-        <i><svg aria-hidden="true"><use href="#bubble"/></svg></i>
-        <div><strong>Sample quote request</strong><span>“Can you quote a home addition?”</span></div>
-      </figcaption>
-    </figure>
+   </div>
+   <div class="wrap hero-copy">
+     <div class="pitch" aria-live="polite" aria-atomic="true">
+       <p class="label"><span class="beacon"></span><span id="discipline">Web design &amp; development</span></p>
+       <h1><span><span id="title-a">Websites</span></span> <span><span id="title-b">reimagined</span><i>.</i></span></h1>
+       <p class="intro">Custom websites, online stores, and web apps for businesses in Brooklyn, Monsey, and beyond.</p>
+       <a href="#work" class="button explore"><span>Explore work</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+     </div>
+   </div>
+   <div class="edge deck">
+     <div class="modes">
+       <button class="soundscape" type="button" aria-label="Ambient sound" aria-pressed="false" hidden>
+         <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Sound <span class="state">off</span>
+       </button>
+       <button class="motion" type="button" aria-label="Pause motion" title="Pause motion" hidden><svg aria-hidden="true"><use href="#pause"/></svg></button>
+     </div>
+     <a class="scroll" href="#work"><span>Scroll to explore</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+     <div class="switch" role="group" aria-label="Choose a service" hidden>
+       <span class="count" aria-hidden="true"><b>01</b><span class="meter"></span>03</span>
+       <button class="circle prev" type="button" aria-label="Previous scene"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+       <button class="circle next" type="button" aria-label="Next scene"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+     </div>
    </div>
  </section>
- <section class="clients" aria-label="Selected clients">
-  <div class="wrap client-row">
-   <a class="client-count" href="/work"><b>29</b><span>client sites<br> launched</span></a>
-   <div class="wordmarks">
-    <a class="premier" href="https://www.premierprintusa.com/" target="_blank" rel="noopener" aria-label="Premier Print USA"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="m12 3 19 0c16 0 11 23-4 23H16l3-8h8c4 0 6-7 1-7H9Z"/><path fill="#009cdf" d="M8 15h9L9 39H0Z"/></svg><span>PREMIER<small>PRINT USA</small></span></a>
-    <a class="fifth" href="https://shopthefifthc.com/" target="_blank" rel="noopener">The Fifth <span>C</span></a>
-    <a class="presh" href="https://preshburgglutenfree.com/" target="_blank" rel="noopener">Preshburg<small>Gluten Free</small></a>
-    <a class="kellner" href="https://kellnerandco.com/" target="_blank" rel="noopener">Kellner <span>&amp;</span> Co.</a>
-    <a class="fish" href="https://seabluefish.com/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 60 36"><path d="M3 29C19-2 40 9 55 23c-11 3-32 8-40-3C11 14 9 8 4 6m8 14c17-9 28-5 42 3" fill="none" stroke="currentColor" stroke-width="3.8"/><circle cx="44" cy="20" r="1.3"/></svg><span>Sea Blue<small>Fish</small></span></a>
+ <section id="work" class="space">
+   <div class="wrap section-title">
+    <div><p class="label">Portfolio</p><h2>Selected work<span>.</span></h2></div>
+    <a class="button outline" href="/work">All 29 projects <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
    </div>
-  </div>
+   <ol class="sites" aria-label="Featured projects">
+    <li><a href="https://shopthefifthc.com/" data-peek="fifthc" target="_blank" rel="noopener">
+     <figure class="stage"><img loading="lazy" decoding="async" src="/images/shots/fifthc.jpg" width="1000" height="625" alt=""><span>Preview <svg aria-hidden="true"><use href="#diagonal"/></svg></span></figure>
+     <div class="meta"><div><h3 class="nm">The Fifth C</h3><span class="tag">Jewelry catalog</span></div><svg aria-hidden="true"><use href="#diagonal"/></svg></div>
+     <p>Shoppers can browse the collection and try out ideas for a custom piece with the AI jewelry designer.</p></a></li>
+    <li><a href="https://preshburgglutenfree.com/" data-peek="preshburg" target="_blank" rel="noopener">
+     <figure class="stage"><img loading="lazy" decoding="async" src="/images/shots/preshburg.jpg" width="1000" height="625" alt=""><span>Preview <svg aria-hidden="true"><use href="#diagonal"/></svg></span></figure>
+     <div class="meta"><div><h3 class="nm">Preshburg Gluten Free</h3><span class="tag">Online store</span></div><svg aria-hidden="true"><use href="#diagonal"/></svg></div>
+     <p>Shoppers can choose their cakes and cookies, place an order, and pay online without calling the bakery.</p></a></li>
+    <li><a href="https://bleemin.com/" data-peek="bleemin" target="_blank" rel="noopener">
+     <figure class="stage"><img loading="lazy" decoding="async" src="/images/shots/bleemin.jpg" width="1000" height="625" alt=""><span>Preview <svg aria-hidden="true"><use href="#diagonal"/></svg></span></figure>
+     <div class="meta"><div><h3 class="nm">Bleemin</h3><span class="tag">Simcha florals</span></div><svg aria-hidden="true"><use href="#diagonal"/></svg></div>
+     <p>Families planning a simcha can browse centerpieces and candelabras and send a request.</p></a></li>
+    <li><a href="https://www.premierprintusa.com/" data-peek="premierprint" target="_blank" rel="noopener">
+     <figure class="stage"><img loading="lazy" decoding="async" src="/images/shots/premierprint.jpg" width="1000" height="625" alt=""><span>Preview <svg aria-hidden="true"><use href="#diagonal"/></svg></span></figure>
+     <div class="meta"><div><h3 class="nm">Premier Print USA</h3><span class="tag">Custom printing</span></div><svg aria-hidden="true"><use href="#diagonal"/></svg></div>
+     <p>Since the online quote form went live, the owner reports a few new printing inquiries every week.</p></a></li>
+    <li><a href="https://abctoysusa.com/" data-peek="abctoys" target="_blank" rel="noopener">
+     <figure class="stage"><img loading="lazy" decoding="async" src="/images/shots/abctoys.jpg" width="1000" height="625" alt=""><span>Preview <svg aria-hidden="true"><use href="#diagonal"/></svg></span></figure>
+     <div class="meta"><div><h3 class="nm">ABC Toys</h3><span class="tag">Toy store</span></div><svg aria-hidden="true"><use href="#diagonal"/></svg></div>
+     <p>Families in Monroe can order toys, gifts, and school supplies for delivery.</p></a></li>
+    <li><a href="https://kellnerandco.com/" data-peek="kellner" target="_blank" rel="noopener">
+     <figure class="stage"><img loading="lazy" decoding="async" src="/images/work/kellner.jpg" width="700" height="560" alt=""><span>Preview <svg aria-hidden="true"><use href="#diagonal"/></svg></span></figure>
+     <div class="meta"><div><h3 class="nm">Kellner &amp; Co.</h3><span class="tag">CPA firm</span></div><svg aria-hidden="true"><use href="#diagonal"/></svg></div>
+     <p>Business owners can find the accounting services they need and contact the firm from the same page.</p></a></li>
+    <li><a href="https://seabluefish.com/" data-peek="seabluefish" target="_blank" rel="noopener">
+     <figure class="stage"><img loading="lazy" decoding="async" src="/images/work/seabluefish.jpg" width="700" height="560" alt=""><span>Preview <svg aria-hidden="true"><use href="#diagonal"/></svg></span></figure>
+     <div class="meta"><div><h3 class="nm">Sea Blue Fish</h3><span class="tag">Fish store</span></div><svg aria-hidden="true"><use href="#diagonal"/></svg></div>
+     <p>Customers can order fresh kosher fish online and pay by card.</p></a></li>
+    <li><a href="https://junkoutli.com/" data-peek="junkoutli" target="_blank" rel="noopener">
+     <figure class="stage"><img loading="lazy" decoding="async" src="/images/shots/junkoutli.jpg" width="1000" height="625" alt=""><span>Preview <svg aria-hidden="true"><use href="#diagonal"/></svg></span></figure>
+     <div class="meta"><div><h3 class="nm">JunkOutLI</h3><span class="tag">Junk removal</span></div><svg aria-hidden="true"><use href="#diagonal"/></svg></div>
+     <p>Homeowners on Long Island can send photos for an estimate, in English or Spanish.</p></a></li>
+   </ol>
+   <div class="wrap rail" hidden>
+    <div class="track"><i></i></div>
+    <button class="circle prev" type="button" aria-label="Previous project"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <button class="circle next" type="button" aria-label="Next project"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+   </div>
  </section>
- <section id="work" class="wrap space">
-  <div class="section-title"><div><p class="label">Selected work</p><h2>Built for <span>real businesses.</span></h2></div>
-  <a class="button outline compact" href="/work"><svg aria-hidden="true"><use href="#grid"/></svg>View all 29 sites</a></div>
-  <ol class="sites">
-   <li class="site s-print">
-    <div class="stage" aria-hidden="true"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>premierprintusa.com</span></div><img loading="lazy" decoding="async" src="/images/shots/premierprint.jpg" width="1000" height="625" alt=""></div><span class="go">Visit website ↗</span></div>
-    <div class="meta"><span class="tag">Custom printing</span><h3><a href="https://www.premierprintusa.com/" target="_blank" rel="noopener">Premier Print USA<span class="vh"> (opens in a new tab)</span></a></h3><p>Since the online quote form went live, the owner reports a few new printing inquiries every week.</p></div>
-   </li>
-   <li class="site s-bakery">
-    <div class="stage" aria-hidden="true"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>preshburgglutenfree.com</span></div><img loading="lazy" decoding="async" src="/images/shots/preshburg.jpg" width="1000" height="625" alt=""></div><span class="go">Visit website ↗</span></div>
-    <div class="meta"><span class="tag">Online store</span><h3><a href="https://preshburgglutenfree.com/" target="_blank" rel="noopener">Preshburg Gluten Free<span class="vh"> (opens in a new tab)</span></a></h3><p>Shoppers can choose their cakes and cookies, place an order, and pay online without calling the bakery.</p></div>
-   </li>
-   <li class="site s-jewel">
-    <div class="stage" aria-hidden="true"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>shopthefifthc.com</span></div><img loading="lazy" decoding="async" src="/images/shots/fifthc.jpg" width="1000" height="625" alt=""></div><span class="go">Visit website ↗</span></div>
-    <div class="meta"><span class="tag">Jewelry catalog</span><h3><a href="https://shopthefifthc.com/" target="_blank" rel="noopener">The Fifth C<span class="vh"> (opens in a new tab)</span></a></h3><p>Shoppers can browse the collection and try out ideas for a custom piece with the AI jewelry designer.</p></div>
-   </li>
-   <li class="site s-cpa">
-    <div class="stage" aria-hidden="true"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>kellnerandco.com</span></div><img loading="lazy" decoding="async" src="/images/work/kellner.jpg" width="700" height="560" alt=""></div><span class="go">Visit website ↗</span></div>
-    <div class="meta"><span class="tag">CPA firm</span><h3><a href="https://kellnerandco.com/" target="_blank" rel="noopener">Kellner &amp; Co.<span class="vh"> (opens in a new tab)</span></a></h3><p>Business owners can find the accounting services they need and contact the firm from the same page.</p></div>
-   </li>
-   <li class="site s-toys">
-    <div class="stage" aria-hidden="true"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>abctoysusa.com</span></div><img loading="lazy" decoding="async" src="/images/shots/abctoys.jpg" width="1000" height="625" alt=""></div><span class="go">Visit website ↗</span></div>
-    <div class="meta"><span class="tag">Toy store</span><h3><a href="https://abctoysusa.com/" target="_blank" rel="noopener">ABC Toys<span class="vh"> (opens in a new tab)</span></a></h3><p>Families in Monroe can order toys, gifts, and school supplies for delivery.</p></div>
-   </li>
-   <li class="site s-flowers">
-    <div class="stage" aria-hidden="true"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>bleemin.com</span></div><img loading="lazy" decoding="async" src="/images/shots/bleemin.jpg" width="1000" height="625" alt=""></div><span class="go">Visit website ↗</span></div>
-    <div class="meta"><span class="tag">Simcha florals</span><h3><a href="https://bleemin.com/" target="_blank" rel="noopener">Bleemin<span class="vh"> (opens in a new tab)</span></a></h3><p>Families planning a simcha can browse centerpieces and candelabras and send a request.</p></div>
-   </li>
-   <li class="site s-junk">
-    <div class="stage" aria-hidden="true"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>junkoutli.com</span></div><img loading="lazy" decoding="async" src="/images/shots/junkoutli.jpg" width="1000" height="625" alt=""></div><span class="go">Visit website ↗</span></div>
-    <div class="meta"><span class="tag">Junk removal</span><h3><a href="https://junkoutli.com/" target="_blank" rel="noopener">JunkOutLI<span class="vh"> (opens in a new tab)</span></a></h3><p>Homeowners on Long Island can send photos for an estimate, in English or Spanish.</p></div>
-   </li>
-   <li class="site s-fish">
-    <div class="stage" aria-hidden="true"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>seabluefish.com</span></div><img loading="lazy" decoding="async" src="/images/work/seabluefish.jpg" width="700" height="560" alt=""></div><span class="go">Visit website ↗</span></div>
-    <div class="meta"><span class="tag">Fish store</span><h3><a href="https://seabluefish.com/" target="_blank" rel="noopener">Sea Blue Fish<span class="vh"> (opens in a new tab)</span></a></h3><p>Customers can order fresh kosher fish online and pay by card.</p></div>
-   </li>
-   <li class="site all-sites"><a href="/work">
-    <span class="mosaic" aria-hidden="true"><img loading="lazy" decoding="async" src="/images/strip/kiyor.jpg" width="640" height="400" alt=""><img loading="lazy" decoding="async" src="/images/strip/compass.jpg" width="640" height="400" alt=""><img loading="lazy" decoding="async" src="/images/strip/trademark.jpg" width="640" height="400" alt=""><img loading="lazy" decoding="async" src="/images/strip/sprout.jpg" width="640" height="400" alt=""></span>
-    <div class="meta"><span class="tag">21 more live sites</span><h3>See all 29 websites</h3><p>A travel agency, a care agency, a therapist, a vitamin store and more. Each one built for one business.</p><span class="all-go">Open the work page →</span></div>
-   </a></li>
-  </ol>
- </section>
- <figure class="review" id="reviews">
-   <div><span class="stars" aria-label="5 out of 5 stars" role="img"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></span></div>
-   <blockquote cite="/#reviews">“Even though I wasn’t sure exactly what I wanted, they patiently guided me and put together a beautiful website.”</blockquote>
-   <figcaption>Journeys ABA</figcaption>
- </figure>
- <span class="anchor" id="build"></span>
- <section id="pricing" class="prices">
-  <div class="wrap space">
-   <p class="label">Websites</p>
-   <h2>What do you <span>need?</span></h2>
-   <div class="options">
-    <article>
-     <svg aria-hidden="true"><use href="#browser"/></svg>
-     <h3>Business website</h3>
-     <p>For businesses that want more calls, bookings, or quote requests.</p>
+ <span class="anchor" id="build"></span><span class="anchor" id="pricing"></span>
+ <section id="services" class="space">
+  <div class="wrap split">
+   <div class="side"><p class="label">Services</p><h2>What I build<span>.</span></h2>
+   <canvas id="sculpture" width="640" height="440" aria-hidden="true"></canvas>
+   </div>
+   <div class="rows offer">
+    <details open><summary><span>01</span>Business website</summary><div><p>For businesses that want more calls, bookings, or quote requests.</p>
      <ul>
       <li>Custom design and logo</li><li>Click to call, WhatsApp, and inquiry forms</li><li>Update your own photos, prices, and text</li>
      </ul>
-     <a href="/order" class="button blue" data-quote="website">Start my website</a>
-    </article>
-    <article>
-     <svg aria-hidden="true"><use href="#bag"/></svg>
-     <h3>Online store</h3>
-     <p>For customers who want to shop and pay from their phone.</p>
+     <a href="/order" class="inline" data-quote="website">Start my website <svg aria-hidden="true"><use href="#diagonal"/></svg></a></div></details>
+    <details><summary><span>02</span>Online store</summary><div><p>For customers who want to shop and pay from their phone.</p>
      <ul><li>Product catalog and search</li><li>Cart and secure checkout</li><li>Manage products and orders yourself</li></ul>
-     <a class="button outline" href="/order" data-quote="store">Plan my store</a>
-    </article>
-    <article>
-     <svg aria-hidden="true"><use href="#layers"/></svg>
-     <h3>Custom web app</h3>
-     <p>For businesses coordinating staff, bookings, or customer accounts.</p>
+     <a class="inline" href="/order" data-quote="store">Plan my store <svg aria-hidden="true"><use href="#diagonal"/></svg></a></div></details>
+    <details><summary><span>03</span>Custom web app</summary><div><p>For businesses coordinating staff, bookings, or customer accounts.</p>
      <ul><li>Customer and staff logins</li><li>Dashboards built around your process</li><li>Price and timeline agreed in writing</li></ul>
-     <a class="button outline" href="/order" data-quote="app">Discuss my app</a>
-    </article>
+     <a class="inline" href="/order" data-quote="app">Discuss my app <svg aria-hidden="true"><use href="#diagonal"/></svg></a></div></details>
+    <details><summary><span>04</span>Move a WordPress or Wix site</summary><div><p>Keep the look your customers recognize while I rebuild the site for faster loading. Your domain and admin access stay in your name.</p><a class="inline" href="/website-transfers">See how a transfer works <svg aria-hidden="true"><use href="#diagonal"/></svg></a></div></details>
+    <details><summary><span>05</span>SEO and Google Ads</summary><div><p>I update business listings, work on the pages customers find through search, and manage Google Ads. You get a monthly report. The minimum term is three months.</p><button type="button" class="inline" data-quote="seo">Ask about monthly pricing <svg aria-hidden="true"><use href="#diagonal"/></svg></button></div></details>
+    <details><summary><span>06</span>Business phone line</summary><div><p>Use a separate business number that rings on your cell. Get a searchable call history and a written summary by email.</p><button type="button" class="inline" data-quote="phone">Ask about a business line <svg aria-hidden="true"><use href="#diagonal"/></svg></button></div></details>
+    <details><summary><span>07</span>AI chat for your site or WhatsApp</summary><div><p>Answer routine questions in English or Yiddish using information you provide. When a customer wants to speak with you, the assistant takes their contact details.</p><button type="button" class="inline" data-quote="assistant">Ask about an AI assistant <svg aria-hidden="true"><use href="#diagonal"/></svg></button></div></details>
    </div>
   </div>
  </section>
+<figure class="review" id="reviews">
+   <div class="rating"><span class="stars" aria-label="5 out of 5 stars" role="img"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></span><span><b id="hrAvg">5.0</b> from <span id="hrN">21</span> client reviews</span></div>
+   <blockquote cite="/#reviews">“Even though I wasn’t sure exactly what I wanted, they patiently guided me and put together a beautiful website.”</blockquote>
+   <figcaption>Journeys ABA</figcaption>
+ </figure>
  <section id="slideshows" aria-labelledby="slides-title">
   <div class="wrap slide-layout">
    <div class="slide-copy">
-    <p class="label"><svg aria-hidden="true"><use href="#notes"/></svg> Custom slideshows</p>
+    <p class="label">Custom slideshows</p>
     <h2 id="slides-title">Your song,<br><em>brought to life.</em></h2>
     <p class="slide-intro">For a school production, a simcha, or a dinner, I match each line of your song to a heimish illustration. Add lyrics in English, Yiddish, or Hebrew and pesukim in moving gold letters.</p>
     <div class="actions">
-     <a class="button blue" href="/slideshows">Explore slideshows</a>
+     <a class="button white" href="/slideshows">Explore slideshows <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
      <a class="button outline" href="/order?want=slideshow" data-quote="slideshow">Get a quote</a>
     </div>
    </div>
@@ -215,36 +210,22 @@
    </button>
   </div>
  </section>
- <section id="services" class="wrap space extras split">
-  <div class="side">
-   <p class="label">More services</p>
-   <h2>Already have <span>a site?</span></h2>
-   <p>I can move it, help people find it on Google, or make it easier to follow up with customers.</p>
-   <a href="https://wa.me/18455870531?text=Hi%2C%20could%20we%20talk%20about%20my%20current%20website%3F" class="inline" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Talk to me on WhatsApp</a>
-  </div>
-  <div class="svc">
-   <article class="c1"><span class="ic"><svg aria-hidden="true"><use href="#move"/></svg></span><h3>Move a WordPress or Wix site</h3><p>Keep the look your customers recognize while I rebuild the site for faster loading. Your domain and admin access stay in your name.</p><a class="inline" href="/website-transfers">See how a transfer works</a></article>
-   <article class="c2"><span class="ic"><svg aria-hidden="true"><use href="#seo"/></svg></span><h3>SEO and Google Ads</h3><p>I update business listings, work on the pages customers find through search, and manage Google Ads. You get a monthly report. The minimum term is three months.</p><button type="button" class="inline" data-quote="seo">Ask about monthly pricing</button></article>
-   <article class="c3"><span class="ic"><svg aria-hidden="true"><use href="#phone"/></svg></span><h3>Business phone line</h3><p>Use a separate business number that rings on your cell. Get a searchable call history and a written summary by email.</p><button type="button" class="inline" data-quote="phone">Ask about a business line</button></article>
-   <article class="c4"><span class="ic"><svg aria-hidden="true"><use href="#bubble"/></svg></span><h3>AI chat for your site or WhatsApp</h3><p>Answer routine questions in English or Yiddish using information you provide. When a customer wants to speak with you, the assistant takes their contact details.</p><button type="button" class="inline" data-quote="assistant">Ask about an AI assistant</button></article>
-  </div>
- </section>
- <section id="about" class="owner wrap">
-  <div class="bio">
-   <p class="label">Meet your developer</p>
-   <h2>Hi, I’m your developer.</h2>
-   <p class="opening">When you call, you’re speaking to the person who’ll design and build your site.</p>
-   <p>I’m based in Brooklyn and work with businesses in Monsey, Lakewood, and beyond. We can talk in English or Yiddish. We’ll start with what you want customers to do when they land on your site.</p>
-   <p>Send me your current website, a flyer, or even a voice note about your business. I’ll tell you what I’d build, how long it’ll take, and what it’ll cost.</p>
-   <div class="actions"><a class="button white" href="tel:+18455766607"><svg aria-hidden="true"><use href="#phone"/></svg>(845) 576-6607</a><a href="/about" class="about-link">More about me</a></div>
-  </div>
+  <section id="about" class="space wrap split">
+   <div class="side"><p class="label">About BH</p><h2>One developer,<br>start to finish<span>.</span></h2></div>
+   <div class="bio">
+    <p>When you get in touch, you’re talking to the person who’ll design and build your site.</p>
+    <p>I’m based in Brooklyn and work with businesses in Monsey, Lakewood, and beyond. We can work in English or Yiddish.</p>
+    <p>Send me your current website, a flyer, or even a voice note about your business. I’ll tell you what I’d build, how long it’ll take, and what it’ll cost.</p>
+    <div class="actions"><a class="inline" href="/about">More about me <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+     <a class="inline" href="tel:+18455766607">(845) 576-6607</a></div>
+   </div>
  </section>
  <span class="anchor" id="questions"></span>
  <section id="faq" class="wrap space split">
-  <div class="side"><p class="label">FAQ</p><h2>Before you <span>start.</span></h2><p>Have a question about your business?</p>
+  <div class="side"><p class="label">FAQ</p><h2>Before you start<span>.</span></h2><p>Have a question about your business?</p>
   <a class="inline" href="mailto:info@bhwebs.com"><svg aria-hidden="true"><use href="#mail"/></svg>info@bhwebs.com</a></div>
   <div class="rows">
-    <details open><summary>What do you need from me?</summary><div><p>Start with your business name, what you offer, and how customers should reach you. Send any photos or wording you already have. If you need a logo, I’ll make one for you.</p></div></details>
+    <details><summary>What do you need from me?</summary><div><p>Start with your business name, what you offer, and how customers should reach you. Send any photos or wording you already have. If you need a logo, I’ll make one for you.</p></div></details>
     <details><summary>How soon can we launch?</summary><div><p>Most business websites go live within days. Stores and custom apps usually take longer. I’ll confirm the timing in writing before we begin.</p></div></details>
     <details><summary>When do I pay?</summary><div><p>I’ll give you a written price up front, including any recurring costs. You get to review your site’s design before paying the balance.</p></div></details>
     <details><summary>Can I sell just one or two products?</summary><div><p>Yes. I can often include one or two products on a business website. A full store makes sense when you need a larger catalog, search, and a shopping cart.</p></div></details>
@@ -255,16 +236,16 @@
  </section>
  <section class="contact" id="contact">
   <div class="wrap">
-   <h2>What should your <span>website do?</span></h2>
+   <h2>Let’s build<span>.</span></h2>
    <p>Tell me about your business. I’ll reply with a recommendation, a price, and a timeline in writing.</p>
-   <div class="actions"><a class="button blue" href="/order" data-quote>Get a quote</a><a class="button outline" href="https://wa.me/18455870531?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20website." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp me</a></div>
+   <div class="actions"><a class="button white" href="/order" data-quote>Start a project <svg aria-hidden="true"><use href="#diagonal"/></svg></a><a class="button outline" href="https://wa.me/18455870531?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20website." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp me</a></div>
   </div>
  </section>
 </main>
 <footer>
  <div class="wrap">
   <div class="foot-top">
-    <div><a class="brand" href="#home" aria-label="BH Web Solutions home"><img width="77" height="46" src="/hp/assets/bh.svg" alt="BH"><span>Web Solutions</span></a><p>Brooklyn, NY</p><p>English &amp; Yiddish</p></div>
+    <div><a class="brand" href="#home" aria-label="BH Web Solutions home"><img width="77" height="46" src="/hp/assets/bh.svg" alt="BH"><span>Web<br>Solutions</span></a><p>Brooklyn, NY</p><p>English &amp; Yiddish</p></div>
     <div><h3>Explore</h3><a href="/work">All client work</a><a href="/about">About</a><a href="/guides/">Guides</a><a href="/web-design/">Areas served</a></div>
     <div><h3>Projects</h3><a href="/order">Project form</a><a href="/website-transfers">Website transfers</a><a href="/slideshows">Slideshows</a><a href="https://goldchoicetech.com/">Business software</a></div>
     <div><h3>Clients</h3><a href="/support">Client support</a><a href="https://reviews.bhwebs.com/r">Leave a review</a><a href="/privacy">Privacy policy</a></div>
@@ -334,6 +315,7 @@
   <p class="player-error" role="status" hidden>The sample couldn’t play. Please close it and try again.</p>
   </div>
 </dialog>
+<script defer src="/js/peek.js?v=20261123"></script>
 <script defer src="/js/helper.js?v=20261214a"></script>
 </body>
 </html>

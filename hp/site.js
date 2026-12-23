@@ -1,4 +1,4 @@
-/* Home page script (his Dec 13 2026 design). Written in old-style JavaScript (ES5) on purpose,
+/* Home page script and quote flow. Written in old-style JavaScript (ES5) on purpose,
    so the menu and the quote buttons also work on older iPads and filtered phones. */
 (function(d,w){
 'use strict';
@@ -100,4 +100,70 @@ try{
   };
   x.send();
 }catch(e){}
+})(document,window);
+
+/* Independent of the immersive stage. Keep project browsing and navigation on old devices. */
+(function(d,w){
+  'use strict';
+  var root=d.documentElement, hero=d.querySelector('.hero'), list=d.querySelector('.sites'), rail=d.querySelector('.rail');
+  var buttons=rail.querySelectorAll('button'),bar=rail.querySelector('i'), sections=d.querySelectorAll('#work,#services,#about');
+  var links=d.querySelectorAll('#nav a'),queued=false;
+  function paint(){
+    queued=false;
+    var scrolled=w.pageYOffset>60, bottom=hero.getBoundingClientRect().bottom;
+    d.body.classList.toggle('past',scrolled);
+    // Avoid covering the scene arrows while they are still in view.
+    var ask=d.querySelector('.hlp-btn');
+    if(ask)ask.style.visibility=bottom>w.innerHeight-100?'hidden':'';
+    for(var i=0;i<sections.length;i++){
+      var box=sections[i].getBoundingClientRect();
+      links[i===2?3:i].classList.toggle('active',box.top<=100&&box.bottom>100);
+    }
+    var max=list.scrollWidth-list.clientWidth;
+    var f=Math.min(1,list.clientWidth/list.scrollWidth);
+    bar.style.width=f*100+'%';
+    bar.style.transform='translateX('+list.scrollLeft/list.clientWidth*100+'%)';
+    buttons[0].disabled=list.scrollLeft<=1;
+    buttons[1].disabled=list.scrollLeft>=max-1;
+  }
+  function request(){if(!queued){queued=true;w.requestAnimationFrame(paint);}}
+  function step(dir){
+    var x=list.scrollLeft+dir*(list.children[1].offsetLeft-list.children[0].offsetLeft);
+    if(list.scrollTo&&'scrollBehavior' in root.style) list.scrollTo({left:x,behavior:root.classList.contains('paused')?'auto':'smooth'});
+    else list.scrollLeft=x;
+  }
+  buttons[0].onclick=function(){step(-1);};
+  buttons[1].onclick=function(){step(1);};
+  rail.hidden=false;
+  list.addEventListener('scroll',request,{passive:true});
+  w.addEventListener('scroll',request,{passive:true});
+  w.addEventListener('resize',request);
+  w.addEventListener('load',request);
+  paint();
+  var items=d.querySelectorAll('.offer details');
+  function toggle(){
+    if(this.open)for(var j=0;j<items.length;j++)if(items[j]!==this)items[j].open=false;
+  }
+  for(var i=0;i<items.length;i++)items[i].addEventListener('toggle',toggle);
+  if('IntersectionObserver' in w){
+    var reveal=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){entry.target.classList.add('seen');reveal.unobserve(entry.target);}
+      });
+    },{threshold:.08});
+    var toShow=d.querySelectorAll('.section-title,.sites,.review blockquote,.slide-copy,.bio,.side,.contact h2');
+    for(var n=0;n<toShow.length;n++)reveal.observe(toShow[n]);
+  }
+  list.addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse'||root.classList.contains('paused'))return;
+    var fig=e.target.closest('.stage');
+    if(!fig)return;
+    var b=fig.getBoundingClientRect();
+    fig.style.setProperty('--rx',(0.5-(e.clientY-b.top)/b.height)*5+'deg');
+    fig.style.setProperty('--ry',((e.clientX-b.left)/b.width-0.5)*6+'deg');
+  });
+  list.addEventListener('pointerout',function(e){
+    var fig=e.target.closest('.stage');
+    if(fig&&!fig.contains(e.relatedTarget))fig.removeAttribute('style');
+  });
 })(document,window);

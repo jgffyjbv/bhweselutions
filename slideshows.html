@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0b1a2f">
+  <meta name="theme-color" content="#090e17">
   <title>Custom Jewish Slideshows for Schools &amp; Simchas | BH Web Solutions</title>
   <meta name="description" content="Turn your song into a slideshow with warm, heimish artwork, lyrics in English, Yiddish or Hebrew, and pesukim in gold. Watch a sample and request a written quote.">
   <link rel="canonical" href="https://bhwebs.com/slideshows">
@@ -12,6 +12,10 @@
   <meta property="og:description" content="A slideshow for your school, simcha or organization, with heimish artwork and lyrics in English, Yiddish or Hebrew. Watch a sample.">
   <meta property="og:url" content="https://bhwebs.com/slideshows">
   <meta property="og:image" content="https://bhwebs.com/ss/assets/og.jpg">
+<meta property="og:image:secure_url" content="https://bhwebs.com/ss/assets/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Two brothers overlooking Jerusalem at sunset.">
+<meta name="twitter:image" content="https://bhwebs.com/ss/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="BH Web Solutions">
@@ -22,13 +26,13 @@
   <link rel="preload" as="image" href="/ss/assets/brothers.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff" href="/ss/assets/display.woff" crossorigin>
   <link rel="preload" as="font" type="font/woff" href="/ss/assets/italic.woff" crossorigin>
-  <link rel="stylesheet" href="/ss/style.css?v=20261213b">
-  <script src="/ss/script.js?v=20261214a" defer></script>
+  <link rel="stylesheet" href="/ss/style.css?v=20261222c">
+  <script src="/ss/script.js?v=20261222c" defer></script>
   <script src="/ss/player.js?v=20261213a" defer></script>
-  <!-- /slideshows = HIS design (zip "BH-Slideshows", Dec 13 2026: "use this one of the slideshow page"). Files in /ss/.
+  <!-- Standalone page. Assets and the shared sample player live in /ss/.
        ⚠ Never say on this page how the pictures are made (that client's rule). -->
   <script>/* older iPads / phones: no <dialog> or an old script engine → hide the sample buttons; the quote links work as plain links */(function(d){var e=d.documentElement,ok=typeof window.HTMLDialogElement==='function'&&!!e.replaceChildren&&!!String.prototype.padStart;if(!ok)e.className+=' old';})(document);</script>
-  <style>/* no phone bar on this page, so the helper button sits low */@media (max-width:760px){html .hlp-btn{bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom))}}dialog:not([open]){display:none}.old [data-play].pill,.old .play-disc,.old .scene i{display:none}</style>
+  <style>/* no phone bar on this page, so the helper button sits low */@media (max-width:760px){html .hlp-btn{bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom))}}dialog:not([open]){display:none}.old .watch,.old .play-disc,.old .scene i,.old .frames{display:none}</style>
   <!-- Google Analytics (property bhwebs.com) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJQ1YQ86ZX"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PJQ1YQ86ZX');</script>
@@ -59,52 +63,66 @@
   <symbol id="type" viewBox="0 0 32 32"><path d="M4 11V6h18v5M13 7v19M8 26h10m3-10v-2h8v2m-4-1v11m-3 0h6"/></symbol>
   <symbol id="screens" viewBox="0 0 32 32"><path d="M16 23H5q-2 0-2-2V7q0-2 2-2h21q2 0 2 2v3M13 23v4M8 27h9"/><rect x="20" y="13" width="10" height="15" rx="2"/><path d="M24 25h2"/></symbol>
   <symbol id="wave" viewBox="0 0 60 28"><path d="M1 13v2m5-6v10m5-14v18m5-14v10m5-7v4m5-9v14m5-19v24m5-20v16m5-13v10m5-13v16m5-12v8m5-5v2" stroke-width="1.8"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></symbol>
 </svg>
 <main id="main">
   <section class="hero" id="top">
     <div class="painting">
-      <img class="hero-art" src="/ss/assets/brothers.webp" width="1881" height="836" fetchpriority="high" alt="Two brothers sit together on a stone wall overlooking Jerusalem at sunset.">
+      <img class="hero-art current" src="/ss/assets/brothers.webp" width="1881" height="836" fetchpriority="high" alt="Two brothers sit together on a stone wall overlooking Jerusalem at sunset.">
+      <canvas class="embers" aria-hidden="true"></canvas>
     </div>
     <header class="topbar wrap">
-      <a href="https://bhwebs.com/" class="brand"><img src="/ss/assets/mark.svg" width="52" height="44" alt="">BH Web Solutions</a>
+      <a href="/" class="brand" aria-label="BH Web Solutions home"><img src="/hp/assets/bh.svg" width="77" height="46" alt="BH">Web<br>Solutions</a>
       <nav id="navigation" aria-label="Page sections">
         <a href="#occasions">Occasions</a><a href="#included">What’s included</a><a href="#process">How it works</a><a href="#faq">FAQ</a>
+        <a class="menu-phone" href="tel:+18455766607">(845) 576-6607</a>
       </nav>
-      <a href="tel:+18455766607" class="telephone" aria-label="Call (845) 576-6607"><svg aria-hidden="true"><use href="#phone"/></svg><span>(845) 576-6607</span></a>
-      <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navigation"><span></span><span></span><span></span></button>
+      <a href="#contact" class="pill outlined" data-inquiry aria-haspopup="dialog">Get a quote <svg aria-hidden="true"><use href="#go"/></svg></a>
+      <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
     </header>
     <div class="headline wrap">
       <p class="eyebrow"><svg aria-hidden="true"><use href="#wave"/></svg>Custom Jewish slideshows</p>
       <h1>Your song,<br><em>brought to life.</em></h1>
       <p class="lead">A slideshow for your school, simcha, or organization, with heimish artwork and lyrics in English, Yiddish, or Hebrew.</p>
-      <div class="actions">
-        <button class="pill gold" data-play aria-haspopup="dialog"><svg aria-hidden="true"><use href="#play"/></svg>Watch a sample</button>
-        <a href="#contact" data-inquiry aria-haspopup="dialog" class="pill outlined">Get a quote</a>
+      <button class="watch" data-play aria-haspopup="dialog" aria-label="Watch the Hinei Ma Tov sample, 55 seconds">
+        <span class="reel"><svg aria-hidden="true"><use href="#play"/></svg></span>
+        <span>Watch a sample<small>Hinei Ma Tov &nbsp;·&nbsp; 0:55</small></span>
+      </button>
+    </div>
+    <div class="hero-foot wrap">
+      <a href="#occasions" class="explore"><svg aria-hidden="true"><use href="#down"/></svg>Scroll to explore</a>
+      <div class="frames" role="group" aria-label="Preview scenes from Hinei Ma Tov" hidden>
+        <button aria-label="Sunrise over Jerusalem" aria-pressed="false" data-frame="dawn"><img width="1088" height="612" src="/ss/assets/show/dawn.webp" alt="" fetchpriority="low"></button>
+        <button aria-label="Two brothers walk together" aria-pressed="false" data-frame="walk"><img width="1254" height="623" src="/ss/assets/walk.webp" alt="" fetchpriority="low"></button>
+        <button aria-label="Two brothers sit together at sunset" aria-pressed="true" data-frame="brothers"><img width="1881" height="836" src="/ss/assets/brothers.webp" alt=""></button>
+        <button aria-label="The first star comes out" aria-pressed="false" data-frame="star"><img width="1254" height="623" src="/ss/assets/star.webp" alt="" fetchpriority="low"></button>
+        <button aria-label="Night falls over Jerusalem" aria-pressed="false" data-frame="night"><img width="1088" height="612" src="/ss/assets/show/night.webp" alt="" fetchpriority="low"></button>
       </div>
     </div>
-    <div class="score" aria-hidden="true"><img src="/ss/assets/music.svg" alt=""></div>
+  </section>
+  <section class="occasions wrap" id="occasions">
     <div class="verse">
       <p class="hebrew" lang="he" dir="rtl">הִנֵּה מַה טּוֹב וּמַה נָּעִים שֶׁבֶת אַחִים גַּם יָחַד</p>
       <p class="meaning">How good and how pleasant it is when brothers sit together.</p>
     </div>
-  </section>
-  <section class="occasions wrap" id="occasions">
-    <h2 class="flanked"><span>Made for <em>your occasion</em></span></h2>
+    <p class="eyebrow">Occasions</p>
+    <h2>Made for <em>your occasion</em></h2>
     <div class="gallery">
       <button class="scene" data-scene="school" aria-haspopup="dialog">
-        <img src="/ss/assets/school.webp" alt="" width="832" height="466">
+        <img loading="lazy" src="/ss/assets/school.webp" alt="" width="832" height="466">
         <span>Schools</span><i><svg aria-hidden="true"><use href="#plus"/></svg></i>
       </button>
       <button class="scene" data-scene="simcha" aria-haspopup="dialog">
-        <img src="/ss/assets/simcha.webp" alt="" width="832" height="466">
+        <img loading="lazy" src="/ss/assets/simcha.webp" alt="" width="832" height="466">
         <span>Simchas</span><i><svg aria-hidden="true"><use href="#plus"/></svg></i>
       </button>
       <button class="scene" data-scene="dinner" aria-haspopup="dialog">
-        <img src="/ss/assets/dinner.webp" alt="" width="832" height="467">
+        <img loading="lazy" src="/ss/assets/dinner.webp" alt="" width="832" height="467">
         <span>Organizations</span><i><svg aria-hidden="true"><use href="#plus"/></svg></i>
       </button>
       <button class="scene" data-scene="tribute" aria-haspopup="dialog">
-        <img src="/ss/assets/tribute.webp" alt="" width="832" height="467">
+        <img loading="lazy" src="/ss/assets/tribute.webp" alt="" width="832" height="467">
         <span>Family tributes</span><i><svg aria-hidden="true"><use href="#plus"/></svg></i>
       </button>
     </div>
@@ -135,8 +153,16 @@
   </section>
   <section id="process" class="process">
     <div class="wrap">
-      <p class="eyebrow">How it works</p>
-      <h2>From your song to <em>the big screen</em></h2>
+      <div class="process-story">
+        <p class="eyebrow">How it works</p>
+        <h2>From your song to <em>the big screen</em></h2>
+        <div class="storyboard" aria-hidden="true">
+          <img loading="lazy" src="/ss/assets/show/door.webp" class="current" width="1088" height="612" alt="">
+          <img loading="lazy" src="/ss/assets/show/learning.webp" width="1088" height="612" alt="">
+          <img loading="lazy" src="/ss/assets/show/market.webp" width="1088" height="612" alt="">
+          <img loading="lazy" src="/ss/assets/show/dance.webp" width="1088" height="612" alt="">
+        </div>
+      </div>
       <ol>
         <li><h3>Send your song</h3><p>Share your recording, the words you want on screen, and your event date. I’ll send a price and timeline in writing before we begin.</p></li>
         <li><h3>Review the plan</h3><p>I’ll send a numbered list that pairs each line of the song with the words and picture you’ll see.</p></li>
@@ -167,7 +193,7 @@
       <h2>Tell me about <em>your song.</em></h2>
       <p>Send me your song and event date. I’ll let you know the price and when your slideshow will be ready.</p>
       <div class="actions">
-        <a href="https://bhwebs.com/order?want=slideshow" class="pill gold" data-inquiry>Get a quote</a>
+        <a href="/order?want=slideshow" class="pill gold" data-inquiry>Get a quote</a>
         <a href="https://wa.me/18455870531?text=Hi%2C%20I%27m%20interested%20in%20a%20slideshow." class="pill outlined" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp me</a>
       </div>
       <div class="direct"><a href="tel:+18455766607">(845) 576-6607</a><a href="mailto:info@bhwebs.com">info@bhwebs.com</a></div>
@@ -178,20 +204,20 @@
   <div class="wrap">
     <div class="columns">
       <div>
-        <a href="https://bhwebs.com/" class="brand"><img loading="lazy" src="/ss/assets/mark.svg" width="52" height="44" alt="">BH Web Solutions</a>
+        <a href="/" class="brand" aria-label="BH Web Solutions home"><img src="/hp/assets/bh.svg" width="77" height="46" alt="BH">Web<br>Solutions</a>
         <p>Brooklyn, NY</p>
-        <a class="website" href="https://bhwebs.com/">Need a website too? <u>See what I build</u></a>
+        <a class="website" href="/">Need a website too? <u>See what I build</u></a>
       </div>
       <div><h3>Explore</h3>
-        <a href="https://bhwebs.com/work">Work</a><a href="https://bhwebs.com/#build">What I build</a><a href="https://bhwebs.com/about">About</a><a href="https://bhwebs.com/guides/">Guides</a><a href="https://bhwebs.com/website-transfers">Website transfers</a><a href="#top">Slideshows</a>
+        <a href="/work">Work</a><a href="/#build">What I build</a><a href="/about">About</a><a href="/guides/">Guides</a><a href="/website-transfers">Website transfers</a><a href="#top">Slideshows</a>
       </div>
-      <div><h3>Clients</h3><a href="https://bhwebs.com/support">Client support</a><a href="https://bhwebs.com/order">Start my website</a><a href="https://bhwebs.com/review">Leave a review</a><a href="https://bhwebs.com/privacy">Privacy</a></div>
+      <div><h3>Clients</h3><a href="/support">Client support</a><a href="/order">Start my website</a><a href="/review">Leave a review</a><a href="/privacy">Privacy</a></div>
       <div><h3>Contact</h3><a href="tel:+18455766607">(845) 576-6607</a><a href="sms:+18455766607">Text me</a><a href="https://wa.me/18455870531" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@bhwebs.com">info@bhwebs.com</a></div>
     </div>
     <details class="areas">
       <summary>Areas we serve</summary>
       <div>
-        <a href="https://bhwebs.com/web-design/rockland-county-ny">Rockland County</a><a href="https://bhwebs.com/web-design/orange-county-ny">Orange County</a><a href="https://bhwebs.com/web-design/sullivan-county-ny">Sullivan County</a><a href="https://bhwebs.com/web-design/brooklyn-ny">Brooklyn</a><a href="https://bhwebs.com/web-design/queens-ny">Queens</a><a href="https://bhwebs.com/web-design/long-island-ny">Long Island and the Five Towns</a><a href="https://bhwebs.com/web-design/westchester-ny">Westchester County</a><a href="https://bhwebs.com/web-design/staten-island-ny">Staten Island</a><a href="https://bhwebs.com/web-design/new-jersey">New Jersey</a><a href="https://bhwebs.com/web-design/ohio">Ohio</a><a href="https://bhwebs.com/web-design/baltimore-md">Baltimore</a><a href="https://bhwebs.com/web-design/chicago-il">Chicago</a><a href="https://bhwebs.com/web-design/south-florida">Miami and South Florida</a><a href="https://bhwebs.com/web-design/los-angeles-ca">Los Angeles</a><a href="https://bhwebs.com/web-design/">All areas</a>
+        <a href="/web-design/rockland-county-ny">Rockland County</a><a href="/web-design/orange-county-ny">Orange County</a><a href="/web-design/sullivan-county-ny">Sullivan County</a><a href="/web-design/brooklyn-ny">Brooklyn</a><a href="/web-design/queens-ny">Queens</a><a href="/web-design/long-island-ny">Long Island and the Five Towns</a><a href="/web-design/westchester-ny">Westchester County</a><a href="/web-design/staten-island-ny">Staten Island</a><a href="/web-design/new-jersey">New Jersey</a><a href="/web-design/ohio">Ohio</a><a href="/web-design/baltimore-md">Baltimore</a><a href="/web-design/chicago-il">Chicago</a><a href="/web-design/south-florida">Miami and South Florida</a><a href="/web-design/los-angeles-ca">Los Angeles</a><a href="/web-design/">All areas</a>
       </div>
     </details>
     <div class="legal">© 2026 Gold Choice Tech LLC. BH Web Solutions is part of <a href="https://goldchoicetech.com/">Gold Choice Tech LLC</a>.</div>
