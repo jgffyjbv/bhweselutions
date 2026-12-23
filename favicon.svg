@@ -1,19 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 86">
   <defs>
-    <linearGradient id="bhg" gradientUnits="userSpaceOnUse" x1="18" y1="24" x2="110" y2="88">
-      <stop offset="0" stop-color="#2b4eff"/>
-      <stop offset=".42" stop-color="#7c3aed"/>
-      <stop offset=".72" stop-color="#ff5c39"/>
-      <stop offset="1" stop-color="#ffc53d"/>
+    <linearGradient id="sea" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#040b17"/>
+      <stop offset=".58" stop-color="#0a1e32"/>
+      <stop offset="1" stop-color="#185076"/>
     </linearGradient>
   </defs>
-  <g fill="none" stroke="url(#bhg)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M22 18 V88"/>
-    <path d="M22 18 H40 a17 17 0 0 1 0 34 H22"/>
-    <path d="M22 52 H44 a18 18 0 0 1 0 36 H22"/>
-    <path d="M74 18 V88"/>
-    <path d="M106 18 V88"/>
-    <path d="M74 53 H106"/>
+  <rect width="86" height="86" rx="19" fill="url(#sea)"/>
+  <g transform="translate(3 20)">
+    <g fill="#fff" transform="translate(8 2) skewX(-11)">
+    <path fill-rule="evenodd" d="M1 0h19c10 0 14 5 14 11 0 5-2 8-7 9 5 .8 8 4 8 10 0 8-6 12-16 12H1V23.5h11V33h6.9c3.3 0 5.2-1.6 5.2-4.3 0-2.6-2-4-5.4-4H14v-8h4.1c3.2 0 5.1-1.5 5.1-4 0-2.4-1.9-3.8-5-3.8H12V18H1Z"/>
+    <path d="M37 0h11v16h12V0h11v42H60V26H48v16H37z"/>
+    <path d="M-1 18h21v6H-1z"/></g>
   </g>
-  <path d="M20 106 Q 50 96 78 103 T 108 100" fill="none" stroke="#6cb33f" stroke-width="10" stroke-linecap="round"/>
 </svg>
