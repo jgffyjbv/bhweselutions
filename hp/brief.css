@@ -1,0 +1,159 @@
+/* The long project form uses the same artwork, icons and controls as the dialog. */
+.project-order #main{padding:clamp(24px,4.5vh,68px) 4vw clamp(52px,7vw,120px);background:radial-gradient(ellipse 95% 680px at 42% 3%,#3499e020,transparent),var(--bg)}
+.project-order #main [hidden]{display:none!important}
+body.project-order{padding-bottom:0}
+.project-order .mbar,.project-order .wa{display:none}
+.project-order .inner-top .hlp-btn{position:static;width:auto;height:46px;gap:9px;padding:0 19px;white-space:nowrap;font:400 15px/1 DM,sans-serif;background:var(--lagoon);color:#051c29;border:0;box-shadow:none}
+html .project-order .inner-top .hlp-btn svg{color:#051c29;width:19px;height:19px}
+.project-order .inner-top .hlp-btn span{display:block}
+.project-order .inner-top .hlp-btn:hover{box-shadow:0 0 20px #73f7f445}
+@media(max-width:580px){
+ .project-order .inner-top .hlp-btn{font-size:13px;gap:6px;height:42px;padding:0 13px}
+}
+@media(max-width:398px){
+ html .project-order .inner-top .hlp-btn svg{display:none}
+}
+.brief-frame,.brief-more{margin:0 auto;max-width:1190px}
+.brief-frame{
+ display:grid;grid-template-columns:38% minmax(0,1fr);color-scheme:dark;isolation:isolate;
+ color:var(--frost);border:1px solid #bde7ff35;border-radius:28px;overflow:hidden;
+ background:radial-gradient(ellipse at 70% 0,#122f49aa,transparent 74%),#07111f;
+ box-shadow:0 20px 90px #02061526
+}
+.brief-frame .project-art{justify-content:flex-end;padding:clamp(30px,4vw,65px);min-height:min(690px,72vh)}
+.brief-frame .project-heading h1{font-size:clamp(62px,7vw,96px)}
+.brief-frame .project-sea{background-position:48% 22%}
+.brief-panel{padding:clamp(28px,4.4vh,60px) clamp(26px,3.9vw,60px);align-self:center;min-width:0}
+#orderForm{margin:0;font:400 16px/1.4 DM,Arial,sans-serif;--ink:var(--frost);--ink2:var(--mist);--req:#a0fdf0;--err-ink:#ffb4ab;--line:var(--glass)}
+.brief-steps{display:flex;gap:14px;margin:0 0 clamp(23px,3.5vh,44px);scroll-margin-top:24px}
+.brief-steps button{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:4px 0 15px;border:0;background:none;cursor:pointer;border-bottom:2px solid var(--glass);font:400 16px/1.32 DM,Arial,sans-serif;letter-spacing:-.02em;color:#aec3d7;text-align:left;transition:color .3s,border-color .3s}
+.brief-steps button span{font:400 13px/1.2 Chakra,DM,sans-serif;letter-spacing:.05em}
+.brief-steps [aria-current],.brief-steps button:hover{color:var(--seafoam);border-color:var(--seafoam)}
+.brief-steps .completed:not(:hover){border-color:#91ebdf77;color:#d7e6f4}
+#orderForm fieldset{min-width:0;border:0;padding:0;margin:0}
+#orderForm .qhead{margin:0 0 20px}
+#orderForm .qhead h2,.brief-panel #success h2{font:400 clamp(32px,3.1vw,46px)/1.08 DM,Arial,sans-serif;letter-spacing:-.054em;color:#fff;margin:0;outline:0}
+#orderForm .qhead p{margin:9px 0 0;color:var(--mist);font-size:16px;line-height:1.4}
+#orderForm [aria-labelledby=q3],#orderForm [aria-labelledby=q4]{margin-top:24px}
+#orderForm [aria-labelledby=q3] .qhead,#orderForm [aria-labelledby=q4] .qhead{margin-bottom:14px}
+#orderForm #q3,#orderForm #q4{font-size:24px;letter-spacing:-.036em}
+#orderForm #q3+p,#orderForm #q4+p{font-size:14px;margin-top:6px}
+#orderForm .chips{list-style:none;padding:0;margin:0}
+#orderForm .chips li{margin:0;min-width:0}
+#orderForm .s1 .chips li:last-child{grid-column:1/-1}
+#orderForm .chip{height:100%;width:100%}
+#orderForm .chip input:focus:not(:focus-visible)+span{outline:none}
+#orderForm .fgroup{margin-bottom:0}
+#orderForm .row2{margin-top:17px;gap:15px}
+#orderForm .row2>*+*{margin-left:0}
+#orderForm label{font:400 16px/1.38 DM,Arial,sans-serif;color:var(--frost);text-transform:none;letter-spacing:-.012em}
+#orderForm .hint{display:inline;color:var(--mist);font-size:14px;letter-spacing:0}
+#orderForm .rq{color:var(--seafoam)}
+#orderForm .reveal{margin-top:20px}
+#orderForm.js .reveal:not(.show){display:none}
+#orderForm .fgroup textarea{height:104px;min-height:87px}
+.brief-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+#orderForm .dz{text-align:center;padding:22px 18px;border:1px dashed #86e4ea66;border-radius:15px;background:#85c8ff08;cursor:pointer;transition:background-color .3s}
+#orderForm .dz-js:hover,#orderForm .dz.drag{background:#70eef51a;border-color:var(--seafoam)}
+.dz__ic{display:block;width:28px;height:28px;margin:0 auto 8px;stroke:var(--seafoam)}
+.dz__t,.dz__s{display:block}
+.dz__t b{font-weight:400;color:var(--seafoam)}
+.dz__s{color:var(--mist);font-size:14px;margin-top:4px}
+.dz input{display:block;max-width:100%;margin:14px auto 0;font-size:15px}
+.dz-js input{display:none}
+.fileitem{display:flex;align-items:center;gap:12px;margin-top:10px;border:1px solid var(--glass);padding:10px 10px 10px 16px;border-radius:12px}
+.fic{color:var(--seafoam)}
+.fmeta{flex:1;min-width:0}
+.fname{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fsize,.filetotal{font-size:13px;color:var(--mist)}
+.frm{width:44px;height:44px;background:none;border:0;cursor:pointer;color:var(--mist)}
+.filetotal,.fileerr{margin-top:10px}
+.fileerr{display:none}
+.fileerr.show{display:block}
+.filetotal.over,.fileerr,.frm:hover{color:var(--err-ink)}
+.brief-summary{border-left:2px solid var(--seafoam);padding-left:12px;color:var(--seafoam);font-size:15px;margin:0 0 20px;line-height:1.4}
+.brief-nav{margin-top:clamp(20px,3.2vh,36px);display:flex;gap:12px}
+.brief-nav button{border:1px solid #a3ddfa50;cursor:pointer;background:transparent;border-radius:40px;font:700 16px/1.2 DM,Arial,sans-serif;color:var(--frost);display:flex;justify-content:center;align-items:center;gap:16px;min-height:52px;padding:12px 30px;transition:background .3s,transform .3s,box-shadow .3s}
+.brief-nav #brief-next,.brief-nav #submitBtn{flex:1;background:var(--lagoon);color:#051c29;border:0}
+.brief-nav #brief-next:hover{box-shadow:0 0 30px #74f1e638;transform:translateY(-2px)}
+.brief-nav #brief-back:hover{background:#edfaff14}
+.brief-nav span{font:400 22px/1 DM,Arial,sans-serif}
+#orderForm .cnote{color:var(--mist);font-size:14px;margin:14px 0 0;text-align:center}
+#orderForm .cstatus{padding:12px 15px;background:#f4948c0e;border:1px solid #f4948c44;font-weight:400;color:var(--err-ink);font-size:15px}
+.brief-panel #success p{margin:18px auto;color:var(--mist);max-width:32ch}
+.brief-panel #success a,.brief-panel #success em{color:var(--seafoam)}
+.brief-more{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding-top:32px}
+.brief-more details{padding:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
+.brief-more summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:22px 0;font:400 clamp(19px,1.5vw,24px)/1.25 DM,Arial,sans-serif;letter-spacing:-.035em;list-style:none}
+.brief-more summary::-webkit-details-marker{display:none}
+.brief-more summary:after{content:"+";color:var(--ink2);font-size:24px}
+.brief-more [open] summary:after{content:"−"}
+.brief-more ul,.brief-more ol{padding:0;list-style:none;margin:0;color:var(--ink2);font-size:16px}
+.brief-more li{padding:0;margin:0 0 16px}
+.brief-more .sk{display:none}
+.brief-more h4,.brief-more p,.brief-more li small{font-size:16px;margin:0}
+.brief-more :is(b,h4,a){color:var(--ink)}
+.brief-more li small{display:block}
+.brief-more a:hover{text-decoration:underline}
+@media(min-width:851px) and (max-height:800px){
+ .project-order #main{padding-top:22px}
+ .brief-panel{padding-block:24px}
+ .project-order #orderForm .chips{gap:7px}
+ .brief-steps{margin-bottom:19px}
+ .brief-steps button{padding:0 0 10px}
+ #orderForm .qhead{margin-bottom:16px}
+ .brief-nav{margin-top:22px}
+}
+@media(max-width:1050px){
+ .brief-frame{grid-template-columns:33% minmax(0,1fr)}
+ .brief-frame .project-art,.brief-panel{padding-inline:26px}
+ .project-order #orderForm .chip span{gap:8px;padding-inline:11px}
+}
+@media(max-width:850px){
+ .project-order #main{padding:20px 14px 52px}
+ .brief-frame,.brief-more{max-width:650px}
+ .brief-frame{display:block;border-radius:22px;background:linear-gradient(#0b1b2e,#07111f)}
+ .brief-frame .project-art{min-height:0;padding:32px 26px 24px;border:none}
+ .brief-frame .project-sea{background:linear-gradient(transparent 57%,#0b1b2e),linear-gradient(90deg,#0b1b2e 49%,transparent 81%),url(assets/sea-tall.jpg) right 18%/56% auto no-repeat}
+ .brief-frame .project-heading h1{font-size:clamp(37px,8vw,55px);letter-spacing:-.063em}
+ .brief-frame .project-heading br{display:none}
+ .brief-frame .project-heading p{margin-top:13px;font-size:11px;gap:8px}
+ .brief-panel{padding:16px 26px 26px}
+ .brief-more{display:block}
+ .brief-more summary{padding:18px 0}
+}
+@media(max-width:580px){
+ .project-order #main{padding:8px 9px 44px}
+ .brief-frame .project-art{padding:26px 16px}
+ .brief-frame .project-sea{background-size:auto,auto,52% auto}
+ .brief-panel{padding:6px 15px 20px}
+ .brief-steps{gap:8px;margin-bottom:21px}
+ .brief-steps button{font-size:14px;gap:5px;padding-bottom:11px}
+ .brief-steps button span{font-size:11px}
+ #orderForm .qhead h2{font-size:29px}
+ #orderForm .qhead p{font-size:15px;margin-top:6px}
+ #orderForm .qhead{margin-bottom:15px}
+ .project-order #orderForm .chips{gap:7px}
+ .project-order #orderForm .chip span{font-size:14px;min-height:49px;gap:7px;padding:6px 8px}
+ .project-order #orderForm .chip span svg{width:17px;height:17px}
+ #orderForm .row2{display:grid}
+ .brief-nav{margin-top:17px;gap:8px}
+ .brief-nav button{padding:12px 17px;gap:9px;font-size:15px;min-height:48px}
+ .brief-more{padding:25px 12px}
+}
+@media(max-width:360px){
+ .brief-steps button span{display:none}
+ .project-order #orderForm .chip span{font-size:13px}
+ .brief-nav button{font-size:14px;padding-inline:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #orderForm .step:not([hidden]){animation:brief-in .45s var(--project-ease) both}
+ @keyframes brief-in{from{opacity:0;transform:translateY(6px)}}
+}
+@media(min-width:851px){
+ #orderForm .dz{padding:16px}
+ #orderForm .dz__ic{width:24px;height:24px}
+ #orderForm [aria-labelledby=q2] #services{height:91px}
+ #orderForm [aria-labelledby=q3],#orderForm [aria-labelledby=q4]{margin-top:20px}
+ #orderForm .cnote{margin-top:11px}
+}

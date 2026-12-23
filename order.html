@@ -4,131 +4,38 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Start Your Project — BH Web Solutions</title>
-<meta name="description" content="Three quick questions and we'll start building your website — no back-and-forth needed. Fast, beautiful, budget-friendly websites by BH Web Solutions.">
+<meta name="description" content="Request a website, redesign, transfer, online store, app, slideshow, SEO and Google Ads, business phone line or AI assistant from BH Web Solutions.">
 <link rel="canonical" href="https://bhwebs.com/order">
 <link rel="alternate" hreflang="en" href="https://bhwebs.com/order">
 <link rel="alternate" hreflang="x-default" href="https://bhwebs.com/order">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Start Your Project — BH Web Solutions">
-<meta property="og:description" content="Tell us everything about your website and we'll start building — no back-and-forth needed.">
+<meta property="og:description" content="Choose the services you need and describe your project. BH Web Solutions will reply by email.">
 <meta property="og:url" content="https://bhwebs.com/order">
 <meta property="og:image" content="https://bhwebs.com/og-image.jpg">
+<meta property="og:image:secure_url" content="https://bhwebs.com/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="BH Web Solutions. Websites reimagined. A luminous blue circle above a mountain lake.">
+<meta name="twitter:image" content="https://bhwebs.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="BH Web Solutions — Beautiful websites. Fair prices. Live in days.">
 <!-- bh:head -->
-<meta name="theme-color" content="#0c111b">
+<meta name="theme-color" content="#060a12">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&amp;family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="/css/site.css?v=20261201a">
+<link rel="stylesheet" href="/css/site.css?v=20261222b">
 <script>/* dark mode (Dec 1 2026, his words "dark mode should be default"): dark unless this browser chose light; the Light mode / Dark mode buttons switch it. Without JavaScript (and on paper) the page is light. */(function(d){d.className+=' bh-js';var s=null;try{s=localStorage.getItem('bh-theme')}catch(e){}if(s!=='light'){d.setAttribute('data-theme','dark')}d.addEventListener('click',function(e){var t=e.target;while(t&&t!==d){if(t.getAttribute&&t.getAttribute('data-theme-btn')!==null){var k=d.getAttribute('data-theme')!=='dark';if(k){d.setAttribute('data-theme','dark')}else{d.removeAttribute('data-theme')}try{if(k){localStorage.removeItem('bh-theme')}else{localStorage.setItem('bh-theme','light')}}catch(x){}return}t=t.parentNode}},false)})(document.documentElement)</script>
 <!-- Google Analytics (property bhwebs.com, his ask Nov 16 2026) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJQ1YQ86ZX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PJQ1YQ86ZX');</script>
 <!-- /bh:head -->
-<style>
-/* order page only: the form card on the Start band (cobalt into violet), the sidebar beside it.
-   Live old look: coloured number badges, round tick chips, a green drop box, sidebar rows on the band. */
-.phead .proof{margin-top:24px}
-.ogrid{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:start;-webkit-align-items:flex-start;align-items:flex-start;margin-top:40px}
-.ofm{width:62%;min-width:0}
-.oside{width:38%;min-width:0;padding-left:48px}
-/* the questions inside the white card */
-.call .card h2{font-size:30px;line-height:1.1;letter-spacing:-.015em;margin:0;max-width:none}
-.intro{font-size:17px;margin:0 0 6px}
-.req{font-size:14px;color:var(--ink2);margin:0 0 18px}
-.req b,.rq{color:var(--req);font-weight:800}
-/* one question = one step with a coloured number badge (cobalt, coral, sun, green, violet) */
-.step{position:relative;min-width:0;margin:0;border:0;border-top:1px solid var(--line);padding:28px 0 12px 60px}
-.qhead{margin:0 0 18px}
-.qhead .n{position:absolute;left:0;top:24px;width:40px;height:40px;line-height:40px;border-radius:12px;text-align:center;font-size:13px;font-weight:800;letter-spacing:.02em;background:var(--ink);color:var(--bg)}
-.qhead .n.plus{font-size:21px}
-.qhead p{margin:6px 0 0;font-size:16px;color:var(--ink2)}
-.form label .hint{display:inline;margin:0;font-size:14px}
-/* chips: a round tick box that turns green when picked */
-.chip span{position:relative;padding-left:44px}
-.chip span:before{content:"";position:absolute;left:15px;top:12px;width:19px;height:19px;border-radius:50%;border:1.5px solid var(--line2);background:var(--card)}
-.chip input:checked+span:before{border-color:#43822a;background:#43822a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3 5 8.6 9.5 3.7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50% 50% no-repeat;background-size:11px 11px}
-/* boxes show by default; once the script runs they open with their chip */
-.reveal{margin:8px 0 10px}
-.js .reveal{display:none}
-.js .reveal.show{display:block}
-/* files: a plain file picker without script, the drop box with it */
-.dz{display:block;text-align:center;background:var(--bg2);border:2px dashed var(--line2);border-radius:18px;padding:24px 18px 22px}
-.dz-js{cursor:pointer}
-.dz-js:hover,.dz.drag{border-color:#43822a;background:var(--card)}
-.dz__ic{display:block;width:46px;height:46px;margin:0 auto 10px;padding:12px;border-radius:50%;background:var(--ok-soft);color:var(--link)}
-.dz__t{display:block;font-size:16px;font-weight:600}
-.dz__t b{font-weight:800;color:var(--link)}
-.dz__s{display:block;margin-top:4px;font-size:13.5px;color:var(--ink2)}
-.dz input{display:block;max-width:100%;margin:14px auto 0;font-size:15px}
-.dz-js input{display:none}
-.fileitem{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;margin-top:8px;padding:3px 3px 3px 12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px}
-.fic{-webkit-flex:none;flex:none;margin-right:12px;line-height:0;color:var(--ink)}
-.fmeta{-webkit-box-flex:1;-webkit-flex:1 1 0px;flex:1 1 0px;min-width:0}
-.fname{font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fsize{font-size:13px;color:var(--ink2)}
-.frm{-webkit-flex:none;flex:none;width:44px;height:44px;padding:0;background:none;border:0;border-radius:10px;cursor:pointer;color:var(--ink2);line-height:0}
-.frm:hover{color:var(--req);background:rgba(255,92,57,.1)}
-.fileerr{display:none;margin-top:10px;font-size:15px;font-weight:600;color:var(--err-ink)}
-.fileerr.show{display:block}
-.filetotal{margin-top:10px;font-size:13.5px;color:var(--ink2)}
-.filetotal.over{color:var(--err-ink);font-weight:700}
-#submitBtn{display:block;width:100%;text-align:center;margin-top:26px}
-/* thank-you: the live green tick circle above the words */
-.card .csuccess:before{content:"";display:block;width:64px;height:64px;margin:0 auto 20px;border-radius:50%;background:#43822a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6 9 17l-5-5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50% 50% no-repeat;background-size:32px 32px;background-color:#11161f;-webkit-box-shadow:none;box-shadow:none}
-.call .card .csuccess h2{font-size:44px;line-height:1;margin:0 0 16px;text-align:center}
-.csuccess p{font-size:17px;max-width:32em;margin-left:auto;margin-right:auto}
-/* the sidebar on the band: white words on darker see-through rows (like the Start band's contact boxes) */
-.sbox{margin:0 0 36px}
-.sbox:last-child{margin-bottom:0}
-.oside h3{font-size:28px;line-height:1.08;margin:0 0 16px;color:#fff}
-.perks,.steps{list-style:none;margin:0;padding:0}
-.perks li,.steps li{margin:0 0 10px;padding:14px 18px 15px;border-radius:16px;background:rgba(15,22,64,.16);border:1px solid rgba(255,255,255,.26);font-size:16px;line-height:1.5}
-.perks li{position:relative;padding-left:52px}
-.perks li:before{content:"";position:absolute;left:17px;top:16px;width:22px;height:22px;border-radius:50%;background:#eef0f4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3 5 8.6 9.5 3.7' fill='none' stroke='%2311161f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50% 50% no-repeat;background-size:12px 12px}
-.perks b{font-weight:800}
-/* prices on the band (Nov 22 2026): white words in one see-through box, like the rows below */
-.sbox.prices .plist{margin:0;padding:4px 18px;border-radius:16px;background:rgba(15,22,64,.16);border:1px solid rgba(255,255,255,.26)}
-.sbox.prices .plist li{border-top-color:rgba(255,255,255,.22)}
-.sbox.prices .pn,.sbox.prices .pp,.sbox.prices .pfoot{color:#fff}
-.sbox.prices .pn small{color:rgba(255,255,255,.86)}
-.sbox.prices .pfoot{margin-top:12px;padding-top:0;border-top:0}
-.sbox.prices .pquiet{color:rgba(255,255,255,.8)}
-.steps li{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:start;-webkit-align-items:flex-start;align-items:flex-start}
-.steps .sk{-webkit-flex:none;flex:none;width:60px;margin:4px 16px 0 0;padding:5px 0 4px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:11px;font-weight:800;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;text-align:center}
-.steps h4{margin:0;font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.15;letter-spacing:-.01em}
-.steps p{margin:4px 0 0;font-size:15.5px}
-@media (max-width:980px){
-  .ogrid{display:block}
-  .ofm,.oside{width:100%;padding-left:0}
-  .oside{margin-top:52px}
-}
-@media (max-width:760px){
-  .ogrid{margin-top:26px}
-  .call .card h2{font-size:25px}
-  .step{padding:24px 0 8px}
-  .qhead .n{position:static;display:block;margin-bottom:12px}
-  .call .card .csuccess h2{font-size:36px}
-  .oside h3{font-size:25px}
-  .chips li{margin-right:6px}
-  .perks li,.steps li{padding:13px 14px 14px}
-  .perks li{padding-left:48px}
-  .perks li:before{left:14px;top:15px}
-  .steps .sk{margin-right:12px}
-}
-@media (prefers-reduced-motion:no-preference){
-  @supports (animation-timeline:view()){
-    .oside .sbox{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 48%}
-  }
-}
-</style>
+<link rel="stylesheet" href="/hp/project.css?v=20261222h">
+<link rel="stylesheet" href="/hp/brief.css?v=20261222h">
+<script src="/hp/project.js?v=20261222h" defer></script>
+<script src="/hp/brief.js?v=20261222h" defer></script>
 </head>
-<body>
+<body class="project-order">
 <a class="skip" href="#main">Skip to content</a>
 <!-- bh:svg -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -156,98 +63,85 @@
 <!-- /bh:svg -->
 
 <!-- bh:header -->
-<div class="topbar"><a class="gct-strip" href="https://goldchoicetech.com/" target="_blank" rel="noopener">Do you want business software? <b>See Gold Choice Tech<span class="ar" aria-hidden="true">→</span></b></a><button class="theme-btn theme-btn--bar" type="button" data-theme-btn><span class="i-moon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark mode</span><span class="i-sun"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>Light mode</span></button></div>
-<header class="mast">
-  <div class="mast-in">
-    <a class="brand" href="/" aria-label="BH Web Solutions, home"><svg aria-hidden="true" focusable="false"><use xlink:href="#bh-c" href="#bh-c"/></svg><span>BH Web Solutions</span></a>
-    <nav class="nav" aria-label="Main">
+<header class="inner-mast">
+  <div class="wrap inner-top">
+    <a class="inner-brand" href="/" aria-label="BH Web Solutions home"><img width="58" height="35" src="/hp/assets/bh.svg" alt="BH"><span>Web<br>Solutions</span></a>
+    <nav aria-label="Main" id="inside">
       <a href="/work">Work</a>
-      <a href="/#build">What I build</a>
+      <a href="/#services">Services</a>
+      <a href="/slideshows">Slideshows</a>
       <a href="/about">About</a>
-      <a href="/#questions">Questions</a>
+      <a href="/#questions">FAQ</a>
+      <a class="sm-tel" href="tel:8455766607">(845) 576-6607</a>
     </nav>
-    <a class="tel" href="tel:8455766607"><small>Call or text</small>(845) 576-6607</a>
-    <a class="btn" href="/order">Start my website<span class="ar" aria-hidden="true">→</span></a>
+    <button class="theme-btn inner-theme" type="button" data-theme-btn><span class="i-moon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="vh">Dark mode</span></span><span class="i-sun"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg><span class="vh">Light mode</span></span></button>
+    <a class="inner-cta" href="#start">Start a project <svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a>
+    <button type="button" class="inner-burger" aria-expanded="false" aria-controls="inside" aria-label="Menu"><span></span></button>
   </div>
-  <nav class="nav-m" aria-label="Main, small screens">
-    <a href="/work">Work</a>
-    <a href="/#build">What I build</a>
-    <a href="/about">About</a>
-    <a href="/#questions">Questions</a>
-    <a class="tel-m" href="tel:8455766607">(845) 576-6607</a>
-    <button class="theme-btn theme-btn--menu" type="button" data-theme-btn><span class="i-moon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark mode</span><span class="i-sun"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>Light mode</span></button>
-  </nav>
 </header>
+<script src="/js/navigation.js?v=20261222b" defer></script>
 <!-- /bh:header -->
 
 <main id="main">
+  <section id="start" aria-labelledby="h1" class="brief-frame">
+    <div class="project-art">
+      <div class="project-sea" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="project-heading">
+        <h1 id="h1">Start a <br>project<span>.</span></h1>
+        <p>English or Yiddish</p>
+      </div>
+    </div>
+    <div class="brief-panel">
+      <form class="form" id="orderForm" action="https://forminit.com/f/nsf8hkp98fw" method="POST" enctype="multipart/form-data" novalidate>
+            <div class="brief-steps" aria-label="Project steps" role="group" hidden>
+              <button type="button" aria-current="step"><span>01</span> Services</button>
+              <button type="button"><span>02</span> Project</button>
+              <button type="button"><span>03</span> Contact</button>
+            </div>
 
-<!-- ============ PAGE HEAD ============ -->
-<section class="phead" aria-labelledby="h1">
-  <div class="wrap">
-    <p class="eyebrow"><span class="rule" aria-hidden="true"></span><span>Start your project</span></p>
-    <h1 id="h1">Let’s build your <em class="sw">website.</em></h1>
-    <p class="lede">Three quick questions and you're done. Upload your logo if you have one, and we'll take it from there.</p>
-    <ul class="proof">
-      <li>Free logo included</li>
-      <li>Edit it yourself, anytime</li>
-      <li>You see your design before you pay the balance</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============ ORDER FORM (cobalt band, paper card) ============ -->
-<section class="call order" id="start" aria-label="Start your project">
-  <div class="wrap">
-    <div class="rh"><span>Your project</span><span>Three quick questions</span></div>
-    <div class="ogrid">
-
-      <div class="ofm">
-        <div class="card">
-          <form class="form" id="orderForm" action="https://forminit.com/f/nsf8hkp98fw" method="POST" enctype="multipart/form-data" novalidate>
-            <p class="intro">Just answer what you can. We read every request and get back to you by email.</p>
-            <p class="req"><b>*</b> denotes required fields.</p>
-
-            <!-- 1. Which website -->
+            <!-- 1. Services -->
             <fieldset class="step s1" aria-labelledby="q1">
-              <div class="qhead"><span class="n" aria-hidden="true">01</span><h2 id="q1">Which website do you want?</h2><p>Pick one or more.</p></div>
+              <div class="qhead"><h2 tabindex="-1" id="q1">What do you need?</h2><p>Choose one or more services.</p></div>
               <ul class="chips">
-                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" value="A business website"><span>A business website</span></label></li>
-                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" value="An online store"><span>An online store</span></label></li>
+                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" data-want="website" value="A business website"><span>A business website</span></label></li>
+                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" data-want="store" value="An online store"><span>An online store</span></label></li>
+                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" data-want="app" value="A web app or portal"><span>A web app or portal</span></label></li>
                 <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" value="Booking / appointments"><span>Booking / appointments</span></label></li>
-                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" value="A web app or portal"><span>A web app or portal</span></label></li>
-                <li><label class="chip js-other" data-target="existingBox"><input type="checkbox" name="fi-checkbox-site_goals" value="Move my existing website"><span>Move my existing website</span></label></li>
-                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" value="A slideshow video"><span>A slideshow video</span></label></li>
-                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" value="An AI assistant"><span>An AI assistant</span></label></li>
-                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" value="Not sure yet"><span>Not sure yet</span></label></li>
+                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" data-want="slideshow" value="A slideshow video"><span>A slideshow video</span></label></li>
+                <li><label class="chip js-other" data-target="existingBox"><input type="checkbox" name="fi-checkbox-site_goals" data-want="redesign" value="Redesign my existing website"><span>Redesign my existing website</span></label></li>
+                <li><label class="chip js-other" data-target="existingBox"><input type="checkbox" name="fi-checkbox-site_goals" data-want="transfer" value="Move my existing website"><span>Move my existing website</span></label></li>
+                <li><label class="chip js-other" data-target="existingBox"><input type="checkbox" name="fi-checkbox-site_goals" data-want="seo" value="SEO and Google Ads"><span>SEO and Google Ads</span></label></li>
+                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" data-want="phone" value="Business phone line"><span>Business phone line</span></label></li>
+                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" data-want="assistant" value="An AI assistant"><span>An AI assistant</span></label></li>
+                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" data-want="other" value="Not sure yet"><span>Not sure yet</span></label></li>
               </ul>
-              <div class="fgroup reveal" id="existingBox"><label for="existing">Your current website</label><input type="url" id="existing" name="fi-text-existing_site" placeholder="Your current website, e.g. https://yoursite.com"></div>
+              <div class="fgroup reveal" id="existingBox"><label for="existing">Your current website <span class="hint">(optional)</span></label><input type="url" id="existing" name="fi-text-existing_site" placeholder="https://yoursite.com"></div>
             </fieldset>
 
-            <!-- 2. What on it -->
+            <!-- 2. Project details -->
             <fieldset class="step" aria-labelledby="q2">
-              <div class="qhead"><span class="n" aria-hidden="true">02</span><h2 id="q2">What do you want on your website?</h2><p>In your own words. Short is fine.</p></div>
+              <div class="qhead"><h2 tabindex="-1" id="q2">What would you like to achieve?</h2><p>A sentence or two is enough.</p></div>
               <div class="fgroup">
                 <label for="services">Tell us about it <span class="rq">*</span></label>
-                <textarea id="services" name="fi-text-services_details" placeholder="What you sell or do, the pages you want, anything the site should do (orders, bookings, a price list…)"></textarea>
+                <textarea id="services" required dir="auto" name="fi-text-services_details" placeholder="For example, I want my customers to be able to request a quote from their phones."></textarea>
               </div>
             </fieldset>
 
             <!-- 3. Design -->
             <fieldset class="step" aria-labelledby="q3">
-              <div class="qhead"><span class="n" aria-hidden="true">03</span><h2 id="q3">Any design or theme in mind?</h2><p>Or leave it to us. Either is fine.</p></div>
+              <div class="qhead"><h2 tabindex="-1" id="q3">Have a design in mind?</h2><p>Optional. Skip this if your project doesn’t need a design.</p></div>
               <ul class="chips">
                 <li><label class="chip js-other" data-target="designBox"><input type="checkbox" name="fi-checkbox-design_style" value="I have a design idea"><span>Yes, I have an idea</span></label></li>
                 <li><label class="chip"><input type="checkbox" name="fi-checkbox-design_style" value="Let BH decide"><span>Anything nice, you choose</span></label></li>
               </ul>
-              <div class="fgroup reveal" id="designBox"><label for="design_notes">Your design idea</label><textarea id="design_notes" name="fi-text-design_notes" placeholder="Colors, style, or links to websites you like"></textarea></div>
+              <div class="fgroup reveal" id="designBox"><label for="design_notes">Your design idea</label><textarea id="design_notes" dir="auto" name="fi-text-design_notes" placeholder="Colors, style, or links to websites you like"></textarea></div>
             </fieldset>
 
             <!-- +. Files -->
             <fieldset class="step" aria-labelledby="q4">
-              <div class="qhead"><span class="n plus" aria-hidden="true">+</span><h2 id="q4">Your logo or files</h2><p>Optional. Logo, photos, menus, documents.</p></div>
+              <div class="qhead"><h2 tabindex="-1" id="q4">Your logo or files</h2><p>Optional. Add up to 10 images or documents.</p></div>
               <div class="fgroup">
-                <label for="fileInput">Upload your logo, photos or documents <span class="hint">(optional · up to 25 MB total)</span></label>
+                <label class="brief-visually-hidden" for="fileInput">Upload your logo, photos or documents (up to 25 MB total)</label>
                 <div class="dz" id="dropzone">
                   <svg class="dz__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg>
                   <span class="dz__t"><b>Click to upload</b> or drag &amp; drop</span>
@@ -255,14 +149,15 @@
                   <input type="file" id="fileInput" name="fi-file-attachments" multiple accept="image/*,.pdf,.doc,.docx,.txt,.rtf,.svg,.zip,.ai,.psd,.heic">
                 </div>
                 <div class="filelist" id="fileList"></div>
-                <div class="fileerr" id="fileErr"></div>
+                <div class="fileerr" role="alert" id="fileErr"></div>
                 <div class="filetotal" id="fileTotal" style="display:none"></div>
               </div>
             </fieldset>
 
             <!-- 4. Details -->
             <fieldset class="step" aria-labelledby="q5">
-              <div class="qhead"><span class="n" aria-hidden="true">04</span><h2 id="q5">Where do we reach you?</h2><p>We answer by email, usually within a few hours.</p></div>
+              <div class="qhead"><h2 tabindex="-1" id="q5">Where do we reach you?</h2><p>We answer by email, usually within a few hours.</p></div>
+              <p class="brief-summary" hidden></p>
               <div class="row2">
                 <div class="fgroup"><label for="name">Full name <span class="rq">*</span></label><input type="text" id="name" name="fi-sender-fullName" placeholder="John Doe" autocomplete="name" required></div>
                 <div class="fgroup"><label for="email">Email <span class="rq">*</span></label><input type="email" id="email" name="fi-sender-email" placeholder="john@example.com" autocomplete="email" required></div>
@@ -285,60 +180,57 @@
             <!-- honeypot (checked + left out client-side before sending) -->
             <input type="text" class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-            <button type="submit" class="btn btn-lg" id="submitBtn">Submit my project<span class="ar" aria-hidden="true">→</span></button>
-            <p class="cnote">We'll answer by email, usually within a few hours.</p>
+            <div class="brief-nav">
+              <button type="button" id="brief-back" hidden><span aria-hidden="true">←</span> Back</button>
+              <button type="button" id="brief-next" hidden>Continue <span aria-hidden="true">→</span></button>
+              <button type="submit" id="submitBtn">Submit my project <span aria-hidden="true">→</span></button>
+            </div>
+            <p class="cnote">Fields marked with <span class="rq">*</span> are required.</p>
             <div class="cstatus" id="status" role="status" aria-live="polite"></div>
           </form>
 
           <div class="csuccess" id="success" role="status" aria-live="polite">
             <h2>Got it — <em>thank you!</em></h2>
             <p>Your request has been received. We'll get back to you by email, usually within a few hours.</p>
-            <p>Need to add something? Call <a href="tel:8455766607">845-576-6607</a> or email <a href="mailto:info@bhwebs.com">info@bhwebs.com</a>.</p>
+            <p>Need to add something? Email <a href="mailto:info@bhwebs.com">info@bhwebs.com</a>.</p>
           </div>
-        </div>
-      </div>
+    </div>
+  </section>
 
-      <!-- sidebar -->
-      <aside class="oside" aria-label="What you get and what happens next">
-        <div class="sbox">
-          <h3>Included free with every website</h3>
+      <aside class="brief-more" aria-label="What you get and what happens next">
+        <details>
+          <summary>For new websites</summary>
           <ul class="perks">
             <li><b>Free logo design</b> — if you need one, we design a clean, professional logo and include it with your site.</li>
             <li><b>Free editing — do it yourself</b> — after launch, update text, prices and photos anytime through a simple AI assistant. No coding, no extra fees.</li>
             <li><b>Low-cost hosting</b> on static sites — some can even run free, depending on setup.</li>
           </ul>
-        </div>
-        <div class="sbox">
-          <h3>What happens next</h3>
+        </details>
+        <details>
+          <summary>What happens next</summary>
           <ol class="steps">
-            <li><span class="sk">First</span><div><h4>You send this form</h4><p>Three quick questions, plus your logo if you have one.</p></div></li>
+            <li><span class="sk">First</span><div><h4>You send this form</h4><p>Choose a service and tell us what you need.</p></div></li>
             <li><span class="sk">Then</span><div><h4>We answer by email</h4><p>Usually within a few hours, with the next steps.</p></div></li>
-            <li><span class="sk">Live</span><div><h4>Your site goes live</h4><p>Fast, done properly — and it's yours.</p></div></li>
+            <li><span class="sk">Next</span><div><h4>Review your project plan</h4><p>We’ll agree on the work, timing and cost before we start.</p></div></li>
           </ol>
-        </div>
-        <div class="sbox">
-          <h3>Prefer to talk first?</h3>
-          <ul class="contact">
+        </details>
+        <details>
+          <summary>Other ways to get in touch</summary>
+          <ul class="brief-contact">
             <li><small>Call or text</small><a href="tel:8455766607">845-576-6607</a></li>
             <li><small>Email</small><a href="mailto:info@bhwebs.com">info@bhwebs.com</a></li>
             <li><small>WhatsApp</small><a href="https://wa.me/18455870531?text=Hi!%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener">Message on WhatsApp</a></li>
           </ul>
-        </div>
+        </details>
       </aside>
-
-    </div>
-  </div>
-</section>
-
 </main>
-
 <!-- bh:footer -->
 <footer class="foot">
   <div class="wrap">
     <div class="foot-cols">
-      <div><svg class="foot-mark" aria-hidden="true" focusable="false"><use xlink:href="#bh-c" href="#bh-c"/></svg><p class="about">Websites, online stores and web apps, made in Brooklyn.</p><small>Brooklyn, NY</small></div>
+      <div><img class="inner-mark" alt="BH" src="/hp/assets/bh.svg" width="58" height="35"><p class="about">Websites, online stores and web apps, made in Brooklyn.</p><small>Brooklyn, NY</small></div>
       <div><h4>Site</h4><ul><li><a href="/work">Work</a></li><li><a href="/#build">What I build</a></li><li><a href="/about">About</a></li><li><a href="/guides/">Guides</a></li><li><a href="/web-design/">Areas we serve</a></li><li><a href="/website-transfers">Website transfers</a></li><li><a href="/slideshows">Slideshows</a></li></ul></div>
-      <div><h4>Clients</h4><ul><li><a href="/support">Client support</a></li><li><a href="/order">Start my website</a></li><li><a href="/review">Leave a review</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+      <div><h4>Clients</h4><ul><li><a href="/support">Client support</a></li><li><a href="/order">Start my website</a></li><li><a href="/review">Leave a review</a></li><li><a href="https://goldchoicetech.com/">Business software</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="tel:8455766607">(845) 576-6607</a></li><li><a href="https://wa.me/18455870531?text=Hi!%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:info@bhwebs.com">info@bhwebs.com</a></li></ul><small>© 2026 Gold Choice Tech LLC. BH Web Solutions is part of Gold Choice Tech LLC (<a href="https://goldchoicetech.com/" rel="noopener">goldchoicetech.com</a>).</small></div>
     </div>
     <p class="foot-areas">Websites for businesses in <a href="/web-design/rockland-county-ny">Rockland County</a> · <a href="/web-design/orange-county-ny">Orange County</a> · <a href="/web-design/sullivan-county-ny">Sullivan County</a> · <a href="/web-design/brooklyn-ny">Brooklyn</a> · <a href="/web-design/queens-ny">Queens</a> · <a href="/web-design/long-island-ny">Long Island and the Five Towns</a> · <a href="/web-design/westchester-ny">Westchester County</a> · <a href="/web-design/staten-island-ny">Staten Island</a> · <a href="/web-design/new-jersey">New Jersey</a> · <a href="/web-design/ohio">Ohio</a> · <a href="/web-design/baltimore-md">Baltimore</a> · <a href="/web-design/chicago-il">Chicago</a> · <a href="/web-design/south-florida">Miami and South Florida</a> · <a href="/web-design/los-angeles-ca">Los Angeles</a> · <a href="/web-design/">All areas</a></p>
@@ -353,7 +245,7 @@
 </nav>
 <a class="wa" href="https://wa.me/18455870531?text=Hi!%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true" focusable="false"><use xlink:href="#i-wa" href="#i-wa"/></svg></a>
 
-<script defer src="/js/helper.js?v=20261213a"></script>
+<script defer src="/js/helper.js?v=20261214a"></script>
 <!-- /bh:footer -->
 
 <!-- Forminit SDK (handles submission + file uploads to your endpoint) -->
@@ -373,13 +265,26 @@
   var form=d.getElementById('orderForm');
   if(!form)return;
 
-  /* "Move my existing website" / "Yes, I have an idea" open their box (shown to everyone without script) */
+  /* Match only known choices. Set the service before revealing its related fields. */
+  var want=param('want');
+  each(form.querySelectorAll('input[data-want]'),function(input){
+    if(input.getAttribute('data-want')===want)input.checked=true;
+  });
   addC(form,'js');
-  each(form.querySelectorAll('.js-other'),function(opt){
-    var input=opt.querySelector('input'),box=d.getElementById(opt.getAttribute('data-target'));
-    if(!input)return;
-    function sync(){if(box)togC(box,'show',input.checked);if(box&&!input.checked){var t=box.querySelector('input');if(t)t.value='';}}
-    on(input,'change',sync);sync();
+  each(form.querySelectorAll('.reveal'),function(box){
+    var inputs=form.querySelectorAll('.js-other[data-target="'+box.id+'"] input');
+    if(!inputs.length)return;
+    function sync(){
+      var active=false;
+      each(inputs,function(input){if(input.checked)active=true;});
+      togC(box,'show',active);
+      each(box.querySelectorAll('input,textarea'),function(field){field.disabled=!active;});
+    }
+    each(inputs,function(input){
+      input.setAttribute('aria-controls',box.id);
+      on(input,'change',sync);
+    });
+    sync();
   });
 
   /* file uploads: up to 25 MB total, up to 10 files (needs a DataTransfer constructor; otherwise the plain picker stays) */
@@ -430,8 +335,6 @@
   function param(n){var m=new RegExp('[?&]'+n+'=([^&#]*)').exec(location.search);if(!m)return '';try{return decodeURIComponent(m[1].replace(/\+/g,' '));}catch(e){return m[1];}}
   function set(k,v){try{if(v)localStorage.setItem(k,v);}catch(e){}}
   function get(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
-  /* ?want=slideshow (links on /slideshows and the home page, Dec 13 2026) ticks "A slideshow video" */
-  if(param('want')==='slideshow'){var sc=form.querySelector('input[value="A slideshow video"]');if(sc)sc.checked=true;}
   var ref=param('ref')||param('code')||param('promo')||param('r')||get('bh_ref');
   var uS=param('utm_source')||get('bh_utm_source'),uM=param('utm_medium')||get('bh_utm_medium'),uC=param('utm_campaign')||get('bh_utm_campaign');
   set('bh_ref',ref);set('bh_utm_source',uS);set('bh_utm_medium',uM);set('bh_utm_campaign',uC);
@@ -452,8 +355,8 @@
     var name=val('name'),email=val('email'),services=val('services');
     var goals=form.querySelectorAll('input[name="fi-checkbox-site_goals"]:checked').length;
     if(!name||!email){showErr('Please add your name and email so we can reach you.');return;}
-    if(!goals){showErr('Please choose which website you want (or "Not sure yet").');return;}
-    if(!services){showErr('Please tell us in a few words what you want on your website.');return;}
+    if(!goals){showErr('Please choose a service or select "Not sure yet".');return;}
+    if(!services){showErr('Please tell us in a few words what you need.');return;}
 
     /* honeypot: if filled, it's almost certainly a bot; quietly pretend success, send nothing */
     var hp=form.querySelector('input[name="_honey"]');
