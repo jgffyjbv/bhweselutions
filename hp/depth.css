@@ -20,7 +20,7 @@ html:is(.divesoon,.submerged)::-webkit-scrollbar{display:none}
 #dive{--pad:clamp(24px,4.3vw,96px);--rim:clamp(25px,5.4vh,72px);--dim:#acc4ce;--light:#c8fff5}
 .abyss{touch-action:pan-y pinch-zoom}
 #dive button,#dive a{transition:color .22s,text-shadow .3s,box-shadow .3s}
-#dive :is(button,a):hover,#dive .d-nav[data-active="2"] button:first-child,#dive .d-nav[data-active="4"] button:last-child{color:var(--light);text-shadow:0 0 13px #5bf5fe}
+#dive :is(button,a):hover,#dive .d-nav[data-active="2"] button:first-child,#dive .d-nav[data-active="5"] button:last-child{color:var(--light);text-shadow:0 0 13px #5bf5fe}
 #dive .d-nav{right:var(--pad);top:var(--rim);font-size:clamp(13px,.93vw,17px);width:clamp(248px,21.5vw,358px);height:clamp(48px,4.1vw,64px);z-index:4}
 #dive .d-nav:before,#dive .d-nav:after{pointer-events:none}
 #dive .d-brand{left:var(--pad);top:var(--rim);display:flex;align-items:center;gap:11px;min-height:clamp(48px,4.1vw,64px);z-index:3;font-size:29px;font-weight:bold;font-style:italic;letter-spacing:-.09em}
@@ -161,4 +161,48 @@ html:is(.divesoon,.submerged)::-webkit-scrollbar{display:none}
  #dive .d-panel{max-height:44vh}
  #dive .d-all{min-height:36px;top:15.1%}
  #dive .d-switch{bottom:11%}
+}
+
+/* The service directory is both a full stop on the descent and a direct destination. */
+#dive .d-nav{width:clamp(310px,26.8vw,416px);gap:0;padding:0 1em}
+#dive .d-nav :is(a,button){display:grid;place-items:center;width:auto;height:100%;padding:0 .8em}
+#dive .d-nav svg{width:17%}
+#dive .d-nav[data-active="4"] a{color:var(--light);text-shadow:0 0 15px #8cefff}
+#dive .d-intro-actions{display:flex;flex-wrap:wrap;gap:9px}
+#dive .d-intro-actions .d-link{padding:0 1.1em;gap:.51em;min-height:44px}
+#dive .d-offerings{left:50%;top:50%;width:84vw;display:grid;grid-template-columns:32% 36%;justify-content:space-between;align-items:start;text-shadow:0 2px 15px #000;z-index:2;isolation:isolate}
+#dive .d-offerings h2{font:inherit;font-size:clamp(13px,1.03vw,21px);letter-spacing:.107em;color:#abeee9;margin-bottom:1.3em}
+#dive .d-offerings div a{border-top:1px solid #b4e2fc43;min-height:clamp(44px,7.7vh,102px);font-size:min(1.85vw,3.15vh);line-height:1.13;display:flex;justify-content:space-between;align-items:center;gap:.7em;letter-spacing:-.016em;padding:9px 0}
+#dive .d-offerings div a:after{content:"↗";font:400 .78em/1 var(--sans);color:#b8daf2;transition:transform .3s}
+#dive .d-offerings div a:hover:after{transform:translate(3px,-3px)}
+#dive .d-offerings .d-link{position:absolute;left:50%;top:calc(100% + 6vh);transform:translateX(-50%);white-space:nowrap}
+#dive .d-links button{font-size:min(7vw,11.7vh)}
+#dive .d-secondary{font-size:clamp(14px,1.28vw,24px);line-height:1.8}
+.existing-intro{margin:46px 0 22px}.existing-intro h3{font-size:clamp(32px,3vw,54px);line-height:1.1;margin:12px 0}.existing-intro>p:not(.label){color:var(--ink2);margin-bottom:10px}
+@media(max-width:1000px){
+ #dive .d-nav{width:min(75vw,300px);padding:0 .5em}
+ #dive .d-nav :is(a,button){padding:0 .55em}
+ #dive .d-offerings{width:88vw}
+ #dive .d-offerings div a{font-size:min(2.15vw,3.7vh)}
+ #dive .d-offerings .d-link{top:calc(100% + 2vh)}
+}
+@media(max-aspect-ratio:1/1) and (min-height:500px){
+ #dive .d-offerings{width:min(84vw,540px);grid-template-columns:100%;gap:2.7vh;top:46%}
+ #dive .d-offerings:before{content:"";position:absolute;inset:-14% -20%;background:radial-gradient(ellipse closest-side,#061121ec 0%,#04121dbf 66%,transparent);z-index:-1;pointer-events:none}
+ #dive .d-offerings h2{font-size:clamp(12px,1.7vh,19px);margin-bottom:1vh}
+ #dive .d-offerings div a{font-size:clamp(13px,min(4.5vw,2.15vh),24px);min-height:5.2vh;padding:.55vh 0}
+ #dive .d-offerings .d-link{min-height:41px}
+ #d-directory{gap:3vh}
+ #dive .d-links button{font-size:min(11vw,6.35vh)}
+ #dive .d-secondary{font-size:clamp(12px,2.12vh,17px);gap:1px}
+}
+@media(max-height:590px) and (orientation:landscape){
+ #dive .d-nav{width:256px}
+ #dive .d-offerings{grid-template-columns:35% 37%;width:89vw;top:49%}
+ #dive .d-offerings div a{font-size:clamp(11px,3.65vh,17px);min-height:8.4vh;padding:3px 0}
+ #dive .d-offerings h2{font-size:11px;margin-bottom:7px}
+ #dive .d-offerings .d-link{min-height:36px;font-size:11px}
+ #dive .d-links button{font-size:10.9vh}
+ #dive .d-secondary{font-size:13px;line-height:1.5;gap:2px}
+ #dive .d-intro-actions .d-link{font-size:11px;min-height:34px;padding:0 .86em}
 }

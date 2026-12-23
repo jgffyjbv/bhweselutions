@@ -126,3 +126,8 @@ export function sculpt(shared){
     spine.rotation.z=body.rotation.z;
   }};
 }
+
+export function crystal(shared,shine=1){
+  return new T.ShaderMaterial({vertexShader,fragmentShader,transparent:true,depthWrite:true,
+    uniforms:{...shared,mode:{value:1},shine:{value:shine},power:{value:1}}});
+}

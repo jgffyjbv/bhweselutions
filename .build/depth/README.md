@@ -11,3 +11,5 @@ To rebuild the checked-in browser script, make three@0.170.0 resolvable by esbui
 - The standard homepage remains available through ?view=simple. It is the default for reduced motion, disabled JavaScript, unsupported WebGL and links to sections that only appear in the standard view.
 
 Check the opening, project previews, Ask a question, quote form, slideshows, standard view and contact details on desktop and mobile after changes. The real site includes live message and order forms.
+
+The same bundle also animates the service directory after Slideshows and the standalone /services page. The shared glass ornament lives in studio.js here. The DOM controls for the standalone pages live in hp/studio.js. Keep service names and quote option values in sync across index.html, services.html, website-redesign.html, hp/site.js and the data-want attributes in order.html. The comparison on /website-redesign uses screenshots of BH's own old homepage and the proposed new one.

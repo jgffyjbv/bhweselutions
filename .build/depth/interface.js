@@ -43,7 +43,7 @@ export function interfaceLayer(page,phases,pointer){
  const root=document.documentElement;
  const down=q('.d-down'),enter=q('.d-dive'),ask=q('.d-ask'),brand=q('.d-brand'),nav=q('.d-nav'),wave=q('.d-nav path');
  const intro=q('.d-intro'),rail=q('.d-carousel'),controls=q('.d-switch'),label=q('.d-switch span'),all=q('.d-all');
- const film=q('.d-cinema'),contact=q('.d-contact'),meter=q('.d-meter i');
+ const film=q('.d-cinema'),services=q('.d-offerings'),contact=q('.d-contact'),meter=q('.d-meter i');
  const toggle=q('.d-toggle'),directory=q('#d-directory'),pause=q('.d-pause');
  const hasSound=sound(page);
  let w,h,span,chapter=0,selected=-1,settle,scheduled=0,projection=0,opened=false,goal;
@@ -135,7 +135,7 @@ export function interfaceLayer(page,phases,pointer){
    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
       e.preventDefault();let dir=e.key==='ArrowRight'?1:-1;
       if(chapter===2)step(dir);
-      else jump(['home','intro','work','film','contact'][clamp(chapter+dir,0,4)]);
+      else jump(['home','intro','work','film','services','contact'][clamp(chapter+dir,0,5)]);
    }
  });
  let startX,startY,suppress=false,swiping=false;
@@ -173,9 +173,10 @@ export function interfaceLayer(page,phases,pointer){
    const n=(s-phases.work)/phases.step;
    const work=smooth(phases.work-.62,phases.work-.09,s)*smooth(last+.67,last+.12,s);
    const filmAlpha=smooth(last+.36,phases.film-.16,s)*smooth(phases.film+.84,phases.film+.14,s);
-   const reach=smooth(phases.film+.42,phases.contact-.13,s);
+   const directoryAlpha=smooth(phases.film+.66,phases.services-.28,s)*smooth(phases.services+.84,phases.services+.36,s);
+   const reach=smooth(phases.services+.64,phases.contact-.12,s);
    const pitch=smooth(.63,1.04,s)*smooth(1.85,1.41,s);
-   chapter=s<.71?0:s<1.83?1:s<last+.5?2:s<phases.film+.62?3:4;
+   chapter=s<.71?0:s<1.83?1:s<last+.5?2:s<phases.film+.75?3:s<phases.services+.73?4:5;
    meter.style.top=(s/phases.contact*95.5)+'%';
    show(down,smooth(.27,.018,s));
    show(enter,smooth(.36,.028,s));
@@ -183,6 +184,7 @@ export function interfaceLayer(page,phases,pointer){
    show(brand,smooth(.21,.58,s));
    show(intro,pitch,'translate3d(-50%,calc(-50% + '+(phases.intro-s)*h*.35+'px),0)');
    show(film,filmAlpha,'translate3d(-50%,calc(-50% + '+(phases.film-s)*h*.47+'px),0) scale('+(1-.26*(1-filmAlpha))+')');
+   show(services,directoryAlpha,'translate(-50%,calc(-50% + '+(phases.services-s)*h*.32+'px))');
    show(contact,reach,'translate(-50%,calc(-50% + '+(1-reach)*h*.34+'px))');
    show(controls,work);show(all,work);
    if(work>0){

@@ -24,6 +24,7 @@ var dialog=one('dialog[aria-labelledby="quote-title"]'),form=one('#request');
 var notes={
  website:'Most business sites go live within days.',
  store:'Built around your catalog and checkout needs.',
+ redesign:'Share your current site and what you want to change. I’ll review it and send a plan in writing.',
  app:'I’ll quote your app based on what your team and customers need to do.',
  transfer:'Share your current site address and I’ll quote the move.',
  seo:'Every month, three months minimum.',
@@ -36,6 +37,7 @@ var placeholders={
  website:'I run a painting business in Monsey and want more quote requests…',
  store:'I run a bakery and want people to order online for Friday pickup…',
  slideshow:'Tell me about your song, language, and event date…',
+ redesign:'Our current site is at … Customers have trouble finding …',
  app:'Our team needs a way to manage customer bookings…',
  transfer:'My current website is…'
 };
@@ -50,14 +52,14 @@ function refresh(){
   body=body.join('\n');
   one('#email').href='mailto:info@bhwebs.com?subject='+encodeURIComponent('Quote request · '+label)+'&body='+encodeURIComponent(body);
   one('#whatsapp').href='https://wa.me/18455870531?text='+encodeURIComponent(body);
-  one('#brief').href='/order'+(id==='slideshow'?'?want=slideshow':'');
+  one('#brief').href='/order'+'?want='+encodeURIComponent(id);
 }
 var canDialog=!!(dialog&&typeof dialog.showModal==='function');
 each('[data-quote]',function(el){
   if(canDialog)el.setAttribute('aria-haspopup','dialog');
   el.addEventListener('click',function(e){
     if(!canDialog){
-      if(el.tagName==='BUTTON')w.location.href='/order'+(el.getAttribute('data-quote')==='slideshow'?'?want=slideshow':'');
+      if(el.tagName==='BUTTON')w.location.href='/order'+'?want='+encodeURIComponent(el.getAttribute('data-quote')||'other');
       return;
     }
     if(e.ctrlKey||e.metaKey||e.shiftKey)return;
@@ -85,6 +87,7 @@ if(canDialog){
 
 /* the star line in the hero: average of the rated reviews, every approved review counted (same rule as before) */
 try{
+  if(!one('#hrAvg'))return;
   var x=new XMLHttpRequest();
   x.open('GET','https://reviews.bhwebs.com/list',true);
   x.onload=function(){
@@ -106,6 +109,7 @@ try{
 (function(d,w){
   'use strict';
   var root=d.documentElement, hero=d.querySelector('.hero'), list=d.querySelector('.sites'), rail=d.querySelector('.rail');
+  if(!hero||!list||!rail)return;
   var buttons=rail.querySelectorAll('button'),bar=rail.querySelector('i'), sections=d.querySelectorAll('#work,#services,#about');
   var links=d.querySelectorAll('#nav a'),queued=false;
   function paint(){

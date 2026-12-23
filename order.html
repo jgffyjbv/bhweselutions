@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Start Your Project — BH Web Solutions</title>
-<meta name="description" content="Three quick questions and we'll start building your website — no back-and-forth needed. Fast, beautiful, budget-friendly websites by BH Web Solutions.">
+<meta name="description" content="Request a website, redesign, transfer, online store, app, slideshow, SEO and Google Ads, business phone line or AI assistant from BH Web Solutions.">
 <link rel="canonical" href="https://bhwebs.com/order">
 <link rel="alternate" hreflang="en" href="https://bhwebs.com/order">
 <link rel="alternate" hreflang="x-default" href="https://bhwebs.com/order">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Start Your Project — BH Web Solutions">
-<meta property="og:description" content="Tell us everything about your website and we'll start building — no back-and-forth needed.">
+<meta property="og:description" content="Choose the services you need and describe your project. BH Web Solutions will reply by email.">
 <meta property="og:url" content="https://bhwebs.com/order">
 <meta property="og:image" content="https://bhwebs.com/og-image.jpg">
 <meta property="og:image:secure_url" content="https://bhwebs.com/og-image.jpg">
@@ -181,12 +181,12 @@
 <section class="phead" aria-labelledby="h1">
   <div class="wrap">
     <p class="eyebrow"><span class="rule" aria-hidden="true"></span><span>Start your project</span></p>
-    <h1 id="h1">Let’s build your <em class="sw">website.</em></h1>
-    <p class="lede">Three quick questions and you're done. Upload your logo if you have one, and we'll take it from there.</p>
+    <h1 id="h1">Tell us about your <em class="sw">project.</em></h1>
+    <p class="lede">Starting from scratch or improving an existing site? Choose the services you need and tell us what you’d like to do.</p>
     <ul class="proof">
-      <li>Free logo included</li>
-      <li>Edit it yourself, anytime</li>
-      <li>You see your design before you pay the balance</li>
+      <li>English or Yiddish</li>
+      <li>Choose more than one service</li>
+      <li>Get a reply by email</li>
     </ul>
   </div>
 </section>
@@ -194,7 +194,7 @@
 <!-- ============ ORDER FORM (cobalt band, paper card) ============ -->
 <section class="call order" id="start" aria-label="Start your project">
   <div class="wrap">
-    <div class="rh"><span>Your project</span><span>Three quick questions</span></div>
+    <div class="rh"><span>Your project</span><span>Service request</span></div>
     <div class="ogrid">
 
       <div class="ofm">
@@ -203,34 +203,37 @@
             <p class="intro">Just answer what you can. We read every request and get back to you by email.</p>
             <p class="req"><b>*</b> denotes required fields.</p>
 
-            <!-- 1. Which website -->
+            <!-- 1. Services -->
             <fieldset class="step s1" aria-labelledby="q1">
-              <div class="qhead"><span class="n" aria-hidden="true">01</span><h2 id="q1">Which website do you want?</h2><p>Pick one or more.</p></div>
+              <div class="qhead"><span class="n" aria-hidden="true">01</span><h2 id="q1">What do you need?</h2><p>Choose one or more services.</p></div>
               <ul class="chips">
-                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" value="A business website"><span>A business website</span></label></li>
-                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" value="An online store"><span>An online store</span></label></li>
+                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" data-want="website" value="A business website"><span>A business website</span></label></li>
+                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" data-want="store" value="An online store"><span>An online store</span></label></li>
+                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" data-want="app" value="A web app or portal"><span>A web app or portal</span></label></li>
                 <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" value="Booking / appointments"><span>Booking / appointments</span></label></li>
-                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" value="A web app or portal"><span>A web app or portal</span></label></li>
-                <li><label class="chip js-other" data-target="existingBox"><input type="checkbox" name="fi-checkbox-site_goals" value="Move my existing website"><span>Move my existing website</span></label></li>
-                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" value="A slideshow video"><span>A slideshow video</span></label></li>
-                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" value="An AI assistant"><span>An AI assistant</span></label></li>
-                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" value="Not sure yet"><span>Not sure yet</span></label></li>
+                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" data-want="slideshow" value="A slideshow video"><span>A slideshow video</span></label></li>
+                <li><label class="chip js-other" data-target="existingBox"><input type="checkbox" name="fi-checkbox-site_goals" data-want="redesign" value="Redesign my existing website"><span>Redesign my existing website</span></label></li>
+                <li><label class="chip js-other" data-target="existingBox"><input type="checkbox" name="fi-checkbox-site_goals" data-want="transfer" value="Move my existing website"><span>Move my existing website</span></label></li>
+                <li><label class="chip js-other" data-target="existingBox"><input type="checkbox" name="fi-checkbox-site_goals" data-want="seo" value="SEO and Google Ads"><span>SEO and Google Ads</span></label></li>
+                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" data-want="phone" value="Business phone line"><span>Business phone line</span></label></li>
+                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" data-want="assistant" value="An AI assistant"><span>An AI assistant</span></label></li>
+                <li><label class="chip"><input type="checkbox" name="fi-checkbox-site_goals" data-want="other" value="Not sure yet"><span>Not sure yet</span></label></li>
               </ul>
-              <div class="fgroup reveal" id="existingBox"><label for="existing">Your current website</label><input type="url" id="existing" name="fi-text-existing_site" placeholder="Your current website, e.g. https://yoursite.com"></div>
+              <div class="fgroup reveal" id="existingBox"><label for="existing">Your current website <span class="hint">(optional)</span></label><input type="url" id="existing" name="fi-text-existing_site" placeholder="Your current website, e.g. https://yoursite.com"></div>
             </fieldset>
 
-            <!-- 2. What on it -->
+            <!-- 2. Project details -->
             <fieldset class="step" aria-labelledby="q2">
-              <div class="qhead"><span class="n" aria-hidden="true">02</span><h2 id="q2">What do you want on your website?</h2><p>In your own words. Short is fine.</p></div>
+              <div class="qhead"><span class="n" aria-hidden="true">02</span><h2 id="q2">What would you like to achieve?</h2><p>A sentence or two is enough.</p></div>
               <div class="fgroup">
                 <label for="services">Tell us about it <span class="rq">*</span></label>
-                <textarea id="services" name="fi-text-services_details" placeholder="What you sell or do, the pages you want, anything the site should do (orders, bookings, a price list…)"></textarea>
+                <textarea id="services" name="fi-text-services_details" placeholder="For example, I want my customers to be able to request a quote from their phones."></textarea>
               </div>
             </fieldset>
 
             <!-- 3. Design -->
             <fieldset class="step" aria-labelledby="q3">
-              <div class="qhead"><span class="n" aria-hidden="true">03</span><h2 id="q3">Any design or theme in mind?</h2><p>Or leave it to us. Either is fine.</p></div>
+              <div class="qhead"><span class="n" aria-hidden="true">03</span><h2 id="q3">Have a design in mind?</h2><p>Optional. Skip this if your project doesn’t need a design.</p></div>
               <ul class="chips">
                 <li><label class="chip js-other" data-target="designBox"><input type="checkbox" name="fi-checkbox-design_style" value="I have a design idea"><span>Yes, I have an idea</span></label></li>
                 <li><label class="chip"><input type="checkbox" name="fi-checkbox-design_style" value="Let BH decide"><span>Anything nice, you choose</span></label></li>
@@ -296,7 +299,7 @@
       <!-- sidebar -->
       <aside class="oside" aria-label="What you get and what happens next">
         <div class="sbox">
-          <h3>Included free with every website</h3>
+          <h3>For new websites</h3>
           <ul class="perks">
             <li><b>Free logo design</b> — if you need one, we design a clean, professional logo and include it with your site.</li>
             <li><b>Free editing — do it yourself</b> — after launch, update text, prices and photos anytime through a simple AI assistant. No coding, no extra fees.</li>
@@ -306,9 +309,9 @@
         <div class="sbox">
           <h3>What happens next</h3>
           <ol class="steps">
-            <li><span class="sk">First</span><div><h4>You send this form</h4><p>Three quick questions, plus your logo if you have one.</p></div></li>
+            <li><span class="sk">First</span><div><h4>You send this form</h4><p>Choose a service and tell us what you need.</p></div></li>
             <li><span class="sk">Then</span><div><h4>We answer by email</h4><p>Usually within a few hours, with the next steps.</p></div></li>
-            <li><span class="sk">Live</span><div><h4>Your site goes live</h4><p>Fast, done properly — and it's yours.</p></div></li>
+            <li><span class="sk">Next</span><div><h4>Review your project plan</h4><p>We’ll agree on the work, timing and cost before we start.</p></div></li>
           </ol>
         </div>
         <div class="sbox">
@@ -368,13 +371,26 @@
   var form=d.getElementById('orderForm');
   if(!form)return;
 
-  /* "Move my existing website" / "Yes, I have an idea" open their box (shown to everyone without script) */
+  /* Match only known choices. Set the service before revealing its related fields. */
+  var want=param('want');
+  each(form.querySelectorAll('input[data-want]'),function(input){
+    if(input.getAttribute('data-want')===want)input.checked=true;
+  });
   addC(form,'js');
-  each(form.querySelectorAll('.js-other'),function(opt){
-    var input=opt.querySelector('input'),box=d.getElementById(opt.getAttribute('data-target'));
-    if(!input)return;
-    function sync(){if(box)togC(box,'show',input.checked);if(box&&!input.checked){var t=box.querySelector('input');if(t)t.value='';}}
-    on(input,'change',sync);sync();
+  each(form.querySelectorAll('.reveal'),function(box){
+    var inputs=form.querySelectorAll('.js-other[data-target="'+box.id+'"] input');
+    if(!inputs.length)return;
+    function sync(){
+      var active=false;
+      each(inputs,function(input){if(input.checked)active=true;});
+      togC(box,'show',active);
+      each(box.querySelectorAll('input,textarea'),function(field){field.disabled=!active;});
+    }
+    each(inputs,function(input){
+      input.setAttribute('aria-controls',box.id);
+      on(input,'change',sync);
+    });
+    sync();
   });
 
   /* file uploads: up to 25 MB total, up to 10 files (needs a DataTransfer constructor; otherwise the plain picker stays) */
@@ -425,8 +441,6 @@
   function param(n){var m=new RegExp('[?&]'+n+'=([^&#]*)').exec(location.search);if(!m)return '';try{return decodeURIComponent(m[1].replace(/\+/g,' '));}catch(e){return m[1];}}
   function set(k,v){try{if(v)localStorage.setItem(k,v);}catch(e){}}
   function get(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
-  /* ?want=slideshow (links on /slideshows and the home page, Dec 13 2026) ticks "A slideshow video" */
-  if(param('want')==='slideshow'){var sc=form.querySelector('input[value="A slideshow video"]');if(sc)sc.checked=true;}
   var ref=param('ref')||param('code')||param('promo')||param('r')||get('bh_ref');
   var uS=param('utm_source')||get('bh_utm_source'),uM=param('utm_medium')||get('bh_utm_medium'),uC=param('utm_campaign')||get('bh_utm_campaign');
   set('bh_ref',ref);set('bh_utm_source',uS);set('bh_utm_medium',uM);set('bh_utm_campaign',uC);
@@ -447,8 +461,8 @@
     var name=val('name'),email=val('email'),services=val('services');
     var goals=form.querySelectorAll('input[name="fi-checkbox-site_goals"]:checked').length;
     if(!name||!email){showErr('Please add your name and email so we can reach you.');return;}
-    if(!goals){showErr('Please choose which website you want (or "Not sure yet").');return;}
-    if(!services){showErr('Please tell us in a few words what you want on your website.');return;}
+    if(!goals){showErr('Please choose a service or select "Not sure yet".');return;}
+    if(!services){showErr('Please tell us in a few words what you need.');return;}
 
     /* honeypot: if filled, it's almost certainly a bot; quietly pretend success, send nothing */
     var hp=form.querySelector('input[name="_honey"]');

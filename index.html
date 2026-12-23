@@ -30,10 +30,10 @@
 <link rel="preload" as="font" crossorigin type="font/woff" href="/hp/assets/sans.woff">
 <link rel="stylesheet" href="/hp/site.css?v=20261222b">
 <link rel="stylesheet" href="/hp/slideshows.css?v=20261222b">
-<link rel="stylesheet" href="/hp/depth.css?v=20261222d">
+<link rel="stylesheet" href="/hp/depth.css?v=20261222e">
 <script>
 (function(d){
-  if(location.search.indexOf('view=simple')<0 && /^(#(home|work|contact|slideshows|main))?$/.test(location.hash) && window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  if(location.search.indexOf('view=simple')<0 && /^(#(home|work|services|contact|slideshows|main))?$/.test(location.hash) && window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
     d.classList.add('divesoon');
     setTimeout(function(){d.classList.remove('divesoon')},4200);
   }
@@ -42,14 +42,14 @@
 <script>/* older iPads / phones without <dialog> or fetch: hide the "Watch sample" button (the picture stays) */(function(d){if(typeof HTMLDialogElement!=='function'||!window.fetch)d.documentElement.className+=' old';})(document)</script>
 <script>/* dark mode: the same switch as the rest of bhwebs.com (his Dec 1 rule "dark mode should be default"): dark unless this browser chose light (bh-theme=light).
    Only on browsers that understand the dark styles; older ones, no JavaScript and paper = light (his design as sent). */(function(d){var ok=false;try{ok=!!(window.CSS&&CSS.supports&&CSS.supports('selector(:is(a))'))}catch(e){}if(!ok)return;d.className+=' can-theme';function meta(){var k=d.getAttribute('data-theme')==='dark',m=document.querySelector('meta[name="theme-color"]'),b=document.querySelectorAll('.theme-toggle'),i;if(m)m.setAttribute('content',k?'#050b17':'#f4f7fc');for(i=0;i<b.length;i++)b[i].title=k?'Light mode':'Dark mode'}var s=null;try{s=localStorage.getItem('bh-theme')}catch(e){}if(s!=='light'){d.setAttribute('data-theme','dark')}meta();document.addEventListener('DOMContentLoaded',meta,false);d.addEventListener('click',function(e){var t=e.target;while(t&&t!==d){if(t.getAttribute&&t.getAttribute('data-theme-btn')!==null){var k=d.getAttribute('data-theme')!=='dark';if(k){d.setAttribute('data-theme','dark')}else{d.removeAttribute('data-theme')}try{if(k){localStorage.removeItem('bh-theme')}else{localStorage.setItem('bh-theme','light')}}catch(x){}meta();return}t=t.parentNode}},false)})(document.documentElement)</script>
-<script src="/hp/site.js?v=20261222b" defer></script>
-<script src="/hp/depth.js?v=20261222d" defer></script>
+<script src="/hp/site.js?v=20261222e" defer></script>
+<script src="/hp/depth.js?v=20261222e" defer></script>
 <script src="/hp/scene.js?v=20261222d" defer></script>
 <script src="/ss/player.js?v=20261213a" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJQ1YQ86ZX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PJQ1YQ86ZX');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://bhwebs.com/#website","name":"BH Web Solutions","alternateName":"bhwebs.com","url":"https://bhwebs.com/"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"BH Web Solutions","parentOrganization":{"@type":"Organization","name":"Gold Choice Tech LLC","url":"https://goldchoicetech.com/"},"url":"https://bhwebs.com/","description":"Custom websites, online stores, web apps, website migrations, SEO & Google Ads and business phone lines, in English and Yiddish.","telephone":"+1-845-576-6607","email":"info@bhwebs.com","areaServed":[{"@type":"AdministrativeArea","name":"Rockland County, New York"},{"@type":"AdministrativeArea","name":"Orange County, New York"},{"@type":"AdministrativeArea","name":"Sullivan County, New York"},{"@type":"AdministrativeArea","name":"Brooklyn, New York"},{"@type":"AdministrativeArea","name":"Queens, New York"},{"@type":"AdministrativeArea","name":"Nassau County, New York"},{"@type":"AdministrativeArea","name":"Westchester County, New York"},{"@type":"AdministrativeArea","name":"Staten Island, New York"},{"@type":"AdministrativeArea","name":"New Jersey"},{"@type":"AdministrativeArea","name":"Ohio"},{"@type":"AdministrativeArea","name":"Baltimore, Maryland"},{"@type":"AdministrativeArea","name":"Chicago, Illinois"},{"@type":"AdministrativeArea","name":"South Florida"},{"@type":"AdministrativeArea","name":"Los Angeles, California"}],"knowsLanguage":["English","Yiddish"],"serviceType":["Web design","E-commerce development","Custom web applications","Website migration","Search engine optimization","Business phone lines","Slideshow videos","AI assistants"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"BH Web Solutions","parentOrganization":{"@type":"Organization","name":"Gold Choice Tech LLC","url":"https://goldchoicetech.com/"},"url":"https://bhwebs.com/","description":"Websites, redesigns, online stores, web apps, slideshows, transfers, SEO and Google Ads, business phone lines and AI chat in English and Yiddish.","telephone":"+1-845-576-6607","email":"info@bhwebs.com","areaServed":[{"@type":"AdministrativeArea","name":"Rockland County, New York"},{"@type":"AdministrativeArea","name":"Orange County, New York"},{"@type":"AdministrativeArea","name":"Sullivan County, New York"},{"@type":"AdministrativeArea","name":"Brooklyn, New York"},{"@type":"AdministrativeArea","name":"Queens, New York"},{"@type":"AdministrativeArea","name":"Nassau County, New York"},{"@type":"AdministrativeArea","name":"Westchester County, New York"},{"@type":"AdministrativeArea","name":"Staten Island, New York"},{"@type":"AdministrativeArea","name":"New Jersey"},{"@type":"AdministrativeArea","name":"Ohio"},{"@type":"AdministrativeArea","name":"Baltimore, Maryland"},{"@type":"AdministrativeArea","name":"Chicago, Illinois"},{"@type":"AdministrativeArea","name":"South Florida"},{"@type":"AdministrativeArea","name":"Los Angeles, California"}],"knowsLanguage":["English","Yiddish"],"serviceType":["Web design","E-commerce development","Custom web applications","Website migration","Search engine optimization","Business phone lines","Slideshow videos","AI assistants"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do you need from me?", "acceptedAnswer": {"@type": "Answer", "text": "Start with your business name, what you offer, and how customers should reach you. Send any photos or wording you already have. If you need a logo, I’ll make one for you."}}, {"@type": "Question", "name": "How soon can we launch?", "acceptedAnswer": {"@type": "Answer", "text": "Most business websites go live within days. Stores and custom apps usually take longer. I’ll confirm the timing in writing before we begin."}}, {"@type": "Question", "name": "When do I pay?", "acceptedAnswer": {"@type": "Answer", "text": "I’ll give you a written price up front, including any recurring costs. You get to review your site’s design before paying the balance."}}, {"@type": "Question", "name": "Can I sell just one or two products?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I can often include one or two products on a business website. A full store makes sense when you need a larger catalog, search, and a shopping cart."}}, {"@type": "Question", "name": "Can I make changes after launch?", "acceptedAnswer": {"@type": "Answer", "text": "You can edit content and prices yourself. For help, send a message, photo, or voice note through client support. Support is available 24 hours a day, six days a week, and ongoing work is billed separately."}}, {"@type": "Question", "name": "Will it work on filtered phones and older iPads?", "acceptedAnswer": {"@type": "Answer", "text": "I test sites on older devices and with filters in mind. If your customers use a particular filter, tell me at the start so I can plan for it."}}, {"@type": "Question", "name": "Who owns the website?", "acceptedAnswer": {"@type": "Answer", "text": "You do. Your domain, payment account, and admin access are in your name. You keep them if you ever decide to switch providers."}}]}</script>
 </head>
 <body id="home">
@@ -102,6 +102,7 @@
    <button class="d-brand" data-go="home" aria-label="BH Web Solutions, back to the surface">BH<span>Web Solutions</span></button>
    <div class="d-nav" role="navigation" aria-label="Explore">
     <button data-go="work">Work</button>
+    <a href="/services">Services</a>
     <svg viewBox="0 0 60 24" aria-hidden="true"><path d="M1 12H59"/></svg>
     <button data-go="contact">Contact</button>
    </div>
@@ -112,7 +113,8 @@
     <h1>BH Web<br>Solutions</h1>
     <div class="d-intro-info"><p>Based in Brooklyn, NY</p>
     <p>I design and build websites, online stores and custom software. Work directly with me in English or Yiddish.</p>
-    <button class="d-link" data-go="work">Explore work <svg aria-hidden="true"><use href="#down"/></svg></button></div>
+    <div class="d-intro-actions"><button class="d-link" data-go="work">Work <svg aria-hidden="true"><use href="#down"/></svg></button>
+     <a class="d-link" href="/services">Services <svg aria-hidden="true"><use href="#diagonal"/></svg></a></div></div>
    </div>
    <div class="d-carousel" aria-label="Selected work"></div>
    <div class="d-switch">
@@ -130,6 +132,22 @@
     </button>
     <a href="/slideshows">Slideshows<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
    </div>
+   <section class="d-offerings" aria-label="Services">
+    <div><h2>What I build</h2>
+     <a href="/services#website">Business websites</a>
+     <a href="/services#store">Online stores</a>
+     <a href="/services#app">Custom web apps</a>
+     <a href="/slideshows">Slideshows</a>
+    </div>
+    <div><h2>Already have a site?</h2>
+     <a href="/website-redesign">Website redesign</a>
+     <a href="/website-transfers">Website transfers</a>
+     <a href="/services#seo">SEO and Google Ads</a>
+     <a href="/services#phone">Business phone line</a>
+     <a href="/services#assistant">AI chat for your site or WhatsApp</a>
+    </div>
+    <a class="d-link" href="/services">All services <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+   </section>
    <div class="d-contact">
     <span>✦ &nbsp; Get in touch &nbsp; ✦</span>
     <h2>Let’s build<span>.</span></h2>
@@ -148,11 +166,13 @@
      <button data-go="intro">Studio</button>
      <button data-go="work">Work</button>
      <button data-go="film">Slideshows</button>
+     <button data-go="services">Services</button>
      <button data-go="contact">Contact</button>
     </div>
     <div class="d-secondary">
      <a href="/work">All projects</a>
-     <a href="?view=simple#services">Services</a>
+     <a href="/services">All services</a>
+     <a href="/website-redesign">Website redesign</a>
      <a href="/about">About BH</a>
      <button type="button" class="d-talk">Ask a question</button>
      <a href="/support">Client support</a>
@@ -244,6 +264,7 @@
  <section id="services" class="space">
   <div class="wrap split">
    <div class="side"><p class="label">Services</p><h2>What I build<span>.</span></h2>
+   <a class="inline" href="/services">All services <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
    <canvas id="sculpture" width="640" height="440" aria-hidden="true"></canvas>
    </div>
    <div class="rows offer">
@@ -251,17 +272,23 @@
      <ul>
       <li>Custom design and logo</li><li>Click to call, WhatsApp, and inquiry forms</li><li>Update your own photos, prices, and text</li>
      </ul>
-     <a href="/order" class="inline" data-quote="website">Start my website <svg aria-hidden="true"><use href="#diagonal"/></svg></a></div></details>
+     <a href="/order?want=website" class="inline" data-quote="website">Start my website <svg aria-hidden="true"><use href="#diagonal"/></svg></a></div></details>
     <details><summary><span>02</span>Online store</summary><div><p>For customers who want to shop and pay from their phone.</p>
      <ul><li>Product catalog and search</li><li>Cart and secure checkout</li><li>Manage products and orders yourself</li></ul>
-     <a class="inline" href="/order" data-quote="store">Plan my store <svg aria-hidden="true"><use href="#diagonal"/></svg></a></div></details>
+     <a class="inline" href="/order?want=store" data-quote="store">Plan my store <svg aria-hidden="true"><use href="#diagonal"/></svg></a></div></details>
     <details><summary><span>03</span>Custom web app</summary><div><p>For businesses coordinating staff, bookings, or customer accounts.</p>
      <ul><li>Customer and staff logins</li><li>Dashboards built around your process</li><li>Price and timeline agreed in writing</li></ul>
-     <a class="inline" href="/order" data-quote="app">Discuss my app <svg aria-hidden="true"><use href="#diagonal"/></svg></a></div></details>
-    <details><summary><span>04</span>Move a WordPress or Wix site</summary><div><p>Keep the look your customers recognize while I rebuild the site for faster loading. Your domain and admin access stay in your name.</p><a class="inline" href="/website-transfers">See how a transfer works <svg aria-hidden="true"><use href="#diagonal"/></svg></a></div></details>
-    <details><summary><span>05</span>SEO and Google Ads</summary><div><p>I update business listings, work on the pages customers find through search, and manage Google Ads. You get a monthly report. The minimum term is three months.</p><button type="button" class="inline" data-quote="seo">Ask about monthly pricing <svg aria-hidden="true"><use href="#diagonal"/></svg></button></div></details>
-    <details><summary><span>06</span>Business phone line</summary><div><p>Use a separate business number that rings on your cell. Get a searchable call history and a written summary by email.</p><button type="button" class="inline" data-quote="phone">Ask about a business line <svg aria-hidden="true"><use href="#diagonal"/></svg></button></div></details>
-    <details><summary><span>07</span>AI chat for your site or WhatsApp</summary><div><p>Answer routine questions in English or Yiddish using information you provide. When a customer wants to speak with you, the assistant takes their contact details.</p><button type="button" class="inline" data-quote="assistant">Ask about an AI assistant <svg aria-hidden="true"><use href="#diagonal"/></svg></button></div></details>
+     <a class="inline" href="/order?want=app" data-quote="app">Discuss my app <svg aria-hidden="true"><use href="#diagonal"/></svg></a></div></details>
+    <details><summary><span>04</span>Slideshows</summary><div><p>Custom illustrations, music and timed lyrics for a school production, simcha or dinner.</p><a class="inline" href="/slideshows">Explore slideshows <svg aria-hidden="true"><use href="#diagonal"/></svg></a></div></details>
+    <div class="existing-intro"><p class="label">More services</p><h3>Already have a site?</h3>
+     <p>I can move it, help people find it on Google, or make it easier to follow up with customers.</p>
+     <a class="inline" href="https://wa.me/18455870531?text=Hi%2C%20could%20we%20talk%20about%20my%20current%20website%3F" target="_blank" rel="noopener">Talk to me on WhatsApp <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+    </div>
+    <details><summary><span>05</span>Website redesign</summary><div><p>Keep the parts your customers know and change what gets in their way. See the new design while your current site stays live.</p><a class="inline" href="/website-redesign">See a before and after <svg aria-hidden="true"><use href="#diagonal"/></svg></a></div></details>
+    <details><summary><span>06</span>Move a WordPress or Wix site</summary><div><p>Keep the look your customers recognize while I rebuild the site for faster loading. Your domain and admin access stay in your name.</p><a class="inline" href="/website-transfers">See how a transfer works <svg aria-hidden="true"><use href="#diagonal"/></svg></a></div></details>
+    <details><summary><span>07</span>SEO and Google Ads</summary><div><p>I update business listings, work on the pages customers find through search, and manage Google Ads. You get a monthly report. The minimum term is three months.</p><a class="inline" href="/order?want=seo" data-quote="seo">Ask about monthly pricing <svg aria-hidden="true"><use href="#diagonal"/></svg></a></div></details>
+    <details><summary><span>08</span>Business phone line</summary><div><p>Use a separate business number that rings on your cell. Get a searchable call history and a written summary by email.</p><a class="inline" href="/order?want=phone" data-quote="phone">Ask about a business line <svg aria-hidden="true"><use href="#diagonal"/></svg></a></div></details>
+    <details><summary><span>09</span>AI chat for your site or WhatsApp</summary><div><p>Answer routine questions in English or Yiddish using information you provide. When a customer wants to speak with you, the assistant takes their contact details.</p><a class="inline" href="/order?want=assistant" data-quote="assistant">Ask about an AI assistant <svg aria-hidden="true"><use href="#diagonal"/></svg></a></div></details>
    </div>
   </div>
  </section>
@@ -324,7 +351,7 @@
   <div class="foot-top">
     <div><a class="brand" href="#home" aria-label="BH Web Solutions home"><img width="77" height="46" src="/hp/assets/bh.svg" alt="BH"><span>Web<br>Solutions</span></a><p>Brooklyn, NY</p><p>English &amp; Yiddish</p></div>
     <div><h3>Explore</h3><a href="/work">All client work</a><a href="/about">About</a><a href="/guides/">Guides</a><a href="/web-design/">Areas served</a></div>
-    <div><h3>Projects</h3><a href="/order">Project form</a><a href="/website-transfers">Website transfers</a><a href="/slideshows">Slideshows</a><a href="https://goldchoicetech.com/">Business software</a></div>
+    <div><h3>Projects</h3><a href="/order">Project form</a><a href="/services">Services</a><a href="/website-redesign">Website redesign</a><a href="/website-transfers">Website transfers</a><a href="/slideshows">Slideshows</a><a href="https://goldchoicetech.com/">Business software</a></div>
     <div><h3>Clients</h3><a href="/support">Client support</a><a href="https://reviews.bhwebs.com/r">Leave a review</a><a href="/privacy">Privacy policy</a></div>
     <div><h3>Contact</h3><a href="tel:+18455766607">(845) 576-6607</a><a href="sms:+18455766607">Text me</a><a href="https://wa.me/18455870531" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@bhwebs.com">info@bhwebs.com</a></div>
   </div>
@@ -338,7 +365,7 @@
  <form id="request">
   <label>Project type
    <select name="project">
-    <option value="website">Business website</option><option value="store">Online store</option><option value="app">Custom web app</option><option value="transfer">Website transfer</option><option value="seo">SEO and Google Ads</option><option value="phone">Business phone line</option><option value="assistant">AI assistant</option><option value="slideshow">Slideshow</option><option value="other">I’m not sure yet</option>
+    <option value="website">Business website</option><option value="store">Online store</option><option value="app">Custom web app</option><option value="redesign">Website redesign</option><option value="transfer">Website transfer</option><option value="seo">SEO and Google Ads</option><option value="phone">Business phone line</option><option value="assistant">AI assistant</option><option value="slideshow">Slideshow</option><option value="other">I’m not sure yet</option>
    </select>
   </label>
   <p id="estimate" aria-live="polite"></p>

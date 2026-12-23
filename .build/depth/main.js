@@ -3,6 +3,7 @@ import {sculpt} from './glass.js';
 import {createJelly} from './pelagic.js';
 import {sea,composite} from './water.js';
 import {gallery,sphere,wake} from './objects.js';
+import {orb,studioLight} from './studio.js';
 import {interfaceLayer} from './interface.js';
 
 const root=document.documentElement, page=document.getElementById('dive');
@@ -11,7 +12,7 @@ const fishPlaces=[[.248,.77,.34,.56,.45],[-.214,-1.48,-1.25,.39,-.29],[-.31,1.77
 const smooth=(a,b,x)=>{let s=min(1,max(0,(x-a)/(b-a)));return s*s*(3-2*s)};
 const phases={home:0,intro:1.16,work:2.22,step:.57};
 const last=phases.work+7*phases.step;
-phases.film=last+1.17; phases.contact=phases.film+1.16;
+phases.film=last+1.17; phases.services=phases.film+1.29; phases.contact=phases.services+1.38;
 function surface(){
  root.classList.remove('divesoon','submerged');page.hidden=true;
 }
@@ -25,8 +26,9 @@ function dive(){
  const shared={cursor:{value:cursor},time:{value:0},travel:{value:0},viewport:{value:screen},chapter:{value:new T.Vector4()}};
  const mark=sculpt(shared),fish=[2,4,7].map(i=>createJelly(T,i)), spray=sea(shared,small);
  const post=composite(shared),globe=sphere(),trail=wake();
+ const jewel=orb(shared);
  const exhibit=gallery(shared,mark.body.children[1].material);
- ocean.add(mark.group,spray,...fish.map(f=>f.group),globe.group,exhibit.rig,exhibit.rack,trail.ribbon);
+ ocean.add(jewel.group,mark.group,spray,...fish.map(f=>f.group),globe.group,exhibit.rig,exhibit.rack,trail.ribbon);
  let w,h,ratio,span,ton=0,elapsed=0,progress=0,hover=0,prev=0,running=true;
  let quality=min(1.8,devicePixelRatio*1.24),limit=small?1140000:2600000;
  const ui=interfaceLayer(page,phases,pointer);
@@ -58,12 +60,15 @@ function dive(){
    cursor.lerp(pointer,1-Math.exp(-dt*3.2));
    const work=smooth(1.36,2.17,s)*smooth(last+.84,last+.03,s);
    const film=smooth(last+.12,phases.film-.06,s)*smooth(phases.film+.98,phases.film+.04,s);
-   const contact=smooth(phases.film+.15,phases.contact-.13,s);
+   const service=smooth(phases.film+.37,phases.services-.17,s)*smooth(phases.services+1.,phases.services+.24,s);
+   const contact=smooth(phases.services+.32,phases.contact-.13,s);
+   jewel.update(t,service,s-phases.services);
+   jewel.group.scale.setScalar(ratio<1?.67:Math.min(1.05,ratio*.65));
    const fly=smooth(.1,.71,s)*smooth(1.24,.69,s);
    const enter=smooth(.71,1.23,s),exit=smooth(1.4,2.15,s);
    const intro=enter*(1-exit);
    shared.travel.value=s;shared.time.value=t;
-   shared.chapter.value.set(work,film,contact,fly);
+   shared.chapter.value.set(work,film,Math.max(service*.64,contact),fly);
    camera.position.set(cursor.x*.47,cursor.y*.27,11.52);
    camera.lookAt(cursor.x*.112,cursor.y*.079,0);
    const float=sin(t*.61)*.081;
@@ -111,3 +116,6 @@ function dive(){
 if(root.classList.contains('divesoon')){
  try{dive()}catch(error){surface();console.warn('Using the standard BH view.',error)}
 }
+
+const ornament=document.getElementById('studio-aura');
+if(ornament)studioLight(ornament);
