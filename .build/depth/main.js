@@ -12,7 +12,9 @@ const {min,max,sin,cos,PI}=Math;
 const fishPlaces=[[.44,-1.39,-1.7,.47,.33],[.03,2.51,-1.64,.27,-.43],[-.022,-3.18,-2.7,.29,.14]];
 const smooth=(a,b,x)=>{let s=min(1,max(0,(x-a)/(b-a)));return s*s*(3-2*s)};
 const phases={home:0,intro:1.16,work:2.22,step:.57};
-const last=phases.work+7*phases.step;
+// Build the scroll timeline from the same links used by the standard gallery.
+const projects=[...document.querySelectorAll('.sites [data-peek]')];
+const last=phases.work+Math.max(0,projects.length-1)*phases.step;
 phases.film=last+1.17; phases.services=phases.film+1.29; phases.contact=phases.services+1.38;
 function surface(){
  root.classList.remove('divesoon','submerged');page.hidden=true;
@@ -32,7 +34,7 @@ function dive(){
  ocean.add(hero.group,jewel.group,mark.group,spray,...fish.map(f=>f.group),globe.group,exhibit.rig,exhibit.rack,trail.ribbon);
  let w,h,ratio,span,ton=0,elapsed=0,progress=0,prev=0,running=true;
  let quality=min(1.8,devicePixelRatio*1.24),limit=small?1140000:2600000;
- const ui=interfaceLayer(page,phases,pointer);
+ const ui=interfaceLayer(page,phases,pointer,projects,last);
  function resolution(){
    const d=min(quality,Math.sqrt(limit/(w*h)));
    screen.set(max(1,Math.round(w*d)),max(1,Math.round(h*d)));

@@ -38,24 +38,23 @@ function sound(page){
 
 }
 
-export function interfaceLayer(page,phases,pointer){
+export function interfaceLayer(page,phases,pointer,projects,last){
  const q=s=>page.querySelector(s);
  const root=document.documentElement;
  const cover=q('.d-cover'),down=q('.d-down'),ask=q('.d-ask'),abyss=q('.abyss');
  const markers=[...page.querySelectorAll('.d-track button')],counter=q('.d-counter span'),progressBar=q('.d-counter i');
  const project=q('.d-project'),projectName=q('.d-project h2'),detail=q('.d-project .d-description'),category=q('.d-project .d-overline span');
- const projects=[...document.querySelectorAll('.sites [data-peek]')];
  const intro=q('.d-intro'),rail=q('.d-carousel'),controls=q('.d-switch'),label=q('.d-switch span');
  const film=q('.d-cinema'),services=q('.d-offerings'),contact=q('.d-contact');
  const toggle=q('.d-toggle'),directory=q('#d-directory'),pause=q('.d-pause');
  sound(page);
  let w,h,span,chapter=0,selected=-1,settle,scheduled=0,current=-1,opened=false,goal;
- const colors=['55,159,188','238,111,68','119,78,226','53,121,222','217,78,61','233,160,54','25,181,182','80,155,112'];
  const panels=projects.map((source,i)=>{
    const a=source.cloneNode(false), img=source.querySelector('img').cloneNode(true);
    const name=source.querySelector('.nm').textContent;
-   a.className='d-panel'; a.style.setProperty('--c',colors[i]);
-   a.draggable=img.draggable=false;img.loading='eager';
+   a.className='d-panel'; a.style.setProperty('--c',source.dataset.glow||'90,190,200');
+   a.draggable=img.draggable=false;img.fetchPriority='low';
+   if(i<2||i===projects.length-1)img.loading='eager';
    a.setAttribute('aria-label','Preview '+name);
    a.innerHTML='<span class="nm vh"></span><i aria-hidden="true"></i>';
    a.querySelector('.nm').textContent=name;
@@ -67,7 +66,7 @@ export function interfaceLayer(page,phases,pointer){
    rail.append(a);return a;
  });
  q('.d-project button').addEventListener('click',()=>panels[selected]?.click());
- const count=panels.length,last=phases.work+(count-1)*phases.step;
+ const count=panels.length;
  const workPos=n=>phases.work+clamp(n,0,count-1)*phases.step;
  const ui={dirty:true,paused:false,resize(W,H,S){w=W;h=H;span=S;ui.dirty=true},jump,tick};
  function modal(){return document.querySelector('dialog[open],.hlp.on')||root.classList.contains('peek-on')}
@@ -200,6 +199,8 @@ export function interfaceLayer(page,phases,pointer){
      const active=clamp(round(n),0,count-1);
      if(active!==selected){
        selected=active;
+       // Fetch upcoming previews in either direction, including panels behind the selected card.
+       for(let d=-2;d<=2;d++)panels[(active+d+count)%count].querySelector('img').loading='eager';
        projectName.textContent=projects[active].querySelector('.nm').textContent;
        detail.textContent=projects[active].querySelector('p').textContent;
        category.textContent=projects[active].querySelector('.tag').textContent;
