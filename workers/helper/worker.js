@@ -2,12 +2,14 @@
 // → {reply}. Workers AI (his rule: Cloudflare AI first). Knowledge = the live home page
 // text, read through the SITE service binding and kept 10 minutes per isolate.
 
+import { desk } from "./botdesk.mjs"; // the checks every bot shares (bot-desk, Dec 23 2026)
 const MODEL = "@cf/deepseek-ai/deepseek-v4.1-flash-1017"; // same model as bots.bhwebs.com
 const PER_IP_DAY = 40;     // questions per visitor per day
 const SITE_DAY = 400;      // questions per day for the whole site (cost cap)
 
 const PHONE = "(845) 576-6607";
 const FALLBACK = "Sorry, I can't answer right now. Tap \"Talk to us\" below, or call or text " + PHONE + ".";
+const STOPPED = "I am not sure about that one. Tap \"Talk to us\" below and a real person will answer you, or call or text " + PHONE + ".";
 const LIMIT_MSG = "That's all the questions I can take for now. Tap \"Talk to us\" below and a real person will answer you, or call or text " + PHONE + ".";
 
 const RULES = `You are the question helper on bhwebs.com, the website of BH Web Solutions, a web design business in Brooklyn, NY. Visitors are mostly local business owners (Brooklyn, Monsey, Lakewood and more), many of them heimish.
@@ -115,7 +117,7 @@ function tidy(t) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const origin = request.headers.get("origin") || "";
     // preview copies (*-bhweselutions.avrumy95.workers.dev) call bhwebs.com/helper/ask cross-origin
@@ -145,6 +147,7 @@ export default {
 
     const page = String(body.page || "/").replace(/[^\w\/.-]/g, "").slice(0, 80);
     const system = RULES + "\n\nThe visitor is on the page: bhwebs.com" + page + "\n\nSITE TEXT:\n" + (await siteText(env));
+    const t0 = Date.now(), keep = (f) => { if (ctx && env.KV) ctx.waitUntil(desk.keep(env.KV, Object.assign({ bot: "bhwebs-helper", ip, turns: msgs, ms: Date.now() - t0 }, f))); };
     try {
       const res = await env.AI.run(MODEL, {
         messages: [{ role: "system", content: system }].concat(msgs),
@@ -153,9 +156,12 @@ export default {
         temperature: 0.3,
       });
       const reply = tidy(replyText(res));
-      return json({ reply: reply || FALLBACK }, 200, cors);
+      const blocked = reply ? desk.stopped(reply, { known: system + "\n" + msgs.map((m) => m.content).join("\n"), ours: system }) : [];
+      keep({ blocked, failed: !reply });
+      return json({ reply: blocked.length ? STOPPED : reply || FALLBACK }, 200, cors);
     } catch (e) {
       console.error("ai failed", String(e && e.message || e));
+      keep({ failed: true });
       return json({ reply: FALLBACK }, 200, cors);
     }
   },
