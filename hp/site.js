@@ -27,7 +27,7 @@ var notes={
  redesign:'Share your current site and what you want to change. I’ll review it and send a plan in writing.',
  app:'I’ll quote your app based on what your team and customers need to do.',
  transfer:'Share your current site address and I’ll quote the move.',
- seo:'Every month, three months minimum.',
+ seo:'Monthly reports are included. The minimum term is three months.',
  phone:'Tell me how you handle calls now.',
  assistant:'Let me know if you want chat on your website, WhatsApp, or both.',
  slideshow:'Tell me the song, the language and the date of your event.',
@@ -39,13 +39,21 @@ var placeholders={
  slideshow:'Tell me about your song, language, and event date…',
  redesign:'Our current site is at … Customers have trouble finding …',
  app:'Our team needs a way to manage customer bookings…',
- transfer:'My current website is…'
+ transfer:'My current website is…',
+ seo:'I’d like people searching for … in … to find my business.',
+ phone:'I’d like a separate number for …',
+ assistant:'I’d like it to answer questions about … in English or Yiddish.',
+ other:'My business is … and I’d like help with …'
 };
 function refresh(){
   var project=form.elements.project,id=project.value;
   var label=project.options[project.selectedIndex].textContent;
   var extra=form.elements.message.value.replace(/^\s+|\s+$/g,'');
-  one('#estimate').textContent=notes[id]||'';
+  var current=one('#request input[value="'+id+'"]');
+  if(current)current.checked=true;
+  one('#project-count').textContent=form.elements.message.value.length+' / 650';
+  var tip=one('#estimate');
+  if(tip.textContent!==notes[id])tip.textContent=notes[id]||'';
   form.elements.message.placeholder=placeholders[id]||'Tell me a little about your business and what you need…';
   var lines=['Hi, I’d like to discuss a project.',id==='other'?'Can you help me choose the right service?':'Project: '+label,extra,'Could you send me your recommendation, price, and timeline?'];
   var body=[];for(var i=0;i<lines.length;i++)if(lines[i])body.push(lines[i]);
@@ -68,16 +76,30 @@ each('[data-quote]',function(el){
     if(q)form.elements.project.value=q;
     refresh();
     dialog.showModal();
+    dialog.scrollTop=0;form.scrollTop=0;
   });
 });
 if(form){
-  form.addEventListener('input',refresh);
-  form.addEventListener('change',refresh);
+  function update(e){
+    if(e.target.name==='choice')form.elements.project.value=e.target.value;
+    refresh();
+  }
+  form.addEventListener('input',update);
+  form.addEventListener('change',update);
+  one('#brief').addEventListener('click',function(e){
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    try{
+      var message=form.elements.message.value;
+      sessionStorage.removeItem('bh-project-transfer');
+      if(message)sessionStorage.setItem('bh-project-transfer',JSON.stringify({time:Date.now(),service:form.elements.project.value,message:message}));
+    }catch(ignored){}
+  });
   form.addEventListener('submit',function(e){e.preventDefault();});
   refresh();
 }
 if(canDialog){
-  one('dialog .close').addEventListener('click',function(){dialog.close();});
+  if(d.body.hasAttribute('data-open-project'))dialog.showModal();
+  one('.project-start .close').addEventListener('click',function(){dialog.close();});
   dialog.addEventListener('click',function(e){
     if(e.target!==dialog)return;
     var b=dialog.getBoundingClientRect();

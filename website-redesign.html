@@ -17,7 +17,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/hp/site.css?v=20261222b">
 <link rel="stylesheet" href="/hp/studio.css?v=20261222e">
-<script src="/hp/site.js?v=20261222e" defer></script>
+<link rel="stylesheet" href="/hp/project.css?v=20261222h">
+<script src="/hp/project.js?v=20261222h" defer></script>
+<script src="/hp/site.js?v=20261222h" defer></script>
 <script src="/hp/studio.js?v=20261222e" defer></script>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Website redesign", "url": "https://bhwebs.com/website-redesign", "description": "Compare an original site and its new design. See how BH Web Solutions updates the look and navigation of an existing website and lets you review it before launch.", "provider": {"@type": "Organization", "name": "BH Web Solutions", "url": "https://bhwebs.com/"}}</script>
@@ -87,27 +89,41 @@
  <button class="studio-help" type="button" hidden>Ask a question</button>
  <a href="/support">Client support</a><a href="mailto:info@bhwebs.com">info@bhwebs.com</a>
 </footer>
-<dialog aria-labelledby="quote-title">
+<dialog class="project-start" aria-labelledby="quote-title">
  <button type="button" class="close" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
- <p class="label">Get a quote</p>
- <h2 id="quote-title">What do you need?</h2>
- <form id="request">
-  <label>Project type
-   <select name="project">
+ <div class="project-frame">
+  <div class="project-art">
+   <div class="project-sea" aria-hidden="true"><i></i><i></i><i></i></div>
+   <img class="project-logo" alt="BH Web Solutions" src="/hp/assets/bh.svg" width="52" height="31">
+   <div class="project-heading">
+    <h2 id="quote-title" tabindex="-1" autofocus>Start a <br>project<span>.</span></h2>
+    <p>English or Yiddish</p>
+   </div>
+  </div>
+  <form id="request">
+   <div class="project-top">
+    <h3 id="service-question">What do you need?</h3>
+    <label class="project-select">Project type
+     <select name="project">
     <option value="website">Business website</option><option value="store">Online store</option><option value="app">Custom web app</option><option value="redesign">Website redesign</option><option value="transfer">Website transfer</option><option value="seo">SEO and Google Ads</option><option value="phone">Business phone line</option><option value="assistant">AI assistant</option><option value="slideshow">Slideshow</option><option value="other">I’m not sure yet</option>
    </select>
-  </label>
-  <p id="estimate" aria-live="polite"></p>
-  <label>About your project <span>(optional)</span>
-   <textarea dir="auto" rows="3" name="message" maxlength="650" placeholder="I run a bakery in Monsey and want customers to order online…"></textarea>
-  </label>
-  <p class="help">Choose where to review and send your request. You can add photos or a voice note in WhatsApp.</p>
-  <div class="actions">
-    <a class="button blue" id="whatsapp" href="https://wa.me/18455870531" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
-    <a class="button outline" id="email" href="mailto:info@bhwebs.com"><svg aria-hidden="true"><use href="#mail"/></svg>Email</a>
-  </div>
- </form>
- <div class="more-contact"><a href="/order" id="brief">Use the full project form</a><a href="tel:+18455766607">(845) 576-6607</a></div>
+    </label>
+    <p id="estimate" aria-live="polite"></p>
+   </div>
+   <div class="project-message">
+    <div><label for="project-note">About your project <span>(optional)</span></label><span id="project-count" aria-hidden="true">0 / 650</span></div>
+    <textarea dir="auto" id="project-note" rows="3" name="message" maxlength="650" placeholder="I run a bakery in Monsey and want customers to order online…"></textarea>
+   </div>
+   <div class="project-send">
+    <p>Choose where to review and send your request. <span>You can add photos or a voice note in WhatsApp.</span></p>
+    <div class="project-actions">
+     <a id="whatsapp" href="https://wa.me/18455870531" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+     <a id="email" href="mailto:info@bhwebs.com"><svg aria-hidden="true"><use href="#mail"/></svg>Email</a>
+    </div>
+   </div>
+   <div class="project-foot"><a href="/order" id="brief">Use the full project form <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="tel:+18455766607">(845) 576-6607</a></div>
+  </form>
+ </div>
 </dialog>
 
 <script defer src="/js/helper.js?v=20261214a"></script>
