@@ -2,7 +2,7 @@
    All coordinates in the scene are relative to the 1672 x 941 composition. */
 (function(d,w){
 'use strict';
-if(d.documentElement.classList.contains('submerged'))return;
+if(!d.documentElement.classList.contains('landscape'))return;
 var hero=d.querySelector('.hero'), scenery=hero.querySelector('.scenery'), air=hero.querySelector('.air');
 var pitch=hero.querySelector('.pitch'), gallery=hero.querySelector('.switch'), worlds=hero.querySelectorAll('.world');
 var root=d.documentElement, motion=hero.querySelector('.motion'), sound=hero.querySelector('.soundscape');

@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {sculpt} from './glass.js';
+import {createMedusa} from './medusa.js';
 import {createJelly} from './pelagic.js';
 import {sea,composite} from './water.js';
 import {gallery,sphere,wake} from './objects.js';
@@ -8,7 +9,7 @@ import {interfaceLayer} from './interface.js';
 
 const root=document.documentElement, page=document.getElementById('dive');
 const {min,max,sin,cos,PI}=Math;
-const fishPlaces=[[.248,.77,.34,.56,.45],[-.214,-1.48,-1.25,.39,-.29],[-.31,1.77,-3.1,.22,.18]];
+const fishPlaces=[[.44,-1.39,-1.7,.47,.33],[.03,2.51,-1.64,.27,-.43],[-.022,-3.18,-2.7,.29,.14]];
 const smooth=(a,b,x)=>{let s=min(1,max(0,(x-a)/(b-a)));return s*s*(3-2*s)};
 const phases={home:0,intro:1.16,work:2.22,step:.57};
 const last=phases.work+7*phases.step;
@@ -24,12 +25,12 @@ function dive(){
  const small=matchMedia('(max-width:760px)').matches;
  const pointer=new T.Vector2(),cursor=new T.Vector2(),screen=new T.Vector2();
  const shared={cursor:{value:cursor},time:{value:0},travel:{value:0},viewport:{value:screen},chapter:{value:new T.Vector4()}};
- const mark=sculpt(shared),fish=[2,4,7].map(i=>createJelly(T,i)), spray=sea(shared,small);
+ const hero=createMedusa(T),mark=sculpt(shared),fish=[2,4,7].map(i=>createJelly(T,i)), spray=sea(shared,small);
  const post=composite(shared),globe=sphere(),trail=wake();
  const jewel=orb(shared);
  const exhibit=gallery(shared,mark.body.children[1].material);
- ocean.add(jewel.group,mark.group,spray,...fish.map(f=>f.group),globe.group,exhibit.rig,exhibit.rack,trail.ribbon);
- let w,h,ratio,span,ton=0,elapsed=0,progress=0,hover=0,prev=0,running=true;
+ ocean.add(hero.group,jewel.group,mark.group,spray,...fish.map(f=>f.group),globe.group,exhibit.rig,exhibit.rack,trail.ribbon);
+ let w,h,ratio,span,ton=0,elapsed=0,progress=0,prev=0,running=true;
  let quality=min(1.8,devicePixelRatio*1.24),limit=small?1140000:2600000;
  const ui=interfaceLayer(page,phases,pointer);
  function resolution(){
@@ -72,29 +73,45 @@ function dive(){
    camera.position.set(cursor.x*.47,cursor.y*.27,11.52);
    camera.lookAt(cursor.x*.112,cursor.y*.079,0);
    const float=sin(t*.61)*.081;
-   hover+=((Math.hypot(pointer.x*ratio,pointer.y)<.28 && pointer.lengthSq()>.0001 && s<.25?1:0)-hover)*(1-Math.exp(-dt*4));
-   const scale=(1+.081*hover)*min(1,ratio*1.5)*(1-.47*fly+intro*(ratio<.9?.98:1.77));
+   const tall=ratio<1.03;
+   const rise=smooth(.015,.95,s);
+   hero.group.visible=s<1;
+   if(hero.group.visible){
+     const pulse=t*.5;
+     const jellySize=tall?min(1.96,ratio*3.09):min(3.25,ratio*1.67);
+     const px=(tall?.055:.218)*10*ratio,py=tall?2.47:1.15;
+     hero.group.scale.setScalar(jellySize*(1+.58*rise));
+     hero.group.position.set(px+.15*cos(pulse*.75)+cursor.x*.24+rise*(tall?1.7:.54),py+.13*sin(pulse)+cursor.y*.20+rise*6.3,.21*sin(t*.41)+rise*3.);
+     hero.group.rotation.set(-.21+.09*sin(t*.39)+cursor.y*.135,.35+.22*cos(.34*t)+cursor.x*.33,-.37+.064*cos(.58*t)-.08*cursor.x-.48*rise);
+     hero.update(t,smooth(.94,.32,s));
+   }
+   const scale=min(1,ratio*1.42)*(1-.28*fly+intro*(tall?.86:1.12));
    mark.group.scale.setScalar(scale);
-   mark.group.position.set((ratio<.9?.05:1.14)*intro+.24*sin(s*6.)+cursor.x*.15,float+.11*cursor.y+exit*9+(ratio<.9?1.:0)*intro,.31*cos(s*4.)-fly*2.7);
+   mark.group.position.set((tall?.13:.94)*intro+.24*sin(s*6.)+cursor.x*.15,float+.11*cursor.y+exit*9+(tall?1.15:0)*intro-3.9*(1-rise),.31*cos(s*4.)-fly*1.65);
    mark.body.rotation.order='YXZ';
    mark.body.rotation.set(-.10+.07*sin(t*.42)-.15*cursor.y+fly*.38,
-     -.12+.21*sin(t*.39)+.11*hover+cursor.x*(.29+hover*.65)+PI*2.28*smooth(.008,1.18,s)+exit*3.1415,
+     -.12+.20*sin(t*.39)+cursor.x*.32+PI*2.1*smooth(.19,1.18,s)+exit*3.1415,
      -.042+.037*sin(t*.59)+.09*cursor.x+intro*.24);
-   mark.update(t,s,smooth(1.99,1.46,s)*(1-intro*(ratio<1?.63:.47)));
+   mark.update(t,s,smooth(.36,.76,s)*smooth(1.99,1.46,s)*(1-intro*(tall?.59:.3)));
    fish.forEach(({group,update},i)=>{
      const [x,y,z,size,angle]=fishPlaces[i];
      const ft=t*(.28+i*.033)+3.6*i;
-     group.scale.setScalar(size*min(1,ratio*1.41)*(1+fly));
+     group.scale.setScalar(size*min(1,ratio*1.13)*(1+fly));
      group.position.set(x*10*min(2,ratio)+.41*cos(ft)+s*angle*1.27,y+.29*sin(ft*.87)+.8*sin(ft*.34)+1.65*s,z+1.02*cos(ft*.6)+2.65*fly);
+     if(tall){
+       group.position.x=ratio*(i===0?-4.4:i===1?4.3:-3.15)+.12*cos(ft);
+       group.position.y=(i===0?2.17:i===1?.31:3.1)+.22*sin(ft*.58)+rise*3.;
+     }
      const distance=group.position.x-5*cursor.x*ratio;
      const repel=Math.exp(-.46*(distance*distance+(group.position.y-5*cursor.y)**2));
      group.position.x+=distance*repel*.87;
      group.position.y+=repel*.52;
      group.rotation.set(-.25+.2*cos(ft),ft*.6,angle+.27*sin(ft*.51)+distance*repel*.33);
-     update(t,(.89-.18*i)*smooth(1.35,.55,s));
+     update(t,(.69-.12*i)*smooth(1.09,.44,s));
    });
    globe.update(t,contact);globe.group.position.y=-4*(1-contact);
    exhibit.update(t,s,work,film);
+   exhibit.rack.position.x+=(tall?0:ratio*1.3)*work;
    trail.update(pointer,dt,w,h);
    ui.tick(s,speed,t,cursor);
    post.render(renderer,ocean,camera);

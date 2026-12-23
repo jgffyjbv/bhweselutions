@@ -35,26 +35,29 @@ function sound(page){
  });
  document.addEventListener('visibilitychange',volumeChange);
  new MutationObserver(volumeChange).observe(playing,{attributes:true,attributeFilter:['open']});
- return ()=>on;
+
 }
 
 export function interfaceLayer(page,phases,pointer){
  const q=s=>page.querySelector(s);
  const root=document.documentElement;
- const down=q('.d-down'),enter=q('.d-dive'),ask=q('.d-ask'),brand=q('.d-brand'),nav=q('.d-nav'),wave=q('.d-nav path');
- const intro=q('.d-intro'),rail=q('.d-carousel'),controls=q('.d-switch'),label=q('.d-switch span'),all=q('.d-all');
- const film=q('.d-cinema'),services=q('.d-offerings'),contact=q('.d-contact'),meter=q('.d-meter i');
+ const cover=q('.d-cover'),down=q('.d-down'),ask=q('.d-ask'),abyss=q('.abyss');
+ const markers=[...page.querySelectorAll('.d-track button')],counter=q('.d-counter span'),progressBar=q('.d-counter i');
+ const project=q('.d-project'),projectName=q('.d-project h2'),detail=q('.d-project .d-description'),category=q('.d-project .d-overline span');
+ const projects=[...document.querySelectorAll('.sites [data-peek]')];
+ const intro=q('.d-intro'),rail=q('.d-carousel'),controls=q('.d-switch'),label=q('.d-switch span');
+ const film=q('.d-cinema'),services=q('.d-offerings'),contact=q('.d-contact');
  const toggle=q('.d-toggle'),directory=q('#d-directory'),pause=q('.d-pause');
- const hasSound=sound(page);
- let w,h,span,chapter=0,selected=-1,settle,scheduled=0,projection=0,opened=false,goal;
+ sound(page);
+ let w,h,span,chapter=0,selected=-1,settle,scheduled=0,current=-1,opened=false,goal;
  const colors=['55,159,188','238,111,68','119,78,226','53,121,222','217,78,61','233,160,54','25,181,182','80,155,112'];
- const panels=[...document.querySelectorAll('.sites [data-peek]')].map((source,i)=>{
+ const panels=projects.map((source,i)=>{
    const a=source.cloneNode(false), img=source.querySelector('img').cloneNode(true);
-   const name=source.querySelector('.nm').textContent,tag=source.querySelector('.tag').textContent;
+   const name=source.querySelector('.nm').textContent;
    a.className='d-panel'; a.style.setProperty('--c',colors[i]);
    a.draggable=img.draggable=false;img.loading='eager';
-   a.innerHTML='<span class="d-info"></span><span class="nm"></span><span class="d-open">View project <svg aria-hidden="true"><use href="#diagonal"/></svg></span>';
-   a.querySelector('.d-info').textContent=tag;
+   a.setAttribute('aria-label','Preview '+name);
+   a.innerHTML='<span class="nm vh"></span><i aria-hidden="true"></i>';
    a.querySelector('.nm').textContent=name;
    a.prepend(img);
    a.addEventListener('click',e=>{
@@ -63,9 +66,10 @@ export function interfaceLayer(page,phases,pointer){
    });
    rail.append(a);return a;
  });
+ q('.d-project button').addEventListener('click',()=>panels[selected]?.click());
  const count=panels.length,last=phases.work+(count-1)*phases.step;
  const workPos=n=>phases.work+clamp(n,0,count-1)*phases.step;
- const ui={dirty:true,paused:false,resize(W,H,S){w=W;h=H;span=S;projection=w<700?.85*w:min(w*.57,h*.96);ui.dirty=true},jump,tick};
+ const ui={dirty:true,paused:false,resize(W,H,S){w=W;h=H;span=S;ui.dirty=true},jump,tick};
  function modal(){return document.querySelector('dialog[open],.hlp.on')||root.classList.contains('peek-on')}
  function stop(){cancelAnimationFrame(scheduled);scheduled=0;clearTimeout(settle);goal=undefined}
  function move(pos,instant=false){
@@ -96,7 +100,7 @@ export function interfaceLayer(page,phases,pointer){
  const menuParts=[...q('.abyss').children].filter(el=>el!==directory&&el!==toggle&&el.id!=='water');
  function menu(next){
    opened=next;toggle.setAttribute('aria-expanded',String(opened));
-   toggle.firstChild.textContent=next?'Close':'Index';
+   toggle.firstChild.textContent=next?'Close':'Menu';
    directory.hidden=!next;
    root.classList.toggle('d-locked',next);
    for(const part of menuParts)part.inert=next;
@@ -169,7 +173,7 @@ export function interfaceLayer(page,phases,pointer){
    if(move)el.style.transform=move;
  }
  function tick(s,speed,t,cursor){
-   ui.dirty=false;const narrow=w<700;
+   ui.dirty=false;const narrow=w/h<1.03;
    const n=(s-phases.work)/phases.step;
    const work=smooth(phases.work-.62,phases.work-.09,s)*smooth(last+.67,last+.12,s);
    const filmAlpha=smooth(last+.36,phases.film-.16,s)*smooth(phases.film+.84,phases.film+.14,s);
@@ -177,21 +181,29 @@ export function interfaceLayer(page,phases,pointer){
    const reach=smooth(phases.services+.64,phases.contact-.12,s);
    const pitch=smooth(.63,1.04,s)*smooth(1.85,1.41,s);
    chapter=s<.71?0:s<1.83?1:s<last+.5?2:s<phases.film+.75?3:s<phases.services+.73?4:5;
-   meter.style.top=(s/phases.contact*95.5)+'%';
-   show(down,smooth(.27,.018,s));
-   show(enter,smooth(.36,.028,s));
-   show(ask,work);
-   show(brand,smooth(.21,.58,s));
+   if(current!==chapter){
+     current=chapter;abyss.dataset.chapter=chapter;
+     counter.textContent=pad(chapter+1);
+     markers.forEach((node,i)=>node.setAttribute('aria-current',i===chapter?'true':'false'));
+   }
+   progressBar.style.setProperty('--at',s/phases.contact*100+'%');
+   show(down,smooth(.27,.015,s));
+   show(cover,smooth(.67,.13,s),'translate3d(0,calc(-50% - '+s*h*.31+'px),0)');
    show(intro,pitch,'translate3d(-50%,calc(-50% + '+(phases.intro-s)*h*.35+'px),0)');
    show(film,filmAlpha,'translate3d(-50%,calc(-50% + '+(phases.film-s)*h*.47+'px),0) scale('+(1-.26*(1-filmAlpha))+')');
    show(services,directoryAlpha,'translate(-50%,calc(-50% + '+(phases.services-s)*h*.32+'px))');
    show(contact,reach,'translate(-50%,calc(-50% + '+(1-reach)*h*.34+'px))');
-   show(controls,work);show(all,work);
+   show(controls,work);
+   show(project,work,narrow?'translateY('+(1-work)*h*.17+'px)':'translateY(calc(-50% + '+(1-work)*h*.18+'px))');
    if(work>0){
      rail.hidden=false;
      const active=clamp(round(n),0,count-1);
      if(active!==selected){
        selected=active;
+       projectName.textContent=projects[active].querySelector('.nm').textContent;
+       detail.textContent=projects[active].querySelector('p').textContent;
+       category.textContent=projects[active].querySelector('.tag').textContent;
+       if(!ui.paused&&projectName.animate)projectName.animate([{opacity:.3,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:360,easing:'ease-out'});
        label.textContent=pad(active+1)+' / '+pad(count);
        controls.firstElementChild.setAttribute('aria-label',active?'Previous project':'Studio');
        controls.lastElementChild.setAttribute('aria-label',active===count-1?'Slideshows':'Next project');
@@ -202,22 +214,22 @@ export function interfaceLayer(page,phases,pointer){
        if(d>count/2)d-=count;
        const a=panels[i],mag=abs(d);
        if(mag>1.83){a.hidden=true;continue}
-       const angle=d*1.13;
-       const x=(narrow?w*.821:max(w*.63,projection*1.05))*sin(angle)-cursor.x*w*.013;
-       const y=h*(.163*d-.022+.48*(clamp(n,0,count-1)-n))+.012*h*cos(i+t*.85)-cursor.y*h*.013;
-       const z=w*(narrow?.41:.54)*(cos(angle)-1)-w*(1-work)*.26;
-       const rotate=-angle*.71+cursor.x*.105+.065*cos(.63*t+i);
-       const twist=cursor.y*-.07+.038*sin(.49*t+i);
-       show(a,work*smooth(1.82,1.18,mag)*(1-.25*mag),'translate3d(calc(-50% + '+x+'px),calc(-50% + '+y+'px),'+z+'px) rotateY('+rotate+'rad) rotateX('+twist+'rad)');
+       const angle=d*1.18;
+       const slide=sin(angle);
+       const x=narrow?w*.88*slide:w*(.168+.33*slide+.228*mag)-cursor.x*w*.011;
+       const y=narrow?h*(-.215+.075*d+.09*(1-work)):h*(.11*d+.01+.19*(clamp(n,0,count-1)-n))+.009*h*cos(i+t*.85)-cursor.y*h*.009;
+       const z=w*(narrow?.55:.69)*(cos(angle)-1)-w*(1-work)*.27;
+       const rotate=-angle*.61+cursor.x*.087+.033*cos(.63*t+i)-(narrow?.0:.16);
+       const twist=cursor.y*-.065+.028*sin(.49*t+i);
+       const alpha=smooth(1.62,.38,mag)*(1-.23*mag);
+       show(a,work*alpha,'translate3d(calc(-50% + '+x+'px),calc(-50% + '+y+'px),'+z+'px) rotateY('+rotate+'rad) rotateX('+twist+'rad)');
+       if(!narrow&&d<-.5)a.style.pointerEvents='none';
        a.tabIndex=active===i?0:-1;
        a.style.setProperty('--reflection',55+cursor.x*36+sin(t*.56+i)*21+'%');
        a.style.zIndex=String(round(30-mag*10));
      }
    }else rail.hidden=true;
-   const amp=min(10,abs(speed)*38)+(hasSound()?3:.22);
-   const k=amp*cos(t*6);
-   wave.setAttribute('d','M1 12 Q13 '+(12-k)+' 22 12 T40 12 T59 12');
-   nav.dataset.active=chapter;
+
  }
  return ui;
 }
