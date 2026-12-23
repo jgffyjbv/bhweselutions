@@ -26,15 +26,25 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="image" href="/hp/assets/portal.webp" fetchpriority="high">
+
 <link rel="preload" as="font" crossorigin type="font/woff" href="/hp/assets/sans.woff">
 <link rel="stylesheet" href="/hp/site.css?v=20261222b">
 <link rel="stylesheet" href="/hp/slideshows.css?v=20261222b">
+<link rel="stylesheet" href="/hp/depth.css?v=20261222d">
+<script>
+(function(d){
+  if(location.search.indexOf('view=simple')<0 && /^(#(home|work|contact|slideshows|main))?$/.test(location.hash) && window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    d.classList.add('divesoon');
+    setTimeout(function(){d.classList.remove('divesoon')},4200);
+  }
+})(document.documentElement)
+</script>
 <script>/* older iPads / phones without <dialog> or fetch: hide the "Watch sample" button (the picture stays) */(function(d){if(typeof HTMLDialogElement!=='function'||!window.fetch)d.documentElement.className+=' old';})(document)</script>
 <script>/* dark mode: the same switch as the rest of bhwebs.com (his Dec 1 rule "dark mode should be default"): dark unless this browser chose light (bh-theme=light).
    Only on browsers that understand the dark styles; older ones, no JavaScript and paper = light (his design as sent). */(function(d){var ok=false;try{ok=!!(window.CSS&&CSS.supports&&CSS.supports('selector(:is(a))'))}catch(e){}if(!ok)return;d.className+=' can-theme';function meta(){var k=d.getAttribute('data-theme')==='dark',m=document.querySelector('meta[name="theme-color"]'),b=document.querySelectorAll('.theme-toggle'),i;if(m)m.setAttribute('content',k?'#050b17':'#f4f7fc');for(i=0;i<b.length;i++)b[i].title=k?'Light mode':'Dark mode'}var s=null;try{s=localStorage.getItem('bh-theme')}catch(e){}if(s!=='light'){d.setAttribute('data-theme','dark')}meta();document.addEventListener('DOMContentLoaded',meta,false);d.addEventListener('click',function(e){var t=e.target;while(t&&t!==d){if(t.getAttribute&&t.getAttribute('data-theme-btn')!==null){var k=d.getAttribute('data-theme')!=='dark';if(k){d.setAttribute('data-theme','dark')}else{d.removeAttribute('data-theme')}try{if(k){localStorage.removeItem('bh-theme')}else{localStorage.setItem('bh-theme','light')}}catch(x){}meta();return}t=t.parentNode}},false)})(document.documentElement)</script>
 <script src="/hp/site.js?v=20261222b" defer></script>
-<script src="/hp/scene.js?v=20261222b" defer></script>
+<script src="/hp/depth.js?v=20261222d" defer></script>
+<script src="/hp/scene.js?v=20261222d" defer></script>
 <script src="/ss/player.js?v=20261213a" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJQ1YQ86ZX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PJQ1YQ86ZX');</script>
@@ -86,6 +96,73 @@
  </div>
 </header>
 <main id="main">
+ <div id="dive" hidden>
+  <div class="abyss">
+   <canvas id="water" aria-hidden="true"></canvas>
+   <button class="d-brand" data-go="home" aria-label="BH Web Solutions, back to the surface">BH<span>Web Solutions</span></button>
+   <div class="d-nav" role="navigation" aria-label="Explore">
+    <button data-go="work">Work</button>
+    <svg viewBox="0 0 60 24" aria-hidden="true"><path d="M1 12H59"/></svg>
+    <button data-go="contact">Contact</button>
+   </div>
+   <div class="d-meter" aria-hidden="true"><i></i></div>
+   <button class="d-down" data-go="intro">Scroll down<svg aria-hidden="true"><use href="#down"/></svg></button>
+   <button class="d-dive" aria-label="Enter BH Web Solutions" data-go="intro" tabindex="-1"></button>
+   <div class="d-intro">
+    <h1>BH Web<br>Solutions</h1>
+    <div class="d-intro-info"><p>Based in Brooklyn, NY</p>
+    <p>I design and build websites, online stores and custom software. Work directly with me in English or Yiddish.</p>
+    <button class="d-link" data-go="work">Explore work <svg aria-hidden="true"><use href="#down"/></svg></button></div>
+   </div>
+   <div class="d-carousel" aria-label="Selected work"></div>
+   <div class="d-switch">
+    <button data-shift="-1" aria-label="Previous project"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <span aria-live="polite"></span>
+    <button data-shift="1" aria-label="Next project"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+   </div>
+   <button class="d-ask d-link">Ask a question</button>
+   <a class="d-all d-link" href="/work"><svg aria-hidden="true"><use href="#grid"/></svg>All projects</a>
+   <div class="d-cinema">
+    <span>Hinei Ma Tov &nbsp; / &nbsp; 0:55</span>
+    <button data-play aria-haspopup="dialog" aria-controls="sample" aria-label="Play Hinei Ma Tov, 55 seconds">
+      <img src="/hp/assets/slides-home.webp" width="1200" height="533" alt="Two brothers overlooking Jerusalem">
+      <i><svg aria-hidden="true"><use href="#play"/></svg></i>
+    </button>
+    <a href="/slideshows">Slideshows<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+   </div>
+   <div class="d-contact">
+    <span>✦ &nbsp; Get in touch &nbsp; ✦</span>
+    <h2>Let’s build<span>.</span></h2>
+    <div><a href="mailto:info@bhwebs.com">info@bhwebs.com</a>
+     <a href="https://wa.me/18455870531" target="_blank" rel="noopener">WhatsApp</a></div>
+    <a class="d-link" href="/order" data-quote>Start a project <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+   </div>
+   <div class="d-utility">
+    <button class="d-audio" aria-pressed="false" aria-label="Play ambient sound"><svg viewBox="0 0 29 21" aria-hidden="true"><path d="M2 8v5M7 5v11M12 2v17M17 7v7M22 4v13M27 8v5"/></svg>Sound off</button>
+    <button class="d-pause" aria-label="Pause animation"><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M6 4v12M12 4v12"/></svg></button>
+   </div>
+   <button class="d-toggle" aria-expanded="false" aria-controls="d-directory">Index<i></i></button>
+   <div id="d-directory" hidden>
+    <div class="d-links">
+     <button data-go="home">Home</button>
+     <button data-go="intro">Studio</button>
+     <button data-go="work">Work</button>
+     <button data-go="film">Slideshows</button>
+     <button data-go="contact">Contact</button>
+    </div>
+    <div class="d-secondary">
+     <a href="/work">All projects</a>
+     <a href="?view=simple#services">Services</a>
+     <a href="/about">About BH</a>
+     <button type="button" class="d-talk">Ask a question</button>
+     <a href="/support">Client support</a>
+     <a href="?view=simple#faq">FAQ</a>
+     <a href="/order" data-quote>Start a project ↗</a>
+     <a href="?view=simple">Standard view</a>
+    </div>
+   </div>
+  </div>
+ </div>
  <section class="hero" aria-label="Design and development" data-scene="0">
    <div class="vista" aria-hidden="true">
      <div class="scenery">
