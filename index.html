@@ -29,8 +29,7 @@
 
 <link rel="preload" as="font" crossorigin type="font/woff" href="/hp/assets/sans.woff">
 <link rel="stylesheet" href="/hp/site.css?v=20261222b">
-<link rel="stylesheet" href="/hp/slideshows.css?v=20261222b">
-<link rel="stylesheet" href="/hp/depth.css?v=20261222f">
+<link rel="stylesheet" href="/hp/depth.css?v=20261224a">
 <script>
 (function(d){
   if(location.search.indexOf('view=simple')>=0 && !matchMedia('(prefers-reduced-motion:reduce)').matches){d.classList.add('landscape');return}
@@ -46,9 +45,8 @@
 <link rel="stylesheet" href="/hp/project.css?v=20261222h">
 <script src="/hp/project.js?v=20261222h" defer></script>
 <script src="/hp/site.js?v=20261222h" defer></script>
-<script src="/hp/depth.js?v=20261222i" defer></script>
+<script src="/hp/depth.js?v=20261224a" defer></script>
 <script src="/hp/scene.js?v=20261222f" defer></script>
-<script src="/ss/player.js?v=20261213a" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJQ1YQ86ZX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PJQ1YQ86ZX');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://bhwebs.com/#website","name":"BH Web Solutions","alternateName":"bhwebs.com","url":"https://bhwebs.com/"}</script>
@@ -88,7 +86,7 @@
  <div class="edge top">
    <a class="brand" href="#home" aria-label="BH Web Solutions home"><img width="77" height="46" src="/hp/assets/bh.svg" alt="BH"><span>Web<br>Solutions</span></a>
    <nav aria-label="Main" id="nav">
-    <a href="#work">Work</a><a href="#services">Services</a><a href="/slideshows">Slideshows</a><a href="#about">About</a>
+    <a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a>
     <a class="mobile-link" href="#faq">FAQ</a><a class="mobile-link" href="tel:+18455766607">(845) 576-6607</a><a class="mobile-link" href="https://wa.me/18455870531" target="_blank" rel="noopener">WhatsApp</a>
     <button class="theme-row" type="button" data-theme-btn><span class="i-moon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark mode</span><span class="i-sun"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>Light mode</span></button>
 
@@ -106,18 +104,16 @@
    <div class="d-nav" role="navigation" aria-label="Explore">
     <button data-go="work">Work</button>
     <a href="/services">Services</a>
-    <button data-go="film">Slideshows</button>
     <button data-go="contact">Contact</button>
    </div>
    <div class="d-track" role="navigation" aria-label="Jump to a section">
     <button data-go="home" aria-label="Home"><span>Home</span></button>
     <button data-go="intro" aria-label="Studio"><span>Studio</span></button>
     <button data-go="work" aria-label="Work"><span>Work</span></button>
-    <button data-go="film" aria-label="Slideshows"><span>Slideshows</span></button>
     <button data-go="services" aria-label="Services"><span>Services</span></button>
     <button data-go="contact" aria-label="Contact"><span>Contact</span></button>
    </div>
-   <div class="d-counter" aria-hidden="true"><span>01</span><i></i>06</div>
+   <div class="d-counter" aria-hidden="true"><span>01</span><i></i>05</div>
    <button class="d-down" data-go="intro"><span>Scroll to explore</span><svg aria-hidden="true"><use href="#down"/></svg></button>
    <section class="d-cover" aria-label="BH Web Solutions">
     <p class="d-overline">Web design &amp; development</p>
@@ -155,14 +151,6 @@
     <button data-shift="1" aria-label="Next project"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
    </div>
 
-   <div class="d-cinema">
-    <span class="d-overline">Hinei Ma Tov &nbsp; / &nbsp; 0:55</span>
-    <button data-play aria-haspopup="dialog" aria-controls="sample" aria-label="Play Hinei Ma Tov, 55 seconds">
-      <img src="/hp/assets/slides-home.webp" width="1200" height="533" alt="Two brothers overlooking Jerusalem">
-      <i><svg aria-hidden="true"><use href="#play"/></svg></i>
-    </button>
-    <a href="/slideshows">Slideshows<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
-   </div>
    <section class="d-offerings" aria-label="Services">
     <div><h2>What I build</h2>
      <a href="/services#website">Business websites</a>
@@ -200,7 +188,6 @@
      <button data-go="home">Home</button>
      <button data-go="intro">Studio</button>
      <button data-go="work">Work</button>
-     <button data-go="film">Slideshows</button>
      <button data-go="services">Services</button>
      <button data-go="contact">Contact</button>
     </div>
@@ -351,23 +338,6 @@
    <blockquote cite="/#reviews">“Even though I wasn’t sure exactly what I wanted, they patiently guided me and put together a beautiful website.”</blockquote>
    <figcaption>Journeys ABA</figcaption>
  </figure>
- <section id="slideshows" aria-labelledby="slides-title">
-  <div class="wrap slide-layout">
-   <div class="slide-copy">
-    <p class="label">Custom slideshows</p>
-    <h2 id="slides-title">Your song,<br><em>brought to life.</em></h2>
-    <p class="slide-intro">For a school production, a simcha, or a dinner, I match each line of your song to a heimish illustration. Add lyrics in English, Yiddish, or Hebrew and pesukim in moving gold letters.</p>
-    <div class="actions">
-     <a class="button white" href="/slideshows">Explore slideshows <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
-     <a class="button outline" href="/order?want=slideshow" data-quote="slideshow">Get a quote</a>
-    </div>
-   </div>
-   <button class="slide-art" data-play aria-haspopup="dialog" aria-controls="sample" aria-label="Play Hinei Ma Tov slideshow sample, 55 seconds">
-    <img loading="lazy" decoding="async" src="/hp/assets/slides-home.webp" width="1200" height="533" alt="Two brothers sit together overlooking Jerusalem at sunset.">
-    <span class="sample-button"><span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span> Watch sample <span class="length">0:55</span></span>
-   </button>
-  </div>
- </section>
   <section id="about" class="space wrap split">
    <div class="side"><p class="label">About BH</p><h2>One developer,<br>start to finish<span>.</span></h2></div>
    <div class="bio">
@@ -447,45 +417,6 @@
    <div class="project-foot"><a href="/order" id="brief">Use the full project form <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="tel:+18455766607">(845) 576-6607</a></div>
   </form>
  </div>
-</dialog>
-<dialog id="sample" aria-label="Hinei Ma Tov sample slideshow">
-  <!-- Hinei Ma Tov, the traditional melody (public domain), played on instruments; a new picture every 3 seconds (ss/script.js). Pictures past the first two load as the song reaches them (data-src). -->
-  <audio preload="none" data-src="/ss/assets/hinei-ma-tov.mp3"></audio>
-  <div class="cinema">
-  <div class="screen">
-    <img src="/ss/assets/show/dawn.webp" loading="lazy" decoding="async" alt="Sunrise over the stone houses of Jerusalem.">
-    <img src="/ss/assets/show/door.webp" loading="lazy" decoding="async" alt="Two brothers step out of their blue front door with their school bags.">
-    <img data-src="/ss/assets/walk.webp" loading="lazy" decoding="async" alt="Two brothers walk through an archway holding hands.">
-    <img data-src="/ss/assets/show/shoelace.webp" loading="lazy" decoding="async" alt="The older brother kneels to tie his little brother’s shoelace.">
-    <img data-src="/ss/assets/show/learning.webp" loading="lazy" decoding="async" alt="The brothers learn together from one big sefer.">
-    <img data-src="/ss/assets/show/share.webp" loading="lazy" decoding="async" alt="The older brother shares his roll with his little brother.">
-    <img data-src="/ss/assets/show/ball.webp" loading="lazy" decoding="async" alt="The brothers play ball in a stone courtyard.">
-    <img data-src="/ss/assets/show/help-up.webp" loading="lazy" decoding="async" alt="The older brother helps his little brother up after a fall on the steps.">
-    <img data-src="/ss/assets/show/market.webp" loading="lazy" decoding="async" alt="The brothers carry a basket of fruit through the market.">
-    <img data-src="/ss/assets/show/challah.webp" loading="lazy" decoding="async" alt="The brothers carry challos home on Friday afternoon.">
-    <img data-src="/ss/assets/show/shabbos.webp" loading="lazy" decoding="async" alt="Their father makes kiddush at the Shabbos table.">
-    <img data-src="/ss/assets/show/dance.webp" loading="lazy" decoding="async" alt="The brothers dance hand in hand at a simcha.">
-    <img data-src="/ss/assets/show/zeidy.webp" loading="lazy" decoding="async" alt="The brothers walk to shul with their Zeidy.">
-    <img data-src="/ss/assets/show/shul.webp" loading="lazy" decoding="async" alt="The brothers daven side by side in shul.">
-    <img data-src="/ss/assets/show/climb.webp" loading="lazy" decoding="async" alt="The older brother helps his little brother climb the stone wall.">
-    <img data-src="/ss/assets/brothers.webp" loading="lazy" decoding="async" style="object-position:78% 50%" alt="The boys sit together and watch the setting sun.">
-    <img data-src="/ss/assets/star.webp" loading="lazy" decoding="async" alt="The younger brother points to the first star.">
-    <img data-src="/ss/assets/show/night.webp" loading="lazy" decoding="async" alt="Night falls over the city, full of stars.">
-    <div class="lyrics"><p class="hebrew" lang="he" dir="rtl"></p><p class="meaning"></p></div>
-    <button id="surface" aria-label="Play or pause slideshow"><i class="play-disc"><svg aria-hidden="true"><use href="#play"/></svg></i></button>
-    <div class="sample-heading">Hinei Ma Tov <span>· &nbsp; Slideshow sample</span></div>
-    <button aria-label="Close sample" class="x" data-close><svg aria-hidden="true"><use href="#close"/></svg></button>
-  </div>
-  <div class="controls">
-    <button class="toggle" aria-label="Play"><svg aria-hidden="true"><use href="#play"/></svg></button>
-    <span class="elapsed">0:00</span>
-    <input type="range" aria-label="Slideshow position" min="0" max="55" value="0" step="0.1">
-    <span>0:55</span>
-    <button class="sound" aria-label="Mute"><svg aria-hidden="true"><use href="#sound"/></svg></button>
-    <button class="expand" aria-label="Full screen"><svg aria-hidden="true"><use href="#expand"/></svg></button>
-  </div>
-  <p class="player-error" role="status" hidden>The sample couldn’t play. Please close it and try again.</p>
-  </div>
 </dialog>
 <script defer src="/js/peek.js?v=20261123"></script>
 <script defer src="/js/helper.js?v=20261214a"></script>

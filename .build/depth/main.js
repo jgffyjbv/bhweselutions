@@ -15,7 +15,9 @@ const phases={home:0,intro:1.16,work:2.22,step:.57};
 // Build the scroll timeline from the same links used by the standard gallery.
 const projects=[...document.querySelectorAll('.sites [data-peek]')];
 const last=phases.work+Math.max(0,projects.length-1)*phases.step;
-phases.film=last+1.17; phases.services=phases.film+1.29; phases.contact=phases.services+1.38;
+// No slideshow chapter any more (his Dec 24 ask): services follow the work gallery. 'before' = where the old chapter sat.
+phases.services=last+1.6; phases.contact=phases.services+1.38;
+const before=phases.services-1.29;
 function surface(){
  root.classList.remove('divesoon','submerged');page.hidden=true;
 }
@@ -62,8 +64,8 @@ function dive(){
    const s=progress;
    cursor.lerp(pointer,1-Math.exp(-dt*3.2));
    const work=smooth(1.36,2.17,s)*smooth(last+.84,last+.03,s);
-   const film=smooth(last+.12,phases.film-.06,s)*smooth(phases.film+.98,phases.film+.04,s);
-   const service=smooth(phases.film+.37,phases.services-.17,s)*smooth(phases.services+1.,phases.services+.24,s);
+   const film=0;
+   const service=smooth(before+.37,phases.services-.17,s)*smooth(phases.services+1.,phases.services+.24,s);
    const contact=smooth(phases.services+.32,phases.contact-.13,s);
    jewel.update(t,service,s-phases.services);
    jewel.group.scale.setScalar(ratio<1?.67:Math.min(1.05,ratio*.65));
@@ -126,7 +128,7 @@ function dive(){
  root.classList.add('submerged');root.classList.remove('divesoon');
  resize();
  const anchor=location.hash.slice(1);
- if(anchor)ui.jump(anchor==='slideshows'?'film':anchor,true);
+ if(anchor)ui.jump(anchor==='slideshows'?'services':anchor,true);
  progress=scrollY/span;
  addEventListener('resize',resize);
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();running=false;location.replace('?view=simple')});

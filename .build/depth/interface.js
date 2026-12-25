@@ -5,11 +5,11 @@ const pad=n=>String(n).padStart(2,'0');
 
 function sound(page){
  const button=page.querySelector('.d-audio');
- const playing=document.querySelector('#sample');
+ const playing=document.querySelector('#sample'); // gone from the home page since Dec 24
  let mixer,volume,on=false;
  function volumeChange(){
    if(!mixer)return;
-   volume.gain.setTargetAtTime(on&&!document.hidden&&!playing.open ? .042:0,mixer.currentTime,.24);
+   volume.gain.setTargetAtTime(on&&!document.hidden&&!(playing&&playing.open) ? .042:0,mixer.currentTime,.24);
  }
  function start(){
    const Audio=window.AudioContext||window.webkitAudioContext;
@@ -34,7 +34,7 @@ function sound(page){
    }catch(e){button.hidden=true}
  });
  document.addEventListener('visibilitychange',volumeChange);
- new MutationObserver(volumeChange).observe(playing,{attributes:true,attributeFilter:['open']});
+ if(playing)new MutationObserver(volumeChange).observe(playing,{attributes:true,attributeFilter:['open']});
 
 }
 
@@ -45,7 +45,7 @@ export function interfaceLayer(page,phases,pointer,projects,last){
  const markers=[...page.querySelectorAll('.d-track button')],counter=q('.d-counter span'),progressBar=q('.d-counter i');
  const project=q('.d-project'),projectName=q('.d-project h2'),detail=q('.d-project .d-description'),category=q('.d-project .d-overline span');
  const intro=q('.d-intro'),rail=q('.d-carousel'),controls=q('.d-switch'),label=q('.d-switch span');
- const film=q('.d-cinema'),services=q('.d-offerings'),contact=q('.d-contact');
+ const services=q('.d-offerings'),contact=q('.d-contact');
  const toggle=q('.d-toggle'),directory=q('#d-directory'),pause=q('.d-pause');
  sound(page);
  let w,h,span,chapter=0,selected=-1,settle,scheduled=0,current=-1,opened=false,goal;
@@ -92,7 +92,7 @@ export function interfaceLayer(page,phases,pointer,projects,last){
  function go(i){move(workPos((count+i)%count))}
  function step(dir){
    let n=goal==null?selected:round((goal-phases.work)/phases.step);
-   if(n===count-1&&dir>0)jump('film');
+   if(n===count-1&&dir>0)jump('services');
    else if(n===0&&dir<0)jump('intro');
    else go(n+dir);
  }
@@ -138,7 +138,7 @@ export function interfaceLayer(page,phases,pointer,projects,last){
    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
       e.preventDefault();let dir=e.key==='ArrowRight'?1:-1;
       if(chapter===2)step(dir);
-      else jump(['home','intro','work','film','services','contact'][clamp(chapter+dir,0,5)]);
+      else jump(['home','intro','work','services','contact'][clamp(chapter+dir,0,4)]);
    }
  });
  let startX,startY,suppress=false,swiping=false;
@@ -175,11 +175,11 @@ export function interfaceLayer(page,phases,pointer,projects,last){
    ui.dirty=false;const narrow=w/h<1.03;
    const n=(s-phases.work)/phases.step;
    const work=smooth(phases.work-.62,phases.work-.09,s)*smooth(last+.67,last+.12,s);
-   const filmAlpha=smooth(last+.36,phases.film-.16,s)*smooth(phases.film+.84,phases.film+.14,s);
-   const directoryAlpha=smooth(phases.film+.66,phases.services-.28,s)*smooth(phases.services+.84,phases.services+.36,s);
+   const before=phases.services-1.29;
+   const directoryAlpha=smooth(before+.66,phases.services-.28,s)*smooth(phases.services+.84,phases.services+.36,s);
    const reach=smooth(phases.services+.64,phases.contact-.12,s);
    const pitch=smooth(.63,1.04,s)*smooth(1.85,1.41,s);
-   chapter=s<.71?0:s<1.83?1:s<last+.5?2:s<phases.film+.75?3:s<phases.services+.73?4:5;
+   chapter=s<.71?0:s<1.83?1:s<last+.8?2:s<phases.services+.73?3:4;
    if(current!==chapter){
      current=chapter;abyss.dataset.chapter=chapter;
      counter.textContent=pad(chapter+1);
@@ -189,7 +189,6 @@ export function interfaceLayer(page,phases,pointer,projects,last){
    show(down,smooth(.27,.015,s));
    show(cover,smooth(.67,.13,s),'translate3d(0,calc(-50% - '+s*h*.31+'px),0)');
    show(intro,pitch,'translate3d(-50%,calc(-50% + '+(phases.intro-s)*h*.35+'px),0)');
-   show(film,filmAlpha,'translate3d(-50%,calc(-50% + '+(phases.film-s)*h*.47+'px),0) scale('+(1-.26*(1-filmAlpha))+')');
    show(services,directoryAlpha,'translate(-50%,calc(-50% + '+(phases.services-s)*h*.32+'px))');
    show(contact,reach,'translate(-50%,calc(-50% + '+(1-reach)*h*.34+'px))');
    show(controls,work);
@@ -207,7 +206,7 @@ export function interfaceLayer(page,phases,pointer,projects,last){
        if(!ui.paused&&projectName.animate)projectName.animate([{opacity:.3,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:360,easing:'ease-out'});
        label.textContent=pad(active+1)+' / '+pad(count);
        controls.firstElementChild.setAttribute('aria-label',active?'Previous project':'Studio');
-       controls.lastElementChild.setAttribute('aria-label',active===count-1?'Slideshows':'Next project');
+       controls.lastElementChild.setAttribute('aria-label',active===count-1?'Services':'Next project');
      }
      for(let i=0;i<count;i++){
        let d=i-clamp(n,-.73,count-.27);

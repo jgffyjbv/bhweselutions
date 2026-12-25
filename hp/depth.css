@@ -22,7 +22,7 @@ html:is(.divesoon,.submerged)::-webkit-scrollbar{display:none}
 .d-nav:after{content:'';position:absolute;left:16%;right:16%;height:1px;top:100%;background:linear-gradient(90deg,transparent,#a9ffffb8,transparent);pointer-events:none}
 #dive .d-nav :is(a,button){padding:0 1.3em;height:100%;display:flex;align-items:center;justify-content:center;position:relative}
 #dive .d-nav :is(a,button):before{content:'';position:absolute;inset:6px 0;background:#b3faff12;border-radius:3em;opacity:0;transition:opacity .28s}
-#dive .d-nav :is(a,button):hover:before,[data-chapter="2"] .d-nav :first-child:before,[data-chapter="3"] .d-nav [data-go="film"]:before,[data-chapter="4"] .d-nav a:before,[data-chapter="5"] .d-nav :last-child:before{opacity:1!important}
+#dive .d-nav :is(a,button):hover:before,[data-chapter="2"] .d-nav :first-child:before,[data-chapter="3"] .d-nav a:before,[data-chapter="4"] .d-nav :last-child:before{opacity:1!important}
 #dive .d-toggle{right:var(--pad);gap:15px;z-index:9;font-size:clamp(15px,1.15vw,22px)}
 .d-toggle i{display:block;width:27px;height:18px;position:relative}
 .d-toggle i:before,.d-toggle i:after{content:"";position:absolute;right:0;width:100%;height:1px;background:currentColor;transition:transform .42s,width .3s}
